@@ -1,0 +1,14 @@
+{
+  "source": "export oficial do D1 exclusivo p\u00f3s-migra\u00e7\u00f5es",
+  "sha256": "bad82175766983bf820c37352356cb15567749ca07db46952a4670fedcde6c33",
+  "bytes": 37181,
+  "local_sqlite_restore": "in-memory disposable",
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "empty_domain_tables": 28,
+  "migrations": 5,
+  "remote_restore_performed": false,
+  "time_travel": {
+    "bookmark": "00000000-00000014-0000512c-0a75f4d36006c679816b35aa8257a5aa"
+  }
+}

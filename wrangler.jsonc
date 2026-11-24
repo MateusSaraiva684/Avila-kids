@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "avila-kids-local",
+  "compatibility_date": "2026-11-17",
+  // main e assets.directory são gerados pelo Nitro; não executar este arquivo diretamente.
+  "assets": { "run_worker_first": true },
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false
+}

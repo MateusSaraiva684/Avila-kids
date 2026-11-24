@@ -1,0 +1,23 @@
+{
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+  "path": ".cache/09/backups/avila-kids-db-six-migrations-20261124T002145Z.sql",
+  "bytes": 39205,
+  "sha256": "610597bb0369a932e35db487ce0c44059e57553cdfb52777cba27db9027cf412",
+  "permissions": "0600",
+  "migrations": [
+    "0001_initial_schema.sql",
+    "0002_stock_invariants.sql",
+    "0003_commerce.sql",
+    "0004_auth.sql",
+    "0005_reservation_extension.sql",
+    "0006_admin_bootstrap.sql"
+  ],
+  "domain_tables": 29,
+  "all_domain_tables_empty": true,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "local_restore": "SQLite descart\u00e1vel em mem\u00f3ria",
+  "bookmark": "00000009-00000000-0000512d-b38c71c4b91fdccd5392d8c66e818906",
+  "remote_restore": false
+}

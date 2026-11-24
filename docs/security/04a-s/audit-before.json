@@ -1,0 +1,1307 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@dxup/nuxt": {
+      "name": "@dxup/nuxt",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/kit",
+        "tinyglobby",
+        "unplugin"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@dxup/nuxt"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@eslint/config-inspector": {
+      "name": "@eslint/config-inspector",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "tinyglobby"
+      ],
+      "effects": [
+        "@nuxt/eslint"
+      ],
+      "range": ">=1.0.1",
+      "nodes": [
+        "node_modules/@eslint/config-inspector"
+      ],
+      "fixAvailable": {
+        "name": "@nuxt/eslint",
+        "version": "0.7.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/devtools": {
+      "name": "@nuxt/devtools",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/devtools-kit",
+        "@nuxt/kit",
+        "tinyglobby",
+        "unstorage",
+        "vite-plugin-inspect"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": ">=1.4.0",
+      "nodes": [
+        "node_modules/@nuxt/devtools"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/devtools-kit": {
+      "name": "@nuxt/devtools-kit",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/kit"
+      ],
+      "effects": [
+        "@nuxt/devtools",
+        "@nuxt/eslint"
+      ],
+      "range": ">=2.4.1",
+      "nodes": [
+        "node_modules/@nuxt/devtools-kit"
+      ],
+      "fixAvailable": {
+        "name": "@nuxt/eslint",
+        "version": "0.7.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/eslint": {
+      "name": "@nuxt/eslint",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@eslint/config-inspector",
+        "@nuxt/devtools-kit",
+        "@nuxt/eslint-config",
+        "@nuxt/kit",
+        "unimport"
+      ],
+      "effects": [],
+      "range": ">=0.5.4",
+      "nodes": [
+        "node_modules/@nuxt/eslint"
+      ],
+      "fixAvailable": {
+        "name": "@nuxt/eslint",
+        "version": "0.7.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/eslint-config": {
+      "name": "@nuxt/eslint-config",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@stylistic/eslint-plugin"
+      ],
+      "effects": [
+        "@nuxt/eslint"
+      ],
+      "range": ">=0.5.4",
+      "nodes": [
+        "node_modules/@nuxt/eslint-config"
+      ],
+      "fixAvailable": {
+        "name": "@nuxt/eslint",
+        "version": "0.7.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/kit": {
+      "name": "@nuxt/kit",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "tinyglobby",
+        "unctx"
+      ],
+      "effects": [
+        "@dxup/nuxt",
+        "@nuxt/devtools",
+        "@nuxt/devtools-kit",
+        "@nuxt/eslint",
+        "@nuxt/nitro-server",
+        "@nuxt/vite-builder",
+        "@nuxt/vite-server",
+        "nuxt"
+      ],
+      "range": ">=3.17.0",
+      "nodes": [
+        "node_modules/@nuxt/kit"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/nitro-server": {
+      "name": "@nuxt/nitro-server",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/kit",
+        "@unhead/vue",
+        "impound",
+        "nitropack",
+        "nuxt",
+        "unctx",
+        "unstorage"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": ">=3.20.0",
+      "nodes": [
+        "node_modules/@nuxt/nitro-server"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/vite-builder": {
+      "name": "@nuxt/vite-builder",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/kit",
+        "nuxt",
+        "rollup-plugin-visualizer",
+        "vite",
+        "vite-node",
+        "vite-plugin-checker"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": ">=3.15.1",
+      "nodes": [
+        "node_modules/@nuxt/vite-builder"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@nuxt/vite-server": {
+      "name": "@nuxt/vite-server",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@nuxt/kit",
+        "nuxt",
+        "vite"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": ">=4.6.0",
+      "nodes": [
+        "node_modules/@nuxt/vite-server"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@parcel/watcher-wasm": {
+      "name": "@parcel/watcher-wasm",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "listhen"
+      ],
+      "range": ">=2.5.4",
+      "nodes": [
+        "node_modules/@parcel/watcher-wasm"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/plugin-commonjs": {
+      "name": "@rollup/plugin-commonjs",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils",
+        "fdir",
+        "picomatch"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=15.0.0",
+      "nodes": [
+        "node_modules/@rollup/plugin-commonjs"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/plugin-inject": {
+      "name": "@rollup/plugin-inject",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=4.0.3",
+      "nodes": [
+        "node_modules/@rollup/plugin-inject"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/plugin-json": {
+      "name": "@rollup/plugin-json",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=5.0.0",
+      "nodes": [
+        "node_modules/@rollup/plugin-json"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/plugin-node-resolve": {
+      "name": "@rollup/plugin-node-resolve",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=8.4.0",
+      "nodes": [
+        "node_modules/@rollup/plugin-node-resolve"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/plugin-replace": {
+      "name": "@rollup/plugin-replace",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=2.3.4",
+      "nodes": [
+        "node_modules/@rollup/plugin-replace"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@rollup/pluginutils": {
+      "name": "@rollup/pluginutils",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@rollup/plugin-commonjs",
+        "@rollup/plugin-inject",
+        "@rollup/plugin-json",
+        "@rollup/plugin-node-resolve",
+        "@rollup/plugin-replace",
+        "@vercel/nft"
+      ],
+      "range": ">=3.0.10",
+      "nodes": [
+        "node_modules/@rollup/pluginutils"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@stylistic/eslint-plugin": {
+      "name": "@stylistic/eslint-plugin",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@nuxt/eslint-config"
+      ],
+      "range": ">=2.7.0-beta.0",
+      "nodes": [
+        "node_modules/@stylistic/eslint-plugin"
+      ],
+      "fixAvailable": {
+        "name": "@nuxt/eslint",
+        "version": "0.7.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@typescript-eslint/eslint-plugin": {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/eslint-plugin"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/parser": {
+      "name": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/parser"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/type-utils": {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [
+        "@typescript-eslint/eslint-plugin"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/type-utils"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/typescript-estree": {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "minimatch",
+        "tinyglobby"
+      ],
+      "effects": [
+        "@typescript-eslint/parser",
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ],
+      "range": ">=6.16.0",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree"
+      ],
+      "fixAvailable": true
+    },
+    "@typescript-eslint/utils": {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/type-utils"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/utils"
+      ],
+      "fixAvailable": true
+    },
+    "@unhead/bundler": {
+      "name": "@unhead/bundler",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unhead",
+        "unplugin",
+        "vite"
+      ],
+      "effects": [
+        "@unhead/vue"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@unhead/bundler"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@unhead/vue": {
+      "name": "@unhead/vue",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@unhead/bundler",
+        "unhead",
+        "unplugin",
+        "vite"
+      ],
+      "effects": [
+        "@nuxt/nitro-server",
+        "nuxt"
+      ],
+      "range": ">=3.0.0-beta.1",
+      "nodes": [
+        "node_modules/@unhead/vue"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@vercel/nft": {
+      "name": "@vercel/nft",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/pluginutils",
+        "picomatch"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=0.22.5",
+      "nodes": [
+        "node_modules/@vercel/nft"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@vue-macros/common": {
+      "name": "@vue-macros/common",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unplugin-utils"
+      ],
+      "effects": [
+        "vue-router"
+      ],
+      "range": ">=3.0.0-alpha.0",
+      "nodes": [
+        "node_modules/@vue-macros/common"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "@vue/language-core": {
+      "name": "@vue/language-core",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "vue-tsc"
+      ],
+      "range": ">=3.0.2",
+      "nodes": [
+        "node_modules/@vue/language-core"
+      ],
+      "fixAvailable": {
+        "name": "vue-tsc",
+        "version": "3.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "anymatch": {
+      "name": "anymatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "unstorage"
+      ],
+      "range": ">=3.0.0",
+      "nodes": [
+        "node_modules/anymatch"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "archiver": {
+      "name": "archiver",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "readdir-glob"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=8.0.0",
+      "nodes": [
+        "node_modules/archiver"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "fast-glob": {
+      "name": "fast-glob",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "micromatch"
+      ],
+      "effects": [
+        "globby"
+      ],
+      "range": ">=3.0.0",
+      "nodes": [
+        "node_modules/fast-glob"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "fdir": {
+      "name": "fdir",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@rollup/plugin-commonjs",
+        "tinyglobby"
+      ],
+      "range": ">=5.2.1",
+      "nodes": [
+        "node_modules/fdir"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "globby": {
+      "name": "globby",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "fast-glob",
+        "micromatch"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=10.0.0",
+      "nodes": [
+        "node_modules/globby"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "impound": {
+      "name": "impound",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unplugin",
+        "unplugin-utils"
+      ],
+      "effects": [
+        "@nuxt/nitro-server",
+        "nuxt"
+      ],
+      "range": ">=1.0.0",
+      "nodes": [
+        "node_modules/impound"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "listhen": {
+      "name": "listhen",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@parcel/watcher-wasm"
+      ],
+      "effects": [
+        "nitropack"
+      ],
+      "range": ">=1.9.1",
+      "nodes": [
+        "node_modules/listhen"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "micromatch": {
+      "name": "micromatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "fast-glob",
+        "globby"
+      ],
+      "range": ">=4.0.0",
+      "nodes": [
+        "node_modules/micromatch"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        }
+      ],
+      "effects": [
+        "@typescript-eslint/typescript-estree",
+        "readdir-glob"
+      ],
+      "range": "7.0.0 - 11.0.0",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "node_modules/readdir-glob/node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "nitropack": {
+      "name": "nitropack",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@rollup/plugin-commonjs",
+        "@rollup/plugin-inject",
+        "@rollup/plugin-json",
+        "@rollup/plugin-node-resolve",
+        "@rollup/plugin-replace",
+        "@vercel/nft",
+        "archiver",
+        "globby",
+        "listhen",
+        "rollup-plugin-visualizer",
+        "unctx",
+        "unimport",
+        "unplugin-utils",
+        "unstorage"
+      ],
+      "effects": [
+        "@nuxt/nitro-server"
+      ],
+      "range": ">=0.1.0",
+      "nodes": [
+        "node_modules/nitropack"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "nuxt": {
+      "name": "nuxt",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@dxup/nuxt",
+        "@nuxt/devtools",
+        "@nuxt/kit",
+        "@nuxt/nitro-server",
+        "@nuxt/vite-builder",
+        "@nuxt/vite-server",
+        "@unhead/vue",
+        "impound",
+        "picomatch",
+        "tinyglobby",
+        "unctx",
+        "unhead",
+        "unimport",
+        "unplugin",
+        "vue-router"
+      ],
+      "effects": [
+        "@nuxt/nitro-server",
+        "@nuxt/vite-builder",
+        "@nuxt/vite-server"
+      ],
+      "range": ">=3.13.1",
+      "nodes": [
+        "node_modules/nuxt"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "picomatch": {
+      "name": "picomatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1247710,
+          "name": "picomatch",
+          "dependency": "picomatch",
+          "title": "picomatch vulnerable to ReDoS through single-branch repeated extglobs",
+          "url": "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=4.0.7"
+        }
+      ],
+      "effects": [
+        "@parcel/watcher-wasm",
+        "@rollup/plugin-commonjs",
+        "@rollup/pluginutils",
+        "@stylistic/eslint-plugin",
+        "@vercel/nft",
+        "@vue/language-core",
+        "anymatch",
+        "fdir",
+        "micromatch",
+        "nuxt",
+        "rollup-plugin-visualizer",
+        "tinyglobby",
+        "unimport",
+        "unplugin",
+        "unplugin-utils",
+        "vite",
+        "vite-plugin-checker",
+        "vitest",
+        "vue-router"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/anymatch/node_modules/picomatch",
+        "node_modules/micromatch/node_modules/picomatch",
+        "node_modules/picomatch"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "readdir-glob": {
+      "name": "readdir-glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "archiver"
+      ],
+      "range": "2.0.0 - 3.0.0",
+      "nodes": [
+        "node_modules/readdir-glob"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "rollup-plugin-visualizer": {
+      "name": "rollup-plugin-visualizer",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@nuxt/vite-builder",
+        "nitropack"
+      ],
+      "range": "5.9.0 - 5.12.0 || >=5.13.1",
+      "nodes": [
+        "node_modules/rollup-plugin-visualizer"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "tinyglobby": {
+      "name": "tinyglobby",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "fdir",
+        "picomatch"
+      ],
+      "effects": [
+        "@dxup/nuxt",
+        "@eslint/config-inspector",
+        "@nuxt/devtools",
+        "@nuxt/kit",
+        "@typescript-eslint/typescript-estree",
+        "nuxt",
+        "unimport",
+        "vite",
+        "vitest",
+        "vue-router"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/tinyglobby"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "unctx": {
+      "name": "unctx",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unplugin"
+      ],
+      "effects": [
+        "@nuxt/kit",
+        "@nuxt/nitro-server",
+        "nitropack",
+        "nuxt"
+      ],
+      "range": ">=2.5.0",
+      "nodes": [
+        "node_modules/nitropack/node_modules/unctx",
+        "node_modules/unctx"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "unhead": {
+      "name": "unhead",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unplugin",
+        "vite"
+      ],
+      "effects": [
+        "@unhead/bundler",
+        "@unhead/vue",
+        "nuxt"
+      ],
+      "range": ">=3.0.0-beta.1",
+      "nodes": [
+        "node_modules/unhead"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "unimport": {
+      "name": "unimport",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch",
+        "tinyglobby",
+        "unplugin",
+        "unplugin-utils"
+      ],
+      "effects": [
+        "@nuxt/eslint",
+        "nitropack",
+        "nuxt"
+      ],
+      "range": ">=3.14.0",
+      "nodes": [
+        "node_modules/@nuxt/eslint/node_modules/unimport",
+        "node_modules/nitropack/node_modules/unimport",
+        "node_modules/unimport"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "unplugin": {
+      "name": "unplugin",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@dxup/nuxt",
+        "@unhead/bundler",
+        "@unhead/vue",
+        "impound",
+        "nuxt",
+        "unctx",
+        "unhead",
+        "unimport",
+        "vue-router"
+      ],
+      "range": ">=2.3.0",
+      "nodes": [
+        "node_modules/nitropack/node_modules/unctx/node_modules/unplugin",
+        "node_modules/unplugin"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "unplugin-utils": {
+      "name": "unplugin-utils",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@vue-macros/common",
+        "impound",
+        "nitropack",
+        "unimport",
+        "vite-plugin-inspect",
+        "vue-router"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/unplugin-utils"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "unstorage": {
+      "name": "unstorage",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "anymatch"
+      ],
+      "effects": [
+        "@nuxt/devtools",
+        "@nuxt/nitro-server",
+        "nitropack"
+      ],
+      "range": "0.0.3 - 1.17.6",
+      "nodes": [
+        "node_modules/unstorage"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "vite": {
+      "name": "vite",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch",
+        "tinyglobby"
+      ],
+      "effects": [
+        "@nuxt/vite-builder",
+        "@nuxt/vite-server",
+        "@unhead/bundler",
+        "@unhead/vue",
+        "unhead",
+        "vite-node",
+        "vitest",
+        "vue-router"
+      ],
+      "range": ">=6.3.0-beta.0",
+      "nodes": [
+        "node_modules/vite"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "vite-node": {
+      "name": "vite-node",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "vite"
+      ],
+      "effects": [
+        "@nuxt/vite-builder"
+      ],
+      "range": ">=4.0.0-beta.1",
+      "nodes": [
+        "node_modules/vite-node"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "vite-plugin-checker": {
+      "name": "vite-plugin-checker",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@nuxt/vite-builder"
+      ],
+      "range": ">=0.9.0",
+      "nodes": [
+        "node_modules/vite-plugin-checker"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "vite-plugin-inspect": {
+      "name": "vite-plugin-inspect",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "unplugin-utils"
+      ],
+      "effects": [
+        "@nuxt/devtools"
+      ],
+      "range": ">=11.0.0",
+      "nodes": [
+        "node_modules/vite-plugin-inspect"
+      ],
+      "fixAvailable": {
+        "name": "nuxt",
+        "version": "4.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "vitest": {
+      "name": "vitest",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "picomatch",
+        "tinyglobby",
+        "vite"
+      ],
+      "effects": [],
+      "range": ">=3.1.2",
+      "nodes": [
+        "node_modules/vitest"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "3.1.4",
+        "isSemVerMajor": true
+      }
+    },
+    "vue-router": {
+      "name": "vue-router",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@vue-macros/common",
+        "picomatch",
+        "tinyglobby",
+        "unplugin",
+        "unplugin-utils",
+        "vite"
+      ],
+      "effects": [
+        "nuxt"
+      ],
+      "range": ">=5.0.0-beta.0",
+      "nodes": [
+        "node_modules/vue-router"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
+        "isSemVerMajor": true
+      }
+    },
+    "vue-tsc": {
+      "name": "vue-tsc",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@vue/language-core"
+      ],
+      "effects": [],
+      "range": ">=3.0.2",
+      "nodes": [
+        "node_modules/vue-tsc"
+      ],
+      "fixAvailable": {
+        "name": "vue-tsc",
+        "version": "3.0.1",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 7,
+      "high": 49,
+      "critical": 0,
+      "total": 56
+    },
+    "dependencies": {
+      "prod": 596,
+      "dev": 228,
+      "optional": 157,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 909
+    }
+  }
+}

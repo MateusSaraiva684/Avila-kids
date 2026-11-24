@@ -1,0 +1,197 @@
+{
+  "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/produtos",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/categorias",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/carrinho",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/entrar",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/cadastro",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/minha-conta",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/admin",
+      "status": 503,
+      "noindex": true
+    },
+    {
+      "path": "/api/admin",
+      "status": 503,
+      "noindex": true
+    },
+    {
+      "path": "/rota-inexistente",
+      "status": 404,
+      "noindex": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/_nuxt/entry.BJW8xJ4m.css",
+      "status": 200,
+      "bytes": 37871,
+      "sha256": "4969ecb085b679112ad922efcf5506d5d9e16a95534246913e31a586ec58db27"
+    },
+    {
+      "path": "/_nuxt/BbLIV4OE.js",
+      "status": 200,
+      "bytes": 90207,
+      "sha256": "513dfbcf9d17beec2504a3a39a50f8733518d1f4eb75e34c1e0bb0bab1b9787a"
+    },
+    {
+      "path": "/_nuxt/C0nA4uOp.js",
+      "status": 200,
+      "bytes": 95478,
+      "sha256": "b034260df4af5968098b0e4f55a5c46e3153a7c96db5788fc2af233f7a8a8cb7"
+    },
+    {
+      "path": "/_nuxt/C6gfBxK4.js",
+      "status": 200,
+      "bytes": 35290,
+      "sha256": "9f792dc7fb06971fdc50daa5cf8486745cba1e3734b38c03dba1f6febc81562c"
+    },
+    {
+      "path": "/_nuxt/4NUV3Dls.js",
+      "status": 200,
+      "bytes": 6830,
+      "sha256": "94d29ab20ae155b897df630a0f00261f427a8b167d656986ddb8e9edd3964b1f"
+    },
+    {
+      "path": "/_nuxt/DHTEVLU1.js",
+      "status": 200,
+      "bytes": 355,
+      "sha256": "de6f35a66a614cf820ab56e21a2b4c61005f000a68fa7cdeb313362f4b4a67ef"
+    },
+    {
+      "path": "/_nuxt/MNSLBhLZ.js",
+      "status": 200,
+      "bytes": 7657,
+      "sha256": "2cb675e93e8391ec5fb5e55bc0ed2d9f7863494ec28ff28cf3daaacc77fb02f3"
+    },
+    {
+      "path": "/_nuxt/xMXeD0BF.js",
+      "status": 200,
+      "bytes": 88,
+      "sha256": "78fd9eac0627e323227d668d9addb6d7e76d5b16f801ea5a7f458e6a11713e9e"
+    },
+    {
+      "path": "/_nuxt/CihwYMZI.js",
+      "status": 200,
+      "bytes": 6976,
+      "sha256": "6d4ed9929c1e7158258f7319e57cb936ca07c922c4584641c5c93c083c2e1f2a"
+    },
+    {
+      "path": "/_nuxt/B52meU9j.js",
+      "status": 200,
+      "bytes": 3349,
+      "sha256": "363f11f8ff0640043dd261923da5d548b49faa5fe57942cbc8981c4643b4216f"
+    },
+    {
+      "path": "/_nuxt/y8MymsYk.js",
+      "status": 200,
+      "bytes": 103,
+      "sha256": "69b86ce7c0dafb87e18a613ded75bd65d63c5812d9b93b75a3af2f39b19b498e"
+    },
+    {
+      "path": "/_nuxt/CnO8UY91.js",
+      "status": 200,
+      "bytes": 676,
+      "sha256": "60701650884ddba728dd5e3174d0c3db3e2f05b8073485440e9723b689e06085"
+    },
+    {
+      "path": "/_nuxt/CQZgVwGV.js",
+      "status": 200,
+      "bytes": 846,
+      "sha256": "0f470f40da2cac570b482a340f440e02e6a5143fbcc31a15051507029781bb5f"
+    },
+    {
+      "path": "/_nuxt/D4XaaIXK.js",
+      "status": 200,
+      "bytes": 609,
+      "sha256": "0eee57eb351b61fbc49cf30c9ca8e98402fbc2c0fe5f5d8c5fe3bd6db95703ce"
+    },
+    {
+      "path": "/_nuxt/CBJaOI9Q.js",
+      "status": 200,
+      "bytes": 937,
+      "sha256": "f4572d978b6ccaa2aa08ec194331e5b389a26ddf3556dcca448b4f2d874bdf1e"
+    },
+    {
+      "path": "/_nuxt/Bm6gIZiW.js",
+      "status": 200,
+      "bytes": 11478,
+      "sha256": "7516db590c332468412d9d2a98c4a9a0baf63702fac2acb4700dfbf99d89f5de"
+    },
+    {
+      "path": "/_nuxt/DNgUNIFq.js",
+      "status": 200,
+      "bytes": 642,
+      "sha256": "f15fb80a38c4c73632b87e7aac24b31aa2eaca3e65bd901b0956561662fece76"
+    },
+    {
+      "path": "/images/brand/logo-avila-kids.jpg",
+      "status": 200,
+      "bytes": 43330,
+      "sha256": "92d1d8daf2dda694c6aacae78fe5968fe07f2c1a3f0587841b8537a066f6ece9"
+    },
+    {
+      "path": "/_nuxt/nunito-latin-variable.BzFMHfZw.woff2",
+      "status": 200,
+      "bytes": 39128,
+      "sha256": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793"
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/auth/sign-up/email",
+      "method": "POST",
+      "status": 503,
+      "emptyBodyOnly": true
+    },
+    {
+      "path": "/api/auth/sign-in/email",
+      "method": "POST",
+      "status": 503,
+      "emptyBodyOnly": true
+    },
+    {
+      "path": "/api/store/requests",
+      "method": "POST",
+      "status": 503,
+      "emptyBodyOnly": true
+    },
+    {
+      "path": "/api/admin/action",
+      "method": "POST",
+      "status": 503,
+      "emptyBodyOnly": true
+    }
+  ]
+}

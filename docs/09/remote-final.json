@@ -1,0 +1,255 @@
+{
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "worker": {
+    "placement": {},
+    "compatibility_date": "2026-11-17",
+    "compatibility_flags": [
+      "no_nodejs_compat_v2"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "version_upload"
+    },
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      }
+    ]
+  },
+  "latest": {
+    "id": "08c40c05-78e3-41a6-8cde-2cf9f40a8103",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-23T23:03:01.524591Z"
+  },
+  "checks": [
+    {
+      "results": [
+        {
+          "name": "0001_initial_schema.sql"
+        },
+        {
+          "name": "0002_stock_invariants.sql"
+        },
+        {
+          "name": "0003_commerce.sql"
+        },
+        {
+          "name": "0004_auth.sql"
+        },
+        {
+          "name": "0005_reservation_extension.sql"
+        },
+        {
+          "name": "0006_admin_bootstrap.sql"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.5443
+        },
+        "duration": 0.5443,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 6,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "users": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.0971
+        },
+        "duration": 0.0971,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "admins": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.0925
+        },
+        "duration": 0.0925,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "claims": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1011
+        },
+        "duration": 0.1011,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 1.7317
+        },
+        "duration": 1.7317,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 199,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.2675
+        },
+        "duration": 0.2675,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 507904,
+        "rows_read": 20,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    }
+  ],
+  "workers": [
+    {
+      "name": "aula-deploy",
+      "etag": "a039803d53bbd67fe70ae127a235cd08c7e3f6df9ca1d6ce1c4e0f99ba0691dc",
+      "modified_on": "2026-11-09T22:18:01.75854Z"
+    },
+    {
+      "name": "avila-kids-api",
+      "etag": "4ddb79699fe21c43b994f4bf599abdd4c6ed758bc593da9ac13b27f8f435861e",
+      "modified_on": "2026-11-16T22:45:17.900046Z"
+    },
+    {
+      "name": "avila-kids-homologacao",
+      "etag": "eb7b062162e23ed8ea5563247fd72451e1261081eaddc5860107c429d6ecd586",
+      "modified_on": "2026-11-23T23:03:02.77428Z"
+    }
+  ],
+  "workerUnchanged": true,
+  "deploymentUnchanged": true,
+  "otherWorkersUnchanged": true
+}

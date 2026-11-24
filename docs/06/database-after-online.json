@@ -1,0 +1,372 @@
+{
+  "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+  "info": {
+    "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "name": "avila-kids-db",
+    "created_at": "2026-11-23T22:57:27.868Z",
+    "version": "production",
+    "num_tables": 29,
+    "file_size": 495616,
+    "running_in_region": "WEUR",
+    "read_replication": {
+      "mode": "disabled"
+    },
+    "jurisdiction": null
+  },
+  "queries": [
+    {
+      "results": [
+        {
+          "table_name": "admin_memberships",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "admin_mfa_sessions",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "audit_logs",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_account",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_rate_limit",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_session",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_two_factor",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_user",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "auth_verification",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "categories",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "coupon_redemptions",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "coupons",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "customer_addresses",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "customer_favorites",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "customers",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "expenses",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "inventory_balances",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "inventory_movements",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "order_items",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "order_requests",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "order_status_history",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "orders",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "payment_records",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "product_images",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "product_variants",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "products",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "stock_reservations",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "table_name": "storefront_rate_limits",
+          "count": 0
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    },
+    {
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "success": true,
+      "changes": 0,
+      "rows_written": 0,
+      "changed_db": false
+    }
+  ]
+}

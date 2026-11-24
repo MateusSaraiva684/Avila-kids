@@ -1,0 +1,21 @@
+{
+  "dryRunOnly": true,
+  "configuration": "wrangler.admin-candidate.jsonc",
+  "inputCount": 65,
+  "forbiddenInputs": [],
+  "operatorCodeExcluded": true,
+  "secretValuesAvailable": false,
+  "uploaded": false,
+  "files": [
+    {
+      "path": ".cache/09/package/README.md",
+      "bytes": 123,
+      "sha256": "15c39a09fef9b81f78900a613269b71ad1f3028a83bf22b2a889e8e6c8b2651d"
+    },
+    {
+      "path": ".cache/09/package/entry.js",
+      "bytes": 1995295,
+      "sha256": "3dc73ad39f5efbd32aa001dcc7ded4126a0213ac545d49d2c3fafd5da178ccde"
+    }
+  ]
+}

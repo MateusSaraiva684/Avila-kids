@@ -1,0 +1,38 @@
+{
+  "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+  "version": "aba3d439-b663-47ba-92d9-3045b11a9dde",
+  "bundleSha256": "1f4eed8110137d079327387b6a909e4b3ee1987059843aabd792524bb95c1f2d",
+  "httpPassed": true,
+  "logs": {
+    "events": 34,
+    "outcomes": {
+      "ok": 34
+    },
+    "exceptions": [],
+    "cpuTimeReported": {
+      "min": 0,
+      "max": 101,
+      "average": 15
+    },
+    "versionIds": [
+      "aba3d439-b663-47ba-92d9-3045b11a9dde"
+    ]
+  },
+  "plan": {
+    "reportedByOwner": "Workers Free",
+    "billingApiVerified": false,
+    "billingApiStatus": 403,
+    "upgradeRequested": false
+  },
+  "remote": {
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      }
+    ],
+    "workersDev": true,
+    "previewsEnabled": false,
+    "existingWorkersUnchanged": true
+  }
+}

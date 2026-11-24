@@ -1,0 +1,16 @@
+{
+  "passed": 7,
+  "tests": [
+    "anonymous admin page/API refused on server",
+    "customer cannot reach page, API or mutate role through signup",
+    "bootstrap revokes pre-promotion session; fresh password + actual TOTP required",
+    "real Nuxt SSR dashboard and all existing sections accessible only to authorized owner",
+    "authorized mutation validates data/audits actor, CSRF refused, commerce and unconfigured mail stay closed",
+    "customer cannot mutate another account address; private reads remain scoped",
+    "role revocation and expired session refused immediately"
+  ],
+  "runtime": "built Nuxt in workerd with local disposable D1",
+  "browser": false,
+  "remoteMutations": false,
+  "realEmailsSent": false
+}

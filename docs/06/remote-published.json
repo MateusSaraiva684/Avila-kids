@@ -1,0 +1,259 @@
+{
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "settings": {
+    "placement": {},
+    "compatibility_date": "2026-11-17",
+    "compatibility_flags": [
+      "no_nodejs_compat_v2"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "version_upload"
+    },
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      }
+    ]
+  },
+  "deployments": {
+    "deployments": [
+      {
+        "id": "08c40c05-78e3-41a6-8cde-2cf9f40a8103",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "mateussaraiva684@gmail.com",
+        "annotations": {
+          "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-11-23T23:03:01.524591Z"
+      },
+      {
+        "id": "b5e280b3-7b42-4067-ae81-8c77f6277d1d",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "author_email": "mateussaraiva684@gmail.com",
+        "annotations": {
+          "workers/message": "04D SHA256 1f4eed8110137d079327387b6a909e4b3ee1...",
+          "workers/triggered_by": "upload"
+        },
+        "versions": [
+          {
+            "version_id": "aba3d439-b663-47ba-92d9-3045b11a9dde",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-11-18T00:23:31.975481Z"
+      }
+    ]
+  },
+  "version": {
+    "id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+    "number": 2,
+    "metadata": {
+      "created_on": "2026-11-23T23:03:00.062215Z",
+      "source": "wrangler",
+      "author_id": "bf4bfd5279310bf134418c4f8e2b7d49",
+      "author_email": "mateussaraiva684@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "version_upload"
+    },
+    "resources": {
+      "script": {
+        "etag": "eb7b062162e23ed8ea5563247fd72451e1261081eaddc5860107c429d6ecd586",
+        "handlers": [
+          "fetch",
+          "scheduled",
+          "email",
+          "queue",
+          "tail",
+          "trace"
+        ],
+        "last_deployed_from": "wrangler"
+      },
+      "script_runtime": {
+        "assets": {
+          "headers": {
+            "version": 2,
+            "rules": {
+              "/_nuxt/*": {
+                "set": {
+                  "cache-control": "public, max-age=31536000, immutable"
+                },
+                "unset": []
+              },
+              "/_nuxt/builds/*": {
+                "set": {
+                  "cache-control": "public, max-age=1, immutable"
+                },
+                "unset": []
+              },
+              "/_nuxt/builds/meta/*": {
+                "set": {
+                  "cache-control": "public, max-age=31536000, immutable"
+                },
+                "unset": []
+              },
+              "/admin": {
+                "set": {
+                  "cache-control": "no-store",
+                  "x-robots-tag": "noindex, nofollow"
+                },
+                "unset": []
+              },
+              "/admin/*": {
+                "set": {
+                  "cache-control": "no-store",
+                  "x-robots-tag": "noindex, nofollow"
+                },
+                "unset": []
+              },
+              "/minha-conta": {
+                "set": {
+                  "cache-control": "no-store",
+                  "x-robots-tag": "noindex, nofollow"
+                },
+                "unset": []
+              },
+              "/minha-conta/*": {
+                "set": {
+                  "cache-control": "no-store",
+                  "x-robots-tag": "noindex, nofollow"
+                },
+                "unset": []
+              }
+            }
+          },
+          "raw_headers": "/_nuxt/builds/meta/*\n  cache-control: public, max-age=31536000, immutable\n/_nuxt/builds/*\n  cache-control: public, max-age=1, immutable\n/admin\n  cache-control: no-store\n  x-robots-tag: noindex, nofollow\n/admin/*\n  cache-control: no-store\n  x-robots-tag: noindex, nofollow\n/minha-conta\n  cache-control: no-store\n  x-robots-tag: noindex, nofollow\n/minha-conta/*\n  cache-control: no-store\n  x-robots-tag: noindex, nofollow\n/_nuxt/*\n  cache-control: public, max-age=31536000, immutable",
+          "serve_directly": false,
+          "raw_run_worker_first": true,
+          "base_path": "/"
+        },
+        "compatibility_date": "2026-11-17",
+        "compatibility_flags": [
+          "no_nodejs_compat_v2"
+        ],
+        "usage_model": "standard"
+      },
+      "bindings": [
+        {
+          "name": "ASSETS",
+          "type": "assets"
+        },
+        {
+          "name": "AUTH_ENABLED",
+          "text": "false",
+          "type": "plain_text"
+        },
+        {
+          "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+          "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+          "name": "DB",
+          "type": "d1"
+        },
+        {
+          "name": "STORE_ENABLED",
+          "text": "false",
+          "type": "plain_text"
+        }
+      ]
+    }
+  },
+  "subdomain": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "databases": [
+    {
+      "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+      "name": "avila-kids-db",
+      "created_at": "2026-11-23T22:57:27.868Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 12288
+    },
+    {
+      "uuid": "fb4e65e1-076c-48b0-99c3-b04ffa8cf492",
+      "name": "avila-kids-api",
+      "created_at": "2026-11-16T22:44:41.838Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 40960
+    },
+    {
+      "uuid": "99910aa8-ca8d-4ea8-a405-cff492ca1c0d",
+      "name": "biblioteca-db",
+      "created_at": "2026-10-19T22:53:03.675Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 20480
+    }
+  ],
+  "workers": [
+    {
+      "id": "aula-deploy",
+      "modified_on": "2026-11-09T22:18:01.75854Z",
+      "etag": "a039803d53bbd67fe70ae127a235cd08c7e3f6df9ca1d6ce1c4e0f99ba0691dc"
+    },
+    {
+      "id": "avila-kids-api",
+      "modified_on": "2026-11-16T22:45:17.900046Z",
+      "etag": "4ddb79699fe21c43b994f4bf599abdd4c6ed758bc593da9ac13b27f8f435861e"
+    },
+    {
+      "id": "avila-kids-homologacao",
+      "modified_on": "2026-11-23T23:03:02.77428Z",
+      "etag": "eb7b062162e23ed8ea5563247fd72451e1261081eaddc5860107c429d6ecd586"
+    }
+  ]
+}

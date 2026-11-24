@@ -1,0 +1,228 @@
+{
+  "date": "2026-11-23",
+  "classification": "CONCLUÍDO COM RESSALVAS",
+  "account": {
+    "id": "877afdf90675948785f376de59d90ad9",
+    "owner": "mateussaraiva684@gmail.com",
+    "identity_verified_via": [
+      "Cloudflare MCP whoami",
+      "Cloudflare Accounts API",
+      "Wrangler whoami"
+    ]
+  },
+  "scope": "One new D1 and only avila-kids-homologacao; no commercial activation",
+  "database": {
+    "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "name": "avila-kids-db",
+    "created_at": "2026-11-23T22:57:27.868Z",
+    "version": "production",
+    "file_size": 8192,
+    "num_tables": 0,
+    "created_in_region": "WEUR",
+    "jurisdiction": null,
+    "read_replication": {
+      "mode": "disabled"
+    }
+  },
+  "schema": {
+    "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "schema_matches_local": true,
+    "five_migrations_recorded": true,
+    "domain_tables": 28,
+    "strict_tables": 28,
+    "explicit_indexes": 25,
+    "triggers": 48,
+    "foreign_key_rows": 28,
+    "foreign_keys_enabled": true,
+    "foreign_key_check": "no violations",
+    "quick_check": "ok",
+    "all_domain_tables_empty": true,
+    "schema_sha256_preserved": [
+      {
+        "name": "0001_initial_schema.sql",
+        "sha256": "c894cb7ee34ea58e7106ee022d79209518ce5aedd4469c7451e7579a9a6cb2e0"
+      },
+      {
+        "name": "0002_stock_invariants.sql",
+        "sha256": "c1d6f991216897d866407b12586272f9f1d64852dc2ce4b24e5c715da504e780"
+      },
+      {
+        "name": "0003_commerce.sql",
+        "sha256": "30eb30dadcb1e3f4ba75cb0c9a49210c1eace60e0f9a56662b3e27b7d2785561"
+      },
+      {
+        "name": "0004_auth.sql",
+        "sha256": "ffd3fbed38ede478044eee35f4fedf0ec15e9224a8c3f5bc59c18538296695c4"
+      },
+      {
+        "name": "0005_reservation_extension.sql",
+        "sha256": "06aa766f8b2363732b5aac6db37e365ad6817cd76b02a95f003f5a99974bb9c8"
+      }
+    ]
+  },
+  "worker": {
+    "name": "avila-kids-homologacao",
+    "url": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+    "version_id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+    "deployment_id": "08c40c05-78e3-41a6-8cde-2cf9f40a8103",
+    "active_percentage": 100,
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      }
+    ],
+    "package_sha256": "3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+    "package_identical_to_dry_run": true
+  },
+  "tests": {
+    "npm run check": {
+      "exit": 0,
+      "unit": 60
+    },
+    "npm run test:d1": {
+      "exit": 0,
+      "groups": 37,
+      "details": {
+        "inventory": {
+          "passed": 19,
+          "tests": [
+            "migrations_empty_database_reapplication_and_strict_tables",
+            "catalog_creation_variants_sku_uniqueness_and_normalization",
+            "foreign_keys_and_image_belongs_to_same_product",
+            "integer_money_discount_limits_and_explicit_states",
+            "stock_ledger_idempotency_and_conflicting_payload",
+            "invalid_stock_and_direct_balance_mutation_rejected",
+            "multiple_order_items_reservations_and_repeated_confirmation",
+            "historical_prices_survive_catalog_changes",
+            "reservation_above_available_and_reduction_below_reserved_rejected",
+            "cancellation_twice_releases_only_once",
+            "last_unit_concurrent_real_d1_calls_one_winner",
+            "mid_statement_failure_rolls_back_all_items_and_history",
+            "d1_batch_failure_after_confirmation_rolls_back_order_stock_and_ledger",
+            "physical_and_online_use_same_ledger_and_terminal_cannot_cancel",
+            "reservation_cannot_be_consumed_independently_of_order",
+            "expiry_uses_database_clock_and_cannot_release_twice",
+            "customer_addresses_payment_expense_and_coupon_relationships",
+            "minimal_audit_metadata_and_immutable_logs",
+            "final_foreign_keys_and_ledger_reservation_reconciliation"
+          ],
+          "runtime": "Wrangler/workerd D1 local",
+          "concurrency": "Overlapping real D1 calls via Promise.allSettled in one local Worker; no distributed guarantee"
+        },
+        "commerce": {
+          "passed": 11,
+          "tests": [
+            "public_projection_filters_prices_and_private_fields",
+            "request_is_atomic_draft_no_stock_debit_no_message_assumption",
+            "concurrent_request_retry_persists_once",
+            "confirmation_reserves_cancel_releases_once_and_audits",
+            "reservation_extension_atomic_idempotent_and_no_revival",
+            "expired_draft_never_confirmed_no_stock_release",
+            "coupons_pending_only_consume_at_confirmation_concurrent_limit",
+            "stacking_config_fixed_discount_and_customer_limit",
+            "physical_sale_atomic_receipt_retry_shared_stock_payment_and_reports",
+            "reports_exclude_new_drafts_and_cancelled_requests",
+            "customer_scope_addresses_orders_favorites"
+          ]
+        },
+        "auth": {
+          "passed": 7,
+          "tests": [
+            "better_auth_real_signup_hash_session_secure_cookies_no_role_escalation",
+            "csrf_origin_and_invalid_password_rejected",
+            "totp_enrollment_real_code_encrypted_secret_and_backup_codes",
+            "bootstrap_revokes_existing_sessions_password_only_cannot_admin_then_real_mfa",
+            "session_revocation_logout_and_tampered_cookie_denied",
+            "backup_code_once_and_expired_session_denied",
+            "persistent_login_rate_limit_and_recovery_fail_closed"
+          ],
+          "library": "better-auth 1.7.27",
+          "runtime": "real D1/workerd, no mocked sessions or MFA"
+        }
+      }
+    },
+    "npm run check:cloudflare": {
+      "exit": 0,
+      "public_routes": 13,
+      "admin_requests": 30,
+      "demo_images_excluded": 10
+    },
+    "npm run test:commerce:http": {
+      "exit": 0,
+      "persistent_remote_data_used": false
+    },
+    "exact_homologacao_config_local": {
+      "exit": 0,
+      "flags_disabled": true,
+      "db_local_only": true
+    },
+    "online": {
+      "exit": 0,
+      "base_public_routes": 13,
+      "base_admin_requests": 30,
+      "additional_route_checks": 10,
+      "assets_matched_by_bytes": 19,
+      "blocked_post_apis": 4
+    }
+  },
+  "backup": {
+    "source": "export oficial do D1 exclusivo pós-migrações",
+    "sha256": "bad82175766983bf820c37352356cb15567749ca07db46952a4670fedcde6c33",
+    "bytes": 37181,
+    "local_sqlite_restore": "in-memory disposable",
+    "quick_check": "ok",
+    "foreign_key_check": [],
+    "empty_domain_tables": 28,
+    "migrations": 5,
+    "remote_restore_performed": false,
+    "time_travel": {
+      "bookmark": "00000000-00000014-0000512c-0a75f4d36006c679816b35aa8257a5aa"
+    }
+  },
+  "preservation": {
+    "existing_databases_unchanged": true,
+    "other_workers_unchanged": true,
+    "no_admin_created": true,
+    "all_domain_tables_empty_after_online": true,
+    "local_configs_and_dev_commerce_unchanged": true,
+    "historic_migrations_unchanged": true,
+    "academic_api_unchanged": true,
+    "guards_unchanged": true,
+    "no_R2_DNS_billing_mutations": true,
+    "no_commit_push": true
+  },
+  "limitations": [
+    "Billing API returned 403 (OAuth lacks Billing Read); historical owner confirmation is Workers Free. Conservative Free quotas used, current paid subscriptions not independently audited.",
+    "Public HTTP verified; browser hydration/responsiveness not tested in this infrastructure-only task.",
+    "Actual restoration tested only for the empty schema in disposable SQLite memory; no remote restore or populated production recovery rehearsal.",
+    "Login, dashboard, catalog and ordering intentionally disabled."
+  ],
+  "free_limits_reference": {
+    "databases": 10,
+    "databases_before": 2,
+    "databases_after": 3,
+    "per_database_bytes": 500000000,
+    "account_storage_bytes": 5000000000,
+    "rows_read_per_day": 5000000,
+    "rows_written_per_day": 100000,
+    "time_travel_days": 7,
+    "billing_api": "403; no billing mutation attempted"
+  }
+}

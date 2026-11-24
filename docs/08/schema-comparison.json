@@ -1,0 +1,38 @@
+{
+  "schema_matches_local": true,
+  "migrations": [
+    {
+      "name": "0001_initial_schema.sql",
+      "sha256": "c894cb7ee34ea58e7106ee022d79209518ce5aedd4469c7451e7579a9a6cb2e0"
+    },
+    {
+      "name": "0002_stock_invariants.sql",
+      "sha256": "c1d6f991216897d866407b12586272f9f1d64852dc2ce4b24e5c715da504e780"
+    },
+    {
+      "name": "0003_commerce.sql",
+      "sha256": "30eb30dadcb1e3f4ba75cb0c9a49210c1eace60e0f9a56662b3e27b7d2785561"
+    },
+    {
+      "name": "0004_auth.sql",
+      "sha256": "ffd3fbed38ede478044eee35f4fedf0ec15e9224a8c3f5bc59c18538296695c4"
+    },
+    {
+      "name": "0005_reservation_extension.sql",
+      "sha256": "06aa766f8b2363732b5aac6db37e365ad6817cd76b02a95f003f5a99974bb9c8"
+    },
+    {
+      "name": "0006_admin_bootstrap.sql",
+      "sha256": "61e59be836fc25b93918eafd08bd852605b39987d6c4bc1885ade4eda7855866"
+    }
+  ],
+  "domain_tables": 29,
+  "strict_tables": 29,
+  "triggers": 53,
+  "explicit_indexes": 26,
+  "foreign_keys_match_local": true,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "all_domain_tables_empty": true,
+  "read_only_validation": true
+}

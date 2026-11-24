@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "avila-kids-homologacao",
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "main": "homologacao/entry.mjs",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": [
+    "no_nodejs_compat_v2"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output-cloudflare/public",
+    "run_worker_first": true
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": false,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "avila-kids-db",
+      "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+      "migrations_dir": "server/database/migrations",
+      "remote": false
+    }
+  ],
+  "vars": {
+    "AUTH_ENABLED": "false",
+    "STORE_ENABLED": "false"
+  },
+  "keep_vars": true
+}

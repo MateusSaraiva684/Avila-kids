@@ -1,0 +1,19 @@
+{
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "created": {
+    "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "name": "avila-kids-db",
+    "created_at": "2026-11-23T22:57:27.868Z",
+    "version": "production",
+    "file_size": 8192,
+    "num_tables": 0,
+    "created_in_region": "WEUR",
+    "jurisdiction": null,
+    "read_replication": {
+      "mode": "disabled"
+    }
+  },
+  "success": true,
+  "created_only_one": true,
+  "billing_mutations": false
+}

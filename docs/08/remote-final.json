@@ -1,0 +1,86 @@
+{
+  "worker": {
+    "placement": {},
+    "compatibility_date": "2026-11-17",
+    "compatibility_flags": [
+      "no_nodejs_compat_v2"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "version_upload"
+    },
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      }
+    ]
+  },
+  "latest": {
+    "id": "08c40c05-78e3-41a6-8cde-2cf9f40a8103",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-23T23:03:01.524591Z"
+  },
+  "other_workers": [
+    {
+      "id": "aula-deploy",
+      "etag": "a039803d53bbd67fe70ae127a235cd08c7e3f6df9ca1d6ce1c4e0f99ba0691dc",
+      "modified_on": "2026-11-09T22:18:01.75854Z"
+    },
+    {
+      "id": "avila-kids-api",
+      "etag": "4ddb79699fe21c43b994f4bf599abdd4c6ed758bc593da9ac13b27f8f435861e",
+      "modified_on": "2026-11-16T22:45:17.900046Z"
+    }
+  ],
+  "workerUnchanged": true,
+  "deploymentUnchanged": true,
+  "otherWorkersUnchanged": true
+}

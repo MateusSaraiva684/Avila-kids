@@ -1,0 +1,10 @@
+{
+  "migrations": 7,
+  "domainTables": 31,
+  "triggers": 59,
+  "explicitIndexes": 26,
+  "allStrict": true,
+  "migration0007Sha256": "22c1cf0d42d10ef76c94dbedcae9152a50a360012c6892aa4ae24ed66955ead0",
+  "remoteMigrationsUnchanged": 6,
+  "appliedRemotely": false
+}

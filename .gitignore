@@ -1,0 +1,33 @@
+# Nuxt dev/build outputs
+.output
+.output-cloudflare
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Test coverage
+coverage
+
+# Cloudflare local state and local secrets
+.wrangler
+.dev.vars
+.dev.vars.*

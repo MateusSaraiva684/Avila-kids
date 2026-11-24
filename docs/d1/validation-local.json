@@ -1,0 +1,26 @@
+{
+  "passed": 19,
+  "tests": [
+    "migrations_empty_database_reapplication_and_strict_tables",
+    "catalog_creation_variants_sku_uniqueness_and_normalization",
+    "foreign_keys_and_image_belongs_to_same_product",
+    "integer_money_discount_limits_and_explicit_states",
+    "stock_ledger_idempotency_and_conflicting_payload",
+    "invalid_stock_and_direct_balance_mutation_rejected",
+    "multiple_order_items_reservations_and_repeated_confirmation",
+    "historical_prices_survive_catalog_changes",
+    "reservation_above_available_and_reduction_below_reserved_rejected",
+    "cancellation_twice_releases_only_once",
+    "last_unit_concurrent_real_d1_calls_one_winner",
+    "mid_statement_failure_rolls_back_all_items_and_history",
+    "d1_batch_failure_after_confirmation_rolls_back_order_stock_and_ledger",
+    "physical_and_online_use_same_ledger_and_terminal_cannot_cancel",
+    "reservation_cannot_be_consumed_independently_of_order",
+    "expiry_uses_database_clock_and_cannot_release_twice",
+    "customer_addresses_payment_expense_and_coupon_relationships",
+    "minimal_audit_metadata_and_immutable_logs",
+    "final_foreign_keys_and_ledger_reservation_reconciliation"
+  ],
+  "runtime": "Wrangler/workerd D1 local",
+  "concurrency": "Overlapping real D1 calls via Promise.allSettled in one local Worker; no distributed guarantee"
+}

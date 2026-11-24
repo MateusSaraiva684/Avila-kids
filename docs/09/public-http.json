@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "server": "cloudflare"
+  },
+  {
+    "path": "/admin",
+    "status": 503,
+    "server": "cloudflare"
+  },
+  {
+    "path": "/api/admin",
+    "status": 503,
+    "server": "cloudflare"
+  },
+  {
+    "path": "/api/auth/get-session",
+    "status": 503,
+    "server": "cloudflare"
+  }
+]

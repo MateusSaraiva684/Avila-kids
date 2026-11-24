@@ -1,0 +1,11 @@
+{
+  "local_migrations": 6,
+  "remote_migrations_unchanged": 5,
+  "local_schema_counts": {
+    "index": 26,
+    "table": 29,
+    "trigger": 53
+  },
+  "pending_remote_migration": "0006_admin_bootstrap.sql",
+  "migration_sha256": "61e59be836fc25b93918eafd08bd852605b39987d6c4bc1885ade4eda7855866"
+}

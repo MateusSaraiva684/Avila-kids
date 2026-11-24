@@ -1,0 +1,14 @@
+{
+  "sourceMaps": 35,
+  "sources": 193,
+  "matchingSources": [],
+  "matchingCodeFiles": [],
+  "reachableModules": 36,
+  "external": [
+    "node:process",
+    "cloudflare:workers",
+    "node:events",
+    "node:buffer",
+    "node:timers"
+  ]
+}

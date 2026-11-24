@@ -1,0 +1,16 @@
+{
+  "changedExistingFiles": [
+    "tests/admin-http.mjs",
+    "docs/D1_SCHEMA.md",
+    "docs/VALIDATION.md",
+    "docs/ARCHITECTURE.md",
+    "docs/HOMOLOGACAO.md",
+    "README.md"
+  ],
+  "removedFiles": [],
+  "newTestHelper": "tests/helpers/workerd-resources.mjs",
+  "newEvidenceDirectory": "docs/08",
+  "backendUiAssetsMigrationsConfigAndLockfilePreserved": true,
+  "dependenciesInstalled": false,
+  "commitsOrPush": false
+}

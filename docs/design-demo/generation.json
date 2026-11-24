@@ -1,0 +1,32 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Private local design preview only; not real Avila Kids products",
+  "date": "2026-11-16",
+  "images": [
+    {
+      "key": "banner-infantil-demo",
+      "prompt": "Use case: photorealistic-natural. Create an original photorealistic image for a PRIVATE LOCAL DESIGN DEMO of a children's fashion boutique. This is AI-generated illustrative content, not a real product or collection. No text, logos, watermarks, bee mascots or graphic interface. Preserve natural fabric detail, professional soft lighting, warm ivory and pastel art direction. Editorial fashion photograph of two entirely fictional children, one about 7 and another about 10, smiling naturally together. Modern age-appropriate colorful everyday clothes: a rose-pink cotton dress and a light blue overshirt with cream trousers. Simple warm cream studio backdrop. Full length from head to shoes, generous safe margins above heads and below shoes; children centered together within the middle 70% of the frame. Portrait 4:5 composition suitable for the right-hand photo area of a responsive website hero, all facial and clothing details unobstructed. Soft natural light, relaxed candid warmth, realistic proportions. Background edges remain quiet so separate HTML text can sit next to the image. Do not imitate any real child or photograph. Photograph only; do not embed text.",
+      "source": "/home/mateus/.codex/generated_images/01a1e54b-e35a-7ae0-a4b1-fc43c0db8254/exec-3fbc8d80-dd64-4ece-a578-f2f71cf1f24a.png"
+    },
+    {
+      "key": "conjunto-amarelo-demo",
+      "prompt": "Use case: product-mockup. Create an original photorealistic image for a PRIVATE LOCAL DESIGN DEMO of a children's fashion boutique. This is AI-generated illustrative content, not a real product or collection. No text, logos, watermarks, bee mascots or graphic interface. Preserve natural fabric detail, professional soft lighting, warm ivory and pastel art direction. Vertical 4:5 premium ecommerce studio product photograph: one unbranded mustard honey yellow children's cotton sweatshirt and matching shorts, neatly arranged together on a light ivory background with a simple wooden hanger for the sweatshirt. Full outfit completely visible, centered, balanced empty space around all garment edges. Realistic seams, cuffs and cotton knit texture. Straight-on camera, soft professional shadows, understated high-end children's boutique styling. No person or mannequin, no prices, no labels with writing.",
+      "source": "/home/mateus/.codex/generated_images/01a1e54b-e35a-7ae0-a4b1-fc43c0db8254/exec-c3a9dd6b-4b97-4d21-9b5e-36cf2a889c89.png"
+    },
+    {
+      "key": "vestido-rosa-demo",
+      "prompt": "Use case: product-mockup. Create an original photorealistic image for a PRIVATE LOCAL DESIGN DEMO of a children's fashion boutique. This is AI-generated illustrative content, not a real product or collection. No text, logos, watermarks, bee mascots or graphic interface. Preserve natural fabric detail, professional soft lighting, warm ivory and pastel art direction. Vertical 4:5 premium ecommerce studio product photograph: one unbranded peach-pink children's dress with delicate small tonal floral print, short sleeves and softly gathered skirt, on a simple natural wood hanger against warm ivory. Whole garment centered, completely visible with generous edge clearance. Real cotton texture, natural drape, clean straight-on camera and gentle professional shadows. Sophisticated playful boutique styling. No person or mannequin, no prices, no text.",
+      "source": "/home/mateus/.codex/generated_images/01a1e54b-e35a-7ae0-a4b1-fc43c0db8254/exec-d7166c4a-f0b3-4734-b1c5-09ef1c68a961.png"
+    },
+    {
+      "key": "camiseta-juvenil-demo",
+      "prompt": "Use case: product-mockup. Create an original photorealistic image for a PRIVATE LOCAL DESIGN DEMO of a children's fashion boutique. This is AI-generated illustrative content, not a real product or collection. No text, logos, watermarks, bee mascots or graphic interface. Preserve natural fabric detail, professional soft lighting, warm ivory and pastel art direction. Vertical 4:5 premium ecommerce studio product photograph: a single unbranded youthful navy blue and cream striped cotton polo shirt sized for an adolescent, simple cream collar, natural wooden hanger against warm light ivory background. Entire shirt centered and completely visible, generous margins. Modern gender-neutral design, real fabric texture and seams, straight-on camera, gentle studio shadows. No person or mannequin, no price, no writing.",
+      "source": "/home/mateus/.codex/generated_images/01a1e54b-e35a-7ae0-a4b1-fc43c0db8254/exec-df37f789-aa06-4aaf-9490-90717f956c20.png"
+    },
+    {
+      "key": "conjunto-bebe-demo",
+      "prompt": "Use case: product-mockup. Create an original photorealistic image for a PRIVATE LOCAL DESIGN DEMO of a children's fashion boutique. This is AI-generated illustrative content, not a real product or collection. No text, logos, watermarks, bee mascots or graphic interface. Preserve natural fabric detail, professional soft lighting, warm ivory and pastel art direction. Vertical 4:5 premium ecommerce studio product photograph: a delicate unbranded two-piece baby outfit in soft sage green and warm cream, long-sleeved cotton top and matching soft trousers, neatly arranged together on ivory backdrop with a small natural wood hanger. Entire outfit centered and completely visible with generous whitespace. Natural cotton texture and stitching, subtle shadows, gender-neutral refined boutique style, cohesive with pastel pink, honey yellow and soft blue ecommerce collection. No person, no mannequin, no accessories hiding clothing, no price or writing.",
+      "source": "/home/mateus/.codex/generated_images/01a1e54b-e35a-7ae0-a4b1-fc43c0db8254/exec-5bcb6544-1e35-434e-abae-df502b4cf569.png"
+    }
+  ]
+}

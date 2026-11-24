@@ -1,0 +1,250 @@
+ .env.example                                              |    23 [32m+[m
+ .gitignore                                                |    33 [32m+[m
+ .nvmrc                                                    |     1 [32m+[m
+ README.md                                                 |   128 [32m+[m
+ api/README.md                                             |   111 [32m+[m
+ api/migrations/0001_initial.sql                           |    15 [32m+[m
+ api/package-lock.json                                     |  1616 [32m+++[m
+ api/package.json                                          |    18 [32m+[m
+ api/src/index.js                                          |   207 [32m+[m
+ api/src/password.js                                       |    13 [32m+[m
+ api/tests/api.test.mjs                                    |   163 [32m+[m
+ api/tests/http-smoke.mjs                                  |    42 [32m+[m
+ api/wrangler.jsonc                                        |    16 [32m+[m
+ app/app.vue                                               |     7 [32m+[m
+ app/assets/css/main.css                                   |   167 [32m+[m
+ app/assets/design-demo/banner-infantil-demo-small.webp    |   Bin [31m0[m -> [32m19040[m bytes
+ app/assets/design-demo/banner-infantil-demo.webp          |   Bin [31m0[m -> [32m51448[m bytes
+ app/assets/design-demo/camiseta-juvenil-demo-small.webp   |   Bin [31m0[m -> [32m9266[m bytes
+ app/assets/design-demo/camiseta-juvenil-demo.webp         |   Bin [31m0[m -> [32m25442[m bytes
+ app/assets/design-demo/conjunto-amarelo-demo-small.webp   |   Bin [31m0[m -> [32m8234[m bytes
+ app/assets/design-demo/conjunto-amarelo-demo.webp         |   Bin [31m0[m -> [32m24364[m bytes
+ app/assets/design-demo/conjunto-bebe-demo-small.webp      |   Bin [31m0[m -> [32m6102[m bytes
+ app/assets/design-demo/conjunto-bebe-demo.webp            |   Bin [31m0[m -> [32m19058[m bytes
+ app/assets/design-demo/vestido-rosa-demo-small.webp       |   Bin [31m0[m -> [32m13992[m bytes
+ app/assets/design-demo/vestido-rosa-demo.webp             |   Bin [31m0[m -> [32m48558[m bytes
+ app/assets/fonts/nunito-latin-variable.woff2              |   Bin [31m0[m -> [32m39128[m bytes
+ app/components/AccountAuthForm.vue                        |    37 [32m+[m
+ app/components/AdminDataTable.vue                         |     6 [32m+[m
+ app/components/AdminRecordForm.vue                        |    19 [32m+[m
+ app/components/AdminUnavailable.vue                       |    23 [32m+[m
+ app/components/AdminWorkspace.vue                         |    86 [32m+[m
+ app/components/BaseButton.vue                             |     9 [32m+[m
+ app/components/BaseInput.vue                              |    12 [32m+[m
+ app/components/BrandLogo.vue                              |    10 [32m+[m
+ app/components/CatalogCard.vue                            |    15 [32m+[m
+ app/components/CategoryCard.vue                           |    11 [32m+[m
+ app/components/CategoryShortcuts.vue                      |    11 [32m+[m
+ app/components/DesignDemoNotice.vue                       |     5 [32m+[m
+ app/components/DesignDemoShowcase.vue                     |    46 [32m+[m
+ app/components/EmptyState.vue                             |    12 [32m+[m
+ app/components/MediaPlaceholder.vue                       |    15 [32m+[m
+ app/components/MobileBottomNavigation.vue                 |    23 [32m+[m
+ app/components/MobileNavigation.vue                       |    27 [32m+[m
+ app/components/PagePlaceholder.vue                        |    15 [32m+[m
+ app/components/ProductCard.vue                            |    28 [32m+[m
+ app/components/PromoBadge.vue                             |     8 [32m+[m
+ app/components/SearchField.vue                            |     7 [32m+[m
+ app/components/StoreBanner.vue                            |    27 [32m+[m
+ app/components/UiIcon.vue                                 |    26 [32m+[m
+ app/components/UiStatus.vue                               |    10 [32m+[m
+ app/composables/useAuthLinkToken.ts                       |    12 [32m+[m
+ app/composables/useDesignDemo.ts                          |    15 [32m+[m
+ app/composables/useShopping.ts                            |    28 [32m+[m
+ app/design-demo/content.ts                                |    25 [32m+[m
+ app/design-demo/types.ts                                  |    21 [32m+[m
+ app/error.vue                                             |    15 [32m+[m
+ app/layouts/account.vue                                   |    10 [32m+[m
+ app/layouts/default.vue                                   |    42 [32m+[m
+ app/middleware/admin-unavailable.global.ts                |    11 [32m+[m
+ app/pages/admin/[[...path]].vue                           |     7 [32m+[m
+ app/pages/cadastro.vue                                    |     6 [32m+[m
+ app/pages/carrinho.vue                                    |    48 [32m+[m
+ app/pages/categorias.vue                                  |     7 [32m+[m
+ app/pages/contato.vue                                     |    13 [32m+[m
+ app/pages/entrar.vue                                      |     7 [32m+[m
+ app/pages/favoritos.vue                                   |    17 [32m+[m
+ app/pages/index.vue                                       |    33 [32m+[m
+ app/pages/minha-conta/enderecos.vue                       |    19 [32m+[m
+ app/pages/minha-conta/index.vue                           |    39 [32m+[m
+ app/pages/minha-conta/pedidos.vue                         |    10 [32m+[m
+ app/pages/produtos/[slug].vue                             |    28 [32m+[m
+ app/pages/produtos/index.vue                              |    32 [32m+[m
+ app/pages/recuperar-senha.vue                             |    19 [32m+[m
+ app/pages/redefinir-senha.vue                             |    24 [32m+[m
+ app/pages/sobre.vue                                       |    10 [32m+[m
+ app/pages/verificar-email.vue                             |    19 [32m+[m
+ app/plugins/shopping.client.ts                            |    25 [32m+[m
+ app/utils/design-demo.ts                                  |     4 [32m+[m
+ app/utils/money.ts                                        |     1 [32m+[m
+ docs/05/IMPLEMENTATION.md                                 |   122 [32m+[m
+ docs/05/READINESS.md                                      |    59 [32m+[m
+ docs/05/audit-production.json                             |   203 [32m+[m
+ docs/05/audit.json                                        |   203 [32m+[m
+ docs/05/validation.json                                   |   130 [32m+[m
+ docs/06/BACKUP_RECOVERY.md                                |    82 [32m+[m
+ docs/06/REPORT.md                                         |   116 [32m+[m
+ docs/06/backup-validation.json                            |    14 [32m+[m
+ docs/06/database-after-online.json                        |   372 [32m+[m
+ docs/06/database-before-migrations.json                   |    38 [32m+[m
+ docs/06/database-created.json                             |    19 [32m+[m
+ docs/06/online-http.json                                  |   197 [32m+[m
+ docs/06/predeploy-remote.json                             |    86 [32m+[m
+ docs/06/preservation.json                                 |    17 [32m+[m
+ docs/06/remote-before.json                                |    83 [32m+[m
+ docs/06/remote-published.json                             |   259 [32m+[m
+ docs/06/remote-schema-validation.json                     |  1382 [32m++[m
+ docs/06/result.json                                       |   228 [32m+[m
+ docs/06/schema-comparison.json                            |    36 [32m+[m
+ docs/07/ACTIVATION.md                                     |    51 [32m+[m
+ docs/07/REPORT.md                                         |   116 [32m+[m
+ docs/07/admin-http.json                                   |    16 [32m+[m
+ docs/07/deployment-readonly.json                          |    20 [32m+[m
+ docs/07/local-schema.json                                 |    11 [32m+[m
+ docs/07/preservation.json                                 |    36 [32m+[m
+ docs/07/remote-readonly.json                              |   116 [32m+[m
+ docs/07/result.json                                       |   189 [32m+[m
+ docs/08/FINISH.md                                         |    69 [32m+[m
+ docs/08/REPORT.md                                         |    65 [32m+[m
+ docs/08/artifact.json                                     |    22 [32m+[m
+ docs/08/backup.json                                       |    25 [32m+[m
+ docs/08/local-resources.json                              |   125 [32m+[m
+ docs/08/preservation.json                                 |    16 [32m+[m
+ docs/08/public-http.json                                  |    34 [32m+[m
+ docs/08/remote-before.json                                |   171 [32m+[m
+ docs/08/remote-final.json                                 |    86 [32m+[m
+ docs/08/remote-schema.json                                |  1363 [32m++[m
+ docs/08/result.json                                       |   262 [32m+[m
+ docs/08/schema-comparison.json                            |    38 [32m+[m
+ docs/09/ACTIVATION_WITHOUT_DOMAIN.md                      |   145 [32m+[m
+ docs/09/REPORT.md                                         |    60 [32m+[m
+ docs/09/artifact.json                                     |    21 [32m+[m
+ docs/09/backup.json                                       |    23 [32m+[m
+ docs/09/local-resources.json                              |   146 [32m+[m
+ docs/09/local-schema.json                                 |    10 [32m+[m
+ docs/09/preservation.json                                 |    67 [32m+[m
+ docs/09/public-http.json                                  |    22 [32m+[m
+ docs/09/remote-before.json                                |   265 [32m+[m
+ docs/09/remote-final.json                                 |   255 [32m+[m
+ docs/09/result.json                                       |   294 [32m+[m
+ docs/ARCHITECTURE.md                                      |    96 [32m+[m
+ docs/CLOUDFLARE_ARCHITECTURE.md                           |   132 [32m+[m
+ docs/D1_SCHEMA.md                                         |   157 [32m+[m
+ docs/DATABASE_PLAN.md                                     |    74 [32m+[m
+ docs/DEPENDENCY_SECURITY_AUDIT.md                         |   144 [32m+[m
+ docs/DESIGN_SYSTEM.md                                     |   205 [32m+[m
+ docs/HOMOLOGACAO.md                                       |    93 [32m+[m
+ "docs/P\303\241gina inicial da \303\201vila Kids.png"     |   Bin [31m0[m -> [32m1670172[m bytes
+ docs/ROADMAP.md                                           |    26 [32m+[m
+ docs/VALIDATION.md                                        |   454 [32m+[m
+ docs/d1/validation-local.json                             |    26 [32m+[m
+ docs/design-demo/README.md                                |    49 [32m+[m
+ docs/design-demo/generation.json                          |    32 [32m+[m
+ docs/design-demo/originals/banner-infantil-demo.png       |   Bin [31m0[m -> [32m1856734[m bytes
+ docs/design-demo/originals/camiseta-juvenil-demo.png      |   Bin [31m0[m -> [32m2059938[m bytes
+ docs/design-demo/originals/conjunto-amarelo-demo.png      |   Bin [31m0[m -> [32m2022524[m bytes
+ docs/design-demo/originals/conjunto-bebe-demo.png         |   Bin [31m0[m -> [32m1935140[m bytes
+ docs/design-demo/originals/vestido-rosa-demo.png          |   Bin [31m0[m -> [32m2060956[m bytes
+ docs/homologacao/result.json                              |    38 [32m+[m
+ docs/security/04a-s/audit-after.json                      |  1378 [32m++[m
+ docs/security/04a-s/audit-before.json                     |  1307 [32m++[m
+ docs/security/04a-s/audit-production-after.json           |  1111 [32m++[m
+ docs/security/04a-s/audit-production-before.json          |  1111 [32m++[m
+ docs/security/04a-s/lock-changes.json                     |    57 [32m+[m
+ docs/security/04a-s/worker-bundle-after.json              |    14 [32m+[m
+ eslint.config.mjs                                         |     3 [32m+[m
+ homologacao/entry.mjs                                     |    17 [32m+[m
+ nuxt.config.ts                                            |    35 [32m+[m
+ package-lock.json                                         | 13596 [32m++++++++++++++++++++[m
+ package.json                                              |    52 [32m+[m
+ public/favicon.ico                                        |   Bin [31m0[m -> [32m4286[m bytes
+ public/fonts/nunito/OFL.txt                               |    93 [32m+[m
+ public/fonts/nunito/README.md                             |    14 [32m+[m
+ public/images/brand/abelhinha-368.webp                    |   Bin [31m0[m -> [32m15976[m bytes
+ public/images/brand/abelhinha-735.webp                    |   Bin [31m0[m -> [32m47534[m bytes
+ public/images/brand/abelhinha.jpg                         |   Bin [31m0[m -> [32m36952[m bytes
+ public/images/brand/logo-avila-kids-224.webp              |   Bin [31m0[m -> [32m8792[m bytes
+ public/images/brand/logo-avila-kids-445.webp              |   Bin [31m0[m -> [32m20600[m bytes
+ public/images/brand/logo-avila-kids.jpg                   |   Bin [31m0[m -> [32m43330[m bytes
+ public/images/brand/originals/abelhinha.jpeg              |   Bin [31m0[m -> [32m36952[m bytes
+ public/images/brand/originals/logo-avila-kids.jpeg        |   Bin [31m0[m -> [32m24097[m bytes
+ public/robots.txt                                         |     2 [32m+[m
+ scripts/admin-grant-local.mjs                             |    13 [32m+[m
+ scripts/admin-operator.mjs                                |    83 [32m+[m
+ scripts/commerce-local.mjs                                |    27 [32m+[m
+ scripts/d1-local.mjs                                      |    36 [32m+[m
+ scripts/d1-types.mjs                                      |     4 [32m+[m
+ scripts/lib/admin-operations.mjs                          |    83 [32m+[m
+ scripts/lib/cloudflare-operator.mjs                       |    48 [32m+[m
+ scripts/preview-cloudflare.mjs                            |    39 [32m+[m
+ server/api/account/addresses.post.ts                      |     8 [32m+[m
+ server/api/account/addresses/[id].delete.ts               |     9 [32m+[m
+ server/api/account/favorites.put.ts                       |    11 [32m+[m
+ server/api/account/index.get.ts                           |     9 [32m+[m
+ server/api/account/index.patch.ts                         |     9 [32m+[m
+ server/api/admin/access.get.ts                            |     6 [32m+[m
+ server/api/admin/action.post.ts                           |    13 [32m+[m
+ server/api/admin/index.get.ts                             |     9 [32m+[m
+ server/api/admin/receipt/[id].get.ts                      |    11 [32m+[m
+ server/api/auth-status.get.ts                             |     7 [32m+[m
+ server/api/auth/[...path].ts                              |    20 [32m+[m
+ server/api/catalog/categories.get.ts                      |     7 [32m+[m
+ server/api/catalog/index.get.ts                           |    14 [32m+[m
+ server/api/store/config.get.ts                            |     7 [32m+[m
+ server/api/store/requests.post.ts                         |    21 [32m+[m
+ server/database/d1.ts                                     |     9 [32m+[m
+ server/database/migrations/0001_initial_schema.sql        |   230 [32m+[m
+ server/database/migrations/0002_stock_invariants.sql      |   118 [32m+[m
+ server/database/migrations/0003_commerce.sql              |    74 [32m+[m
+ server/database/migrations/0004_auth.sql                  |    54 [32m+[m
+ server/database/migrations/0005_reservation_extension.sql |    40 [32m+[m
+ server/database/migrations/0006_admin_bootstrap.sql       |    35 [32m+[m
+ server/database/migrations/0007_operator_identity.sql     |    80 [32m+[m
+ server/middleware/01-admin-unavailable.ts                 |    16 [32m+[m
+ server/repositories/catalog.ts                            |    40 [32m+[m
+ server/repositories/inventory.ts                          |    21 [32m+[m
+ server/services/admin-bootstrap.ts                        |     7 [32m+[m
+ server/services/admin.ts                                  |   163 [32m+[m
+ server/services/auth-mail.ts                              |    46 [32m+[m
+ server/services/auth-rate-limit.ts                        |    17 [32m+[m
+ server/services/auth.ts                                   |   132 [32m+[m
+ server/services/customer.ts                               |    41 [32m+[m
+ server/services/identity-context.ts                       |    28 [32m+[m
+ server/services/inventory.ts                              |    24 [32m+[m
+ server/services/orders.ts                                 |    88 [32m+[m
+ server/services/store-context.ts                          |    76 [32m+[m
+ server/services/validation.ts                             |    29 [32m+[m
+ server/types/d1.generated.d.ts                            | 16389 [32m++++++++++++++++++++++++[m
+ shared/types/account.ts                                   |     7 [32m+[m
+ shared/types/commerce.ts                                  |    29 [32m+[m
+ shared/utils/access.ts                                    |     6 [32m+[m
+ shared/utils/cart.ts                                      |    15 [32m+[m
+ tests/admin-http.mjs                                      |   146 [32m+[m
+ tests/cloudflare-smoke.mjs                                |   102 [32m+[m
+ tests/commerce-http.mjs                                   |    86 [32m+[m
+ tests/d1-local.mjs                                        |    61 [32m+[m
+ tests/d1/admin-auth.mjs                                   |   156 [32m+[m
+ tests/d1/auth.mjs                                         |   123 [32m+[m
+ tests/d1/commerce.mjs                                     |   149 [32m+[m
+ tests/d1/operator.mjs                                     |   110 [32m+[m
+ tests/d1/suite.mjs                                        |   219 [32m+[m
+ tests/d1/worker.mjs                                       |    20 [32m+[m
+ tests/helpers/auth-runtime.mjs                            |    36 [32m+[m
+ tests/helpers/workerd-resources.mjs                       |    51 [32m+[m
+ tests/homologacao-d1-http.mjs                             |    60 [32m+[m
+ tests/homologacao-http.mjs                                |    41 [32m+[m
+ tests/http-smoke.mjs                                      |    24 [32m+[m
+ tests/operator-cli.mjs                                    |    13 [32m+[m
+ tests/unit/access.test.ts                                 |    13 [32m+[m
+ tests/unit/auth-mail.test.ts                              |    40 [32m+[m
+ tests/unit/commerce.test.ts                               |    33 [32m+[m
+ tests/unit/design-demo.test.ts                            |    14 [32m+[m
+ tests/unit/homologacao-gates.test.ts                      |    38 [32m+[m
+ tests/unit/operator-boundary.test.ts                      |    65 [32m+[m
+ tsconfig.json                                             |    18 [32m+[m
+ vitest.config.ts                                          |     5 [32m+[m
+ wrangler.admin-candidate.jsonc                            |    28 [32m+[m
+ wrangler.d1.local.jsonc                                   |    15 [32m+[m
+ wrangler.homologacao.jsonc                                |    35 [32m+[m
+ wrangler.jsonc                                            |    10 [32m+[m
+ 249 files changed, 51715 insertions(+)

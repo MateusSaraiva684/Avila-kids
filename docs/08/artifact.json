@@ -1,0 +1,22 @@
+{
+  "dry_run_only": true,
+  "inputs": 65,
+  "forbidden_inputs": [],
+  "no_remote_upload": true,
+  "files": [
+    {
+      "path": ".cache/08/package/README.md",
+      "bytes": 123,
+      "sha256": "177843287677525c16557bffdd5af2628d3351be7735be0ac0dc3538b62e58a8"
+    },
+    {
+      "path": ".cache/08/package/entry.js",
+      "bytes": 1992763,
+      "sha256": "0bf725747c2ce2d72ae32f2f6aa4d1ad87f2e70e88eb48d32e5058b2fedaf1c9"
+    }
+  ],
+  "secret_values_available_to_bundle": false,
+  "auth_enabled": false,
+  "store_enabled": false,
+  "admin_enabled": "absent"
+}

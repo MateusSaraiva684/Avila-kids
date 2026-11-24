@@ -1,0 +1,20 @@
+{
+  "worker": "avila-kids-homologacao",
+  "latest": {
+    "id": "08c40c05-78e3-41a6-8cde-2cf9f40a8103",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "author_email": "mateussaraiva684@gmail.com",
+    "annotations": {
+      "workers/message": "06 D1 0ec0119b-55c5-4f60-87d4-75b07d5c1607 SHA256 3c6a9fc9ddbdcf1041251ffd96617aa6131bcc17c6f3f70c5d023e0e0c9f37a7",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "c12dc36a-49bb-43dc-ab44-52bc213324f0",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-23T23:03:01.524591Z"
+  }
+}

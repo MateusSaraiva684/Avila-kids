@@ -1,0 +1,86 @@
+{
+  "account_id": "877afdf90675948785f376de59d90ad9",
+  "settings": {
+    "placement": {},
+    "compatibility_date": "2026-11-17",
+    "compatibility_flags": [
+      "no_nodejs_compat_v2"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/message": "04D SHA256 1f4eed8110137d079327387b6a909e4b3ee1987059843aabd792524bb95c1f2d",
+      "workers/triggered_by": "upload"
+    },
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      }
+    ]
+  },
+  "workers": [
+    {
+      "id": "aula-deploy",
+      "modified_on": "2026-11-09T22:18:01.75854Z",
+      "etag": "a039803d53bbd67fe70ae127a235cd08c7e3f6df9ca1d6ce1c4e0f99ba0691dc"
+    },
+    {
+      "id": "avila-kids-api",
+      "modified_on": "2026-11-16T22:45:17.900046Z",
+      "etag": "4ddb79699fe21c43b994f4bf599abdd4c6ed758bc593da9ac13b27f8f435861e"
+    },
+    {
+      "id": "avila-kids-homologacao",
+      "modified_on": "2026-11-18T00:23:34.722685Z",
+      "etag": "b7b251a9e0ba8a298ab53f15af1ffe7fa678c5e8d90f65e15c92d7c696a2c0e9"
+    }
+  ],
+  "databases": [
+    {
+      "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+      "name": "avila-kids-db",
+      "created_at": "2026-11-23T22:57:27.868Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 12288
+    },
+    {
+      "uuid": "fb4e65e1-076c-48b0-99c3-b04ffa8cf492",
+      "name": "avila-kids-api",
+      "created_at": "2026-11-16T22:44:41.838Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 40960
+    },
+    {
+      "uuid": "99910aa8-ca8d-4ea8-a405-cff492ca1c0d",
+      "name": "biblioteca-db",
+      "created_at": "2026-10-19T22:53:03.675Z",
+      "version": "production",
+      "jurisdiction": null,
+      "num_tables": 0,
+      "file_size": 20480
+    }
+  ]
+}

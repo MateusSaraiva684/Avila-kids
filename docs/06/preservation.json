@@ -1,0 +1,17 @@
+{
+  "changed_preexisting": [
+    "docs/D1_SCHEMA.md",
+    "docs/VALIDATION.md",
+    "docs/ARCHITECTURE.md",
+    "docs/HOMOLOGACAO.md",
+    "wrangler.homologacao.jsonc",
+    "README.md"
+  ],
+  "preserved_preexisting_count": 161,
+  "all_historic_migrations_preserved": true,
+  "all_local_configs_preserved": true,
+  "all_previous_tests_preserved": true,
+  "all_academic_api_files_preserved": true,
+  "all_server_app_and_visual_files_preserved": true,
+  "commit_push_performed": false
+}

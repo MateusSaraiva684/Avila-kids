@@ -1,0 +1,125 @@
+{
+  "method": "Linux /proc process CPU user+system and RSS, own workerd child only",
+  "cpuTickResolutionMs": 10,
+  "memorySamplingMs": 10,
+  "scope": "full Nuxt Workers build plus emulated D1/internal workerd isolates; sequential requests",
+  "cloudflareBilledCpu": false,
+  "isolatedHeapMeasurement": false,
+  "approvalForWorkersFree": false,
+  "realEmailsSent": false,
+  "remoteRequests": false,
+  "records": [
+    {
+      "path": "/api/auth/sign-up/email",
+      "status": 200,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 122.68,
+      "workerdProcessPeakRssBytes": 93786112
+    },
+    {
+      "path": "/api/auth/sign-up/email",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 111.38,
+      "workerdProcessPeakRssBytes": 94081024
+    },
+    {
+      "path": "/api/admin",
+      "status": 403,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 27.71,
+      "workerdProcessPeakRssBytes": 94273536
+    },
+    {
+      "path": "/admin",
+      "status": 403,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 28.86,
+      "workerdProcessPeakRssBytes": 94539776
+    },
+    {
+      "path": "/api/auth/two-factor/enable",
+      "status": 200,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 101.72,
+      "workerdProcessPeakRssBytes": 94920704
+    },
+    {
+      "path": "/api/auth/two-factor/verify-totp",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 55.63,
+      "workerdProcessPeakRssBytes": 95109120
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 15.88,
+      "workerdProcessPeakRssBytes": 95272960
+    },
+    {
+      "path": "/api/auth/sign-in/email",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 115.49,
+      "workerdProcessPeakRssBytes": 95731712
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 12.84,
+      "workerdProcessPeakRssBytes": 95821824
+    },
+    {
+      "path": "/api/auth/two-factor/verify-totp",
+      "status": 401,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 47.76,
+      "workerdProcessPeakRssBytes": 95944704
+    },
+    {
+      "path": "/api/auth/two-factor/verify-totp",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 52.42,
+      "workerdProcessPeakRssBytes": 96026624
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 125.14,
+      "workerdProcessPeakRssBytes": 96841728
+    },
+    {
+      "path": "/api/admin",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 33.38,
+      "workerdProcessPeakRssBytes": 96911360
+    },
+    {
+      "path": "/api/admin",
+      "status": 200,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 33.85,
+      "workerdProcessPeakRssBytes": 97529856
+    },
+    {
+      "path": "/api/admin",
+      "status": 403,
+      "workerdProcessCpuMs": 10,
+      "wallMs": 24.88,
+      "workerdProcessPeakRssBytes": 98643968
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "workerdProcessCpuMs": 0,
+      "wallMs": 20.08,
+      "workerdProcessPeakRssBytes": 98803712
+    }
+  ]
+}
