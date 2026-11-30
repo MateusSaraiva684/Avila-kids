@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 import type { AccountData } from '#shared/types/account'
 useSeoMeta({ title: 'Endereços', robots: 'noindex, nofollow' })
 const { data, refresh } = await useFetch<AccountData>('/api/account')
 const form = reactive({ recipient: '', street: '', number: '', complement: '', district: '', city: '', region: '', postalCode: '' })
 const message = ref('')
 async function save() {
-  try { await $fetch('/api/account/addresses', { method: 'POST', body: form }); await refresh(); message.value = 'Endereço salvo.' }
+  try { await clientFetch('/api/account/addresses', { method: 'POST', body: form }); await refresh(); message.value = 'Endereço salvo.' }
   catch { message.value = 'Confira os dados do endereço.' }
 }
 async function remove(id: string) {
-  try { await $fetch(`/api/account/addresses/${id}`, { method: 'DELETE', headers: { 'content-type': 'application/json' } }); await refresh() }
+  try { await clientFetch(`/api/account/addresses/${id}`, { method: 'DELETE', headers: { 'content-type': 'application/json' } }); await refresh() }
   catch { message.value = 'Não foi possível remover o endereço.' }
 }
 const fields = [{ key: 'recipient', label: 'Destinatário', max: 200 }, { key: 'street', label: 'Rua', max: 200 }, { key: 'number', label: 'Número', max: 30 }, { key: 'complement', label: 'Complemento (opcional)', max: 120 }, { key: 'district', label: 'Bairro', max: 120 }, { key: 'city', label: 'Cidade', max: 120 }, { key: 'region', label: 'UF', max: 2 }, { key: 'postalCode', label: 'CEP', max: 9 }] as const

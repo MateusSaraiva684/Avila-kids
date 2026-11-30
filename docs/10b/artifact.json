@@ -1,0 +1,12 @@
+{
+  "dryRunOnly": true,
+  "deployed": false,
+  "inputCount": 65,
+  "forbiddenInputs": [],
+  "privateOperatorCodeExcluded": true,
+  "realOwnerSecretsRead": false,
+  "moduleSha256": "92636ffc17a77a44bde19988d9401313a1414cfc0d60d8075384abaf752e071e",
+  "moduleBytes": 1992639,
+  "configuration": "wrangler.admin-candidate.jsonc",
+  "flagsAllFalse": true
+}

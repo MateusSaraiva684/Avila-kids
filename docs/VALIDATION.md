@@ -1,3 +1,27 @@
+## Fase 15 publicada
+
+Códigos comerciais, resumo WhatsApp persistido, Open Graph SSR e cartões/busca/cópia de pedidos publicados no Worker existente. Onze migrações; 106 testes unitários, 87 grupos D1, testes HTTP/Chromium locais e 57 verificações HTTP remotas. Backup e preservação de conta/MFA/estoque/pedidos conferidos. [Relatório atual, evidências e limites](15/REPORT.md). As seções abaixo são históricas.
+
+## Fase 14 — testes e publicação
+
+96 unitários, 83 grupos D1, HTTP administrativo/comercial local, lint/tipos, builds/smoke/dry-run e 52 verificações HTTP/asset remotas aprovados. Dez grupos Playwright/Chromium exercitam cadastro, fotos/falhas/retomada, duplicação, salvamento consecutivo e edição rápida; capturas em oito larguras sem rolagem horizontal. Cloudinary externo é simulado somente no teste visual local; a integração real foi preservada da Fase 13. [Relatório, evidências e limitações](14/REPORT.md). As seções abaixo são históricas.
+
+## Fase 13 — publicação comercial
+
+Cloudinary real validado: upload assinado, assinatura de resposta, metadados pela Admin API, entrega e exclusão do logotipo de diagnóstico; modo de pastas dinâmico. Versão `b5a335e4-fdf9-4afd-93e9-49433d55732b`; comércio/administrador/auth=true e e-mail=false. Nove migrações e integridade remota aprovadas, conta/MFA preservados. Zero dados comerciais fictícios no remoto.
+
+92 unitários, 69 grupos D1/workerd, HTTP administrativo/comercial local, lint/tipos, builds/smoke Workers e 45 verificações HTTP/asset remotas aprovados. Backup restaurado e ensaio da migração sobre cópia do banco real aprovados. O navegador está indisponível; não houve validação visual/câmera/interface de upload. Primeiro produto e venda real dependem dos dados do proprietário. [Evidências e limites](13/REPORT.md).
+
+As seções abaixo são históricas.
+
+## Validação — Fase 10B
+
+Reexecutados cinco comandos: 81 testes unitários, 54 grupos D1, smoke CLI e 8 grupos HTTP administrativos aprovados. Nova restauração de backup apenas em memória aprovada. Sem testes de autenticação remota ou aprovação de CPU Free; a conta real não foi criada. [Resultados e limites](10b/REPORT.md).
+
+## Validação — Fase 10A
+
+Cinco comandos obrigatórios aprovados novamente: 81 testes unitários, 54 grupos D1, smoke CLI privado e 8 grupos HTTP administrativos. Migração 0007, schema/FKs e versão bloqueada conferidos por API; módulo publicado igual ao prebuilt validado. HTTP público 200 nas páginas e 503 em admin/auth; catálogo fechado. Secret/configuração privada e testes de login remoto permanecem pendentes para a 10B. [Evidências](10a/REPORT.md).
+
 ## Validação — Fase 09
 
 Cinco comandos obrigatórios aprovados: 81 testes unitários, 54 grupos D1 (45 anteriores + 9 operacionais) e 8 grupos HTTP administrativos. Smoke CLI não interativo aprovado. CPU/RSS local medida sem aprovação do plano remoto; navegador indisponível. Sem deploy, conta ou bootstrap remoto; HTTP público continua admin/auth 503. [Resultados e limitações](09/REPORT.md).

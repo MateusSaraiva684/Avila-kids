@@ -24,6 +24,21 @@ export function cloudflareOperator(token, requestFetch = fetch) {
   }
   return {
     db: { prepare, batch: queries, async exec() { throw new Error('SQL exec desativado no operador; use uma instrução preparada') } },
+    async preflightOwner(tokenType = 'oauth') {
+      const identity = await request(tokenType === 'oauth' ? '/user' : '/user/tokens/verify')
+      if (!identity.id || (tokenType !== 'oauth' && identity.status !== 'active')) throw new Error('Operador Cloudflare não autenticado')
+      const database = await request(`${base}/d1/database/${target.databaseId}`)
+      if (database.uuid !== target.databaseId || database.name !== target.databaseName) throw new Error('Destino D1 incorreto')
+      const settings = await request(`${base}/workers/scripts/${target.worker}/settings`)
+      const binding = settings.bindings.find(b => b.name === 'DB')
+      if (binding?.id !== target.databaseId && binding?.database_id !== target.databaseId) throw new Error('Binding DB incorreto')
+      if (settings.bindings.find(b => b.name === 'STORE_ORIGIN')?.text !== target.origin || !settings.bindings.some(b => b.name === 'BETTER_AUTH_SECRET' && b.type === 'secret_text')) throw new Error('Origem ou secret persistente ausente. Não gerar outra chave.')
+      const results = await queries([{ sql: 'SELECT name FROM d1_migrations ORDER BY id', params: [] }, { sql: 'PRAGMA quick_check', params: [] }, { sql: 'PRAGMA foreign_key_check', params: [] }])
+      if (![8, 9, 10, 11].includes(results[0].results.length) || results[0].results[7]?.name !== '0008_single_owner_store.sql' || (results[0].results.length >= 9 && results[0].results[8]?.name !== '0009_cloudinary_images.sql') || (results[0].results.length >= 10 && results[0].results[9]?.name !== '0010_quick_products.sql') || (results[0].results.length === 11 && results[0].results[10]?.name !== '0011_order_experience.sql')) throw new Error('Banco requer a migração incremental 0008 antes de usar este comando.')
+      if (results[1].results[0]?.quick_check !== 'ok' || results[2].results.length) throw new Error('Integridade D1 não aprovada')
+      const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(identity.id)))
+      return { actor: `cf-${tokenType === 'oauth' ? 'user' : 'token'}:` + [...bytes].map(n => n.toString(16).padStart(2, '0')).join(''), settings }
+    },
     async preflight(action, expectedVersionId) {
       const identity = await request('/user/tokens/verify')
       if (identity.status !== 'active' || !identity.id) throw new Error('Operador Cloudflare não autenticado')

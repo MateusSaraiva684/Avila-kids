@@ -1,3 +1,19 @@
+## Fase 15 — identificação e snapshots de compartilhamento
+
+Migração incremental 0011: códigos sequenciais imutáveis por pedido, slugs de peças e rótulos de cupom imutáveis, dimensões opcionais das imagens legadas. Onze migrações e 42 tabelas de domínio STRICT. UUIDs, snapshots financeiros e os dez registros anteriores de migração preservados; códigos não autorizam acesso. Backup antes/depois restaurado, com 21 tabelas comparadas. [Relatório e testes](15/REPORT.md).
+
+## Fase 14 — operação unificada
+
+Migração 0010 incremental: revisão, estoque baixo por produto e notas internas em `products`; operações idempotentes em `product_edit_operations`; rascunhos automáticos em `product_drafts`. Produto/variações/movimentações/auditoria são gravados em batch transacional. Dez migrações e 39 tabelas de domínio STRICT, com dados anteriores preservados. [Relatório, evidências e limitações](14/REPORT.md). As seções abaixo são históricas.
+
+## Fase 13 — referências Cloudinary
+
+Migração incremental 0009 reaproveita `product_images` e adiciona metadados Cloudinary opcionais. `image_uploads` registra intenções/associação/exclusão e permite retomar falhas; não há imagens em BLOB/Base64. O cadastro legado `product_public_images` é preservado. Banco com nove migrações e 37 tabelas de domínio STRICT. [Relatório e limites](13/REPORT.md). As seções abaixo são históricas.
+
+## Schema remoto — Fase 10A
+
+0007 aplicada exclusivamente ao avila-kids-db após backup validado. Local e remoto: sete migrações, 31 tabelas de domínio STRICT, 59 triggers, 26 índices explícitos e integridade aprovada. Sem dados de domínio ou administrador. [Comparação completa](10a/schema-comparison.json), [relatório](10a/REPORT.md).
+
 ## Schema preparado — Fase 09
 
 Local: sete migrações, 31 tabelas de domínio STRICT, 59 triggers e 26 índices explícitos. 0007 adiciona atestação privada e comandos efêmeros de operador (vazios após commit). Remoto: seis migrações/29 tabelas, sem mudança nesta fase. 0001–0006 preservadas; 0007 depende de nova autorização. [Evidência](09/local-schema.json), [relatório](09/REPORT.md).

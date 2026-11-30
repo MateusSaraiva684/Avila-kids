@@ -19,15 +19,16 @@
     "preview:cloudflare": "node scripts/preview-cloudflare.mjs",
     "check:cloudflare": "npm run build:cloudflare && node tests/cloudflare-smoke.mjs",
     "db:migrate:local": "node scripts/d1-local.mjs",
-    "test:d1": "node tests/d1-local.mjs && node tests/d1-local.mjs --operator-only && node tests/operator-cli.mjs",
+    "test:d1": "node tests/d1-local.mjs && node tests/d1-local.mjs --operator-only && node tests/d1-local.mjs --owner-only && node tests/owner-local.mjs && node tests/operator-cli.mjs",
     "db:types": "node scripts/d1-types.mjs",
     "dev:commerce": "node scripts/commerce-local.mjs",
-    "admin:grant:local": "node scripts/admin-grant-local.mjs",
-    "admin:provision:operator": "node scripts/admin-operator.mjs provision",
-    "admin:bootstrap:operator": "node scripts/admin-operator.mjs bootstrap",
-    "admin:recover:operator": "node scripts/admin-operator.mjs recover-password",
+    "admin:create": "node scripts/admin-owner.mjs create",
+    "admin:recover": "node scripts/admin-owner.mjs recover",
     "test:commerce:http": "node tests/commerce-http.mjs",
-    "test:admin:http": "node tests/admin-http.mjs"
+    "test:admin:http": "node tests/admin-http.mjs",
+    "dev:store": "AVILA_LOCAL_AUTH=true AVILA_LOCAL_ADMIN=true node scripts/commerce-local.mjs",
+    "test:visual": "PLAYWRIGHT_BROWSERS_PATH=/tmp/avila-playwright node tests/product-visual.mjs",
+    "test:visual:orders": "PLAYWRIGHT_BROWSERS_PATH=/tmp/avila-playwright node tests/order-visual.mjs"
   },
   "dependencies": {
     "better-auth": "1.7.27",
@@ -41,6 +42,7 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "1.17.0",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "4.3.5",
     "eslint": "10.15.0",
     "tailwindcss": "4.3.5",

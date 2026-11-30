@@ -44,9 +44,10 @@ try {
   }
   assert.ok(ready, log)
   const operatorOnly = process.argv[2] === '--operator-only'
-  const response = await fetch(origin + (operatorOnly ? '/run-operator-tests' : '/run-tests'), { method: 'POST', signal: AbortSignal.timeout(60000) })
+  const ownerOnly = process.argv[2] === '--owner-only'
+  const response = await fetch(origin + (ownerOnly ? '/run-owner-tests' : operatorOnly ? '/run-operator-tests' : '/run-tests'), { method: 'POST', signal: AbortSignal.timeout(60000) })
   const results = await response.json()
-  await writeFile(operatorOnly ? '.cache/09/operator-tests.json' : '.cache/d1-04b/results.json', JSON.stringify(results, null, 2))
+  await writeFile(ownerOnly ? '.cache/11/owner-tests.json' : operatorOnly ? '.cache/09/operator-tests.json' : '.cache/d1-04b/results.json', JSON.stringify(results, null, 2))
   assert.equal(response.status, 200, JSON.stringify(results))
   console.log(JSON.stringify(results, null, 2))
 }

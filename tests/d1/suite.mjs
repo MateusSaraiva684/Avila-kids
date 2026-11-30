@@ -38,9 +38,9 @@ export async function runD1Tests(db) {
   }
 
   await test('migrations_empty_database_reapplication_and_strict_tables', async () => {
-    eq((await first('SELECT count(*) AS n FROM d1_migrations')).n, 7, 'Migration ledger')
+    eq((await first('SELECT count(*) AS n FROM d1_migrations')).n, 11, 'Migration ledger')
     const tables = (await sql("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name <> 'd1_migrations'").all()).results
-    eq(tables.length, 31, 'Domain tables')
+    eq(tables.length, 42, 'Domain tables')
     const strict = (await sql('PRAGMA table_list').all()).results
     check(tables.every(t => strict.some(s => s.name === t.name && s.strict === 1)), 'All domain tables STRICT')
     eq((await first('PRAGMA foreign_keys')).foreign_keys, 1, 'Foreign keys enabled')

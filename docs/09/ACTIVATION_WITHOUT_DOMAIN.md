@@ -1,3 +1,5 @@
+**Atualização posterior — Fase 10A:** a migração 0007 já foi autorizada/aplicada e o Worker recebeu versão validada ainda bloqueada. As referências a migração pendente abaixo são históricas da Fase 09. Não reaplicá-la manualmente. Secret persistente e participação privada do proprietário continuam pendentes para a 10B; usar o [relatório atual](../10a/REPORT.md) e as [instruções privadas](../10a/PRIVATE_SECRET.md) em conjunto com os procedimentos abaixo.
+
 # Administração sem domínio próprio — Fase 09
 
 **Preparação local; painel público continua fechado.** O proprietário adiou domínio e Resend. Este documento propõe a comprovação excepcional de identidade e a recuperação privada; a solicitação de implementação não equivale à aprovação de executar esses procedimentos sobre sua conta real.

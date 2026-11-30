@@ -1,0 +1,265 @@
+{
+  "accountId": "877afdf90675948785f376de59d90ad9",
+  "worker": "avila-kids-homologacao",
+  "settings": {
+    "placement": {},
+    "compatibility_date": "2026-11-17",
+    "compatibility_flags": [
+      "no_nodejs_compat_v2"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/message": "10A git 9dc38c460d6e29af311c6713166d1d7407febc29 SHA256 f443c5773493aa7c35a9225d42e00fd36bd66ad8b364fa7063e021378e7b484a",
+      "workers/triggered_by": "version_upload"
+    },
+    "bindings": [
+      {
+        "name": "ADMIN_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "AUTH_EMAIL_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "text": "false",
+        "type": "plain_text"
+      },
+      {
+        "name": "STORE_ORIGIN",
+        "text": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+        "type": "plain_text"
+      }
+    ]
+  },
+  "latest": {
+    "id": "d41809fa-ca63-4861-bf71-c295dd304147",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "10A git 9dc38c460d6e29af311c6713166d1d7407febc29 SHA256 f443c5773493aa7c35a9225d42e00fd36bd66ad8b364fa7063e021378e7b484a",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "08e517cf-9495-430e-b4c5-c038444e9c33",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-24T02:36:05.508753Z"
+  },
+  "checks": [
+    {
+      "results": [
+        {
+          "migrations": 7
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.343
+        },
+        "duration": 0.343,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 7,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "users": 0,
+          "admins": 0,
+          "claims": 0,
+          "attestations": 0,
+          "commands": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1914
+        },
+        "duration": 0.1914,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 2.247
+        },
+        "duration": 2.247,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 213,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1506
+        },
+        "duration": 0.1506,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 21,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.0757
+        },
+        "duration": 0.0757,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "strict_domain_tables": 31
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.194
+        },
+        "duration": 0.194,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 36,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    }
+  ],
+  "subdomain": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "workers": [
+    {
+      "name": "aula-deploy",
+      "etag": "a039803d53bbd67fe70ae127a235cd08c7e3f6df9ca1d6ce1c4e0f99ba0691dc",
+      "modified_on": "2026-11-09T22:18:01.75854Z"
+    },
+    {
+      "name": "avila-kids-api",
+      "etag": "4ddb79699fe21c43b994f4bf599abdd4c6ed758bc593da9ac13b27f8f435861e",
+      "modified_on": "2026-11-16T22:45:17.900046Z"
+    },
+    {
+      "name": "avila-kids-homologacao",
+      "etag": "132296038418bd85b4215601b69858ae7da98e00d5943efb69074a04bac7211d",
+      "modified_on": "2026-11-24T02:36:06.685834Z"
+    }
+  ],
+  "settingsUnchanged": true,
+  "deploymentUnchanged": true,
+  "allWorkerEtagsUnchanged": true,
+  "previewsUnchanged": true
+}

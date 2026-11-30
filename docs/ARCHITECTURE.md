@@ -1,3 +1,21 @@
+## Fase 15 publicada
+
+Códigos comerciais, resumo WhatsApp persistido, Open Graph SSR e cartões/busca/cópia de pedidos publicados no Worker existente. Onze migrações; 106 testes unitários, 87 grupos D1, testes HTTP/Chromium locais e 57 verificações HTTP remotas. Backup e preservação de conta/MFA/estoque/pedidos conferidos. [Relatório atual, evidências e limites](15/REPORT.md). As seções abaixo são históricas.
+
+## Estado atual — Fase 14
+
+O cadastro rápido usa APIs administrativas com MFA/CSRF, batch D1 para produto/variações/estoque e ledger de idempotência. Upload continua direto e assinado no Cloudinary, com preparação automática de rascunho; rascunhos abandonados são arquivados e auditados pela manutenção existente. Playwright/Chromium é ferramenta somente de desenvolvimento; não entra no Worker. [Relatório, evidências e limitações](14/REPORT.md). As seções abaixo são históricas.
+
+## Estado atual — Fase 13
+
+Nuxt/Vue/TypeScript no Worker existente e D1 para os dados; Cloudinary exclusivamente para fotografias, por upload assinado direto do navegador. O Worker gera parâmetros/IDs, verifica assinatura de resposta e consulta os metadados por API autenticada antes de persistir referências em `product_images`. `image_uploads` registra falhas parciais, intenções, exclusão e limpeza diária; fotos legadas por URL continuam compatíveis. Não há armazenamento de imagens em R2/KV/Supabase nem arquivos transportados pelo Worker no fluxo normal.
+
+Comércio e WhatsApp ativos; administrador com Better Auth/MFA e e-mails desativados. [Implementação, validações e limites](13/REPORT.md). As seções anteriores abaixo registram decisões históricas, superadas quando divergirem deste estado.
+
+## Infraestrutura — Fase 10A
+
+Schema remoto agora inclui 0007 e corresponde ao local; Worker atualizado com o artefato validado, mantendo acesso desativado e nenhum administrador. Origem publicada exata; secret persistente ainda requer ação privada do proprietário. Arquitetura funcional preservada. [Estado atual](10a/REPORT.md).
+
 ## Atualização — Fase 09
 
 Administração sem domínio/e-mail preparada por CLI privado autenticado na Cloudflare, com comprovação excepcional separada de emailVerified e recuperação com TOTP. Escritas críticas de uma instrução SQL com triggers; sem endpoints públicos de operador ou lote REST de escrita. Migração 0007 somente local, remoto preservado. [Arquitetura e condições](09/ACTIVATION_WITHOUT_DOMAIN.md).

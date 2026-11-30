@@ -2,6 +2,8 @@
 useSeoMeta({ title: 'Pequenos estilos, grandes aventuras' })
 const { enabled: designDemoEnabled } = await useDesignDemo()
 const { data: catalog } = await useFetch('/api/catalog')
+const { data: store } = await useFetch('/api/store/content')
+const promotions = computed(() => catalog.value?.products.filter(p => p.promotional) ?? [])
 </script>
 
 <template>
@@ -19,7 +21,7 @@ const { data: catalog } = await useFetch('/api/catalog')
     </section>
     <section id="promocoes" aria-labelledby="ofertas" class="promo-panel scroll-mt-6">
       <div><PromoBadge tone="rose">Novidades pelo caminho</PromoBadge><h2 id="ofertas" class="section-title mt-4">Mais cor.<br>Novos encontros.</h2><p class="mt-3 max-w-md text-sm leading-relaxed text-caramel">As oportunidades da Ávila Kids vão ganhar um cantinho especial.</p></div>
-      <EmptyState title="Promoções em preparação" description="Nenhuma oferta publicada. Descontos serão apresentados somente após confirmação da loja." />
+      <div v-if="promotions.length" class="grid grid-cols-2 gap-4"><CatalogCard v-for="product in promotions" :key="product.id" :product="product" /></div><EmptyState v-else title="Nenhuma promoção publicada" description="Volte em breve para conferir novas ofertas." />
     </section>
     <section aria-labelledby="loja-fisica" class="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
       <MediaPlaceholder label="Nosso cantinho de verdade" note="Espaço reservado para fotografia original da loja física" tone="sky" class="rounded-3xl" />
@@ -27,7 +29,7 @@ const { data: catalog } = await useFetch('/api/catalog')
     </section>
     <section aria-labelledby="atendimento" class="flex flex-col gap-5 rounded-3xl bg-sky/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div><p class="eyebrow">A gente adora uma boa conversa</p><h2 id="atendimento" class="mt-2 text-2xl font-extrabold">Vamos falar de novas descobertas?</h2><p class="mt-3 max-w-xl text-sm leading-relaxed text-caramel">Nosso atendimento pelo WhatsApp está em preparação. O contato oficial será publicado em breve.</p></div>
-      <div class="shrink-0"><BaseButton disabled>WhatsApp em breve <UiIcon name="message" /></BaseButton><NuxtLink class="mt-2 block py-2 text-center text-xs text-caramel underline underline-offset-4" to="/contato">Informações de atendimento</NuxtLink></div>
+      <div class="shrink-0"><a v-if="store?.settings?.whatsappPhone" :href="`https://wa.me/${store.settings.whatsappPhone}`" class="button-primary" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a><p v-else>Atendimento ainda não configurado.</p><NuxtLink class="mt-2 block py-2 text-center text-xs text-caramel underline underline-offset-4" to="/contato">Informações de atendimento</NuxtLink></div>
     </section>
   </div>
 </template>

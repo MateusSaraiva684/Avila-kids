@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 useSeoMeta({ title: 'Nova senha', robots: 'noindex, nofollow', referrer: 'no-referrer' })
 const { token, ready } = useAuthLinkToken()
 const { data: status } = await useFetch('/api/auth-status')
@@ -11,7 +12,7 @@ async function submit() {
   if (password.value !== confirmation.value) { message.value = 'As senhas precisam ser iguais.'; return }
   busy.value = true
   try {
-    await $fetch('/api/auth/reset-password', { method: 'POST', body: { token: token.value, newPassword: password.value } })
+    await clientFetch('/api/auth/reset-password', { method: 'POST', body: { token: token.value, newPassword: password.value } })
     token.value = ''; password.value = ''; confirmation.value = ''; done.value = true
     message.value = 'Senha redefinida. Suas sessões anteriores foram encerradas. Entre novamente com senha e autenticador.'
   }

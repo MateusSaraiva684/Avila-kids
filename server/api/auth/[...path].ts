@@ -1,7 +1,7 @@
 import { getRequestHeaders, toWebRequest, sendWebResponse } from 'h3'
 import { authMailTransport } from '../../services/auth-mail'
 import { createStoreAuth, handleStoreAuth } from '../../services/auth'
-import { boundedBody, sameOrigin, authDB, authBackground, authRuntimeOrigin, closedRegistration, storeEnv } from '../../services/store-context'
+import { boundedBody, sameOrigin, authDB, authBackground, authRuntimeOrigin, registrationClosed, storeEnv } from '../../services/store-context'
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'referrer-policy', 'no-referrer')
   const db = authDB(event)
@@ -16,5 +16,5 @@ export default defineEventHandler(async (event) => {
     request = new Request(new URL(event.path, env.STORE_ORIGIN), { method: 'POST', headers, body: JSON.stringify(body) })
   }
   else request = toWebRequest(event)
-  return sendWebResponse(event, await handleStoreAuth(createStoreAuth(db, env.BETTER_AUTH_SECRET, authRuntimeOrigin(env), { closedRegistration: closedRegistration(env), mail: authMailTransport(env), waitUntil: authBackground(event) }), db, request))
+  return sendWebResponse(event, await handleStoreAuth(createStoreAuth(db, env.BETTER_AUTH_SECRET, authRuntimeOrigin(env), { closedRegistration: await registrationClosed(env), mail: authMailTransport(env), waitUntil: authBackground(event) }), db, request))
 })

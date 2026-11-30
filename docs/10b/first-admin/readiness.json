@@ -1,0 +1,146 @@
+{
+  "accountId": "877afdf90675948785f376de59d90ad9",
+  "worker": "avila-kids-homologacao",
+  "activeVersions": [
+    {
+      "version_id": "9b68df8f-f0f3-40bc-81b5-0f0e88323ad6",
+      "percentage": 100
+    }
+  ],
+  "bindings": [
+    {
+      "name": "ADMIN_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "AUTH_EMAIL_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "AUTH_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "BETTER_AUTH_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "database_id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+      "id": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "name": "STORE_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "STORE_ORIGIN",
+      "text": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+      "type": "plain_text"
+    }
+  ],
+  "checks": [
+    {
+      "results": [
+        {
+          "name": "0001_initial_schema.sql"
+        },
+        {
+          "name": "0002_stock_invariants.sql"
+        },
+        {
+          "name": "0003_commerce.sql"
+        },
+        {
+          "name": "0004_auth.sql"
+        },
+        {
+          "name": "0005_reservation_extension.sql"
+        },
+        {
+          "name": "0006_admin_bootstrap.sql"
+        },
+        {
+          "name": "0007_operator_identity.sql"
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [
+        {
+          "users": 0,
+          "admins": 0,
+          "claims": 0,
+          "attestations": 0,
+          "commands": 0
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [
+        {
+          "type": "index",
+          "count": 26
+        },
+        {
+          "type": "table",
+          "count": 31
+        },
+        {
+          "type": "trigger",
+          "count": 59
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    },
+    {
+      "results": [
+        {
+          "provision_audit": 0
+        }
+      ],
+      "rowsWritten": 0,
+      "changedDatabase": false
+    }
+  ],
+  "privateSecretValueRead": false,
+  "provisionExecuted": false,
+  "bootstrapExecuted": false
+}

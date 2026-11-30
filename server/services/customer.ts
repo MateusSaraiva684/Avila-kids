@@ -9,7 +9,7 @@ export async function customerData(db: D1Database, id: string) {
   const [profile, addresses, orders, favorites] = await db.batch([
     db.prepare('SELECT name,email,phone FROM customers WHERE id=? AND deleted_at IS NULL').bind(id),
     db.prepare('SELECT id,recipient_name,street,number,complement,district,city,region,postal_code FROM customer_addresses WHERE customer_id=? AND deleted_at IS NULL LIMIT 20').bind(id),
-    db.prepare('SELECT id,status,total_cents,fulfillment_method,created_at FROM orders WHERE customer_id=? ORDER BY created_at DESC LIMIT 50').bind(id),
+    db.prepare(`SELECT o.id,(SELECT printf('AK-%06d',number) FROM order_commercial_codes WHERE order_id=o.id) AS code,o.status,o.total_cents,o.fulfillment_method,o.created_at,(SELECT coalesce((SELECT secure_url FROM product_images pi WHERE pi.product_id=v.product_id AND pi.status='published' ORDER BY sort_order,created_at,id LIMIT 1),legacy.url) FROM order_items oi JOIN product_variants v ON v.id=oi.variant_id LEFT JOIN product_public_images legacy ON legacy.product_id=v.product_id WHERE oi.order_id=o.id ORDER BY oi.id LIMIT 1) AS imageUrl FROM orders o WHERE o.customer_id=? ORDER BY o.created_at DESC LIMIT 50`).bind(id),
     db.prepare(`SELECT p.slug FROM customer_favorites f JOIN products p ON p.id=f.product_id WHERE f.customer_id=? AND p.status='published' AND p.deleted_at IS NULL LIMIT 50`).bind(id),
   ])
   return { profile: profile!.results[0], addresses: addresses!.results, orders: orders!.results, favorites: favorites!.results }

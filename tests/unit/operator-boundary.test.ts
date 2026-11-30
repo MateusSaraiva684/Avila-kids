@@ -14,6 +14,32 @@ describe('closed administration runtime', () => {
   })
 })
 describe('private Cloudflare control plane transport', () => {
+  it('authorizes the single owner through existing OAuth without an approval file or independent operator', async () => {
+    const request = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ success: true, result: { id: 'authenticated-owner-fixture' } }))
+      .mockResolvedValueOnce(Response.json({ success: true, result: { uuid: '0ec0119b-55c5-4f60-87d4-75b07d5c1607', name: 'avila-kids-db' } }))
+      .mockResolvedValueOnce(Response.json({ success: true, result: { bindings: [
+        { name: 'DB', id: '0ec0119b-55c5-4f60-87d4-75b07d5c1607' },
+        { name: 'STORE_ORIGIN', text: 'https://avila-kids-homologacao.mateussaraiva684.workers.dev' },
+        { name: 'BETTER_AUTH_SECRET', type: 'secret_text' },
+      ] } }))
+      .mockResolvedValueOnce(Response.json({ success: true, result: [
+        { results: [...Array.from({ length: 7 }, (_, i) => ({ name: `fixture-${i}` })), { name: '0008_single_owner_store.sql' }] },
+        { results: [{ quick_check: 'ok' }] }, { results: [] },
+      ] }))
+    const result = await cloudflareOperator('local-test-only', request).preflightOwner('oauth')
+    expect(result.actor).toMatch(/^cf-user:[a-f0-9]{64}$/)
+    expect(result.actor).not.toContain('authenticated-owner-fixture')
+    expect(request.mock.calls[0]![0]).toBe('https://api.cloudflare.com/client/v4/user')
+    const payload = JSON.parse(String(request.mock.calls[3]![1]!.body))
+    expect(payload.batch.every((s: { sql: string }) => /^(SELECT|PRAGMA)\b/.test(s.sql))).toBe(true)
+    expect(request).toHaveBeenCalledTimes(4)
+  })
+  it('refuses an inactive API token in the simplified owner flow', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ success: true, result: { id: 'fixture', status: 'disabled' } }))
+    await expect(cloudflareOperator('local-test-only', request).preflightOwner('api_token')).rejects.toThrow('não autenticado')
+    expect(request).toHaveBeenCalledTimes(1)
+  })
   it('refuses inactive credentials before any D1 query', async () => {
     const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ success: true, result: { status: 'disabled', id: 'fixture' } }))
     const api = cloudflareOperator('local-test-only', request)

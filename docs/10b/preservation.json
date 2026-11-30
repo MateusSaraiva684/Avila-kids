@@ -1,0 +1,12 @@
+{
+  "changedExistingFilesThisPhase": [
+    "docs/VALIDATION.md",
+    "docs/HOMOLOGACAO.md",
+    "README.md"
+  ],
+  "removedFiles": [],
+  "newEvidenceDirectory": "docs/10b",
+  "functionalCodeConfigsAssetsAllMigrationsAndDependenciesPreserved": true,
+  "preExistingWorkingTreeChangesPreserved": true,
+  "noCommitPush": true
+}

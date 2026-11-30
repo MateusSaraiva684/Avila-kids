@@ -1,0 +1,1750 @@
+{
+  "accountId": "877afdf90675948785f376de59d90ad9",
+  "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+  "checks": [
+    {
+      "results": [
+        {
+          "name": "0001_initial_schema.sql"
+        },
+        {
+          "name": "0002_stock_invariants.sql"
+        },
+        {
+          "name": "0003_commerce.sql"
+        },
+        {
+          "name": "0004_auth.sql"
+        },
+        {
+          "name": "0005_reservation_extension.sql"
+        },
+        {
+          "name": "0006_admin_bootstrap.sql"
+        },
+        {
+          "name": "0007_operator_identity.sql"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1474
+        },
+        "duration": 0.1474,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 7,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "type": "index",
+          "name": "audit_entity_created",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE INDEX audit_entity_created ON audit_logs(entity,entity_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "audit_password_changes",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE INDEX audit_password_changes ON audit_logs(created_at) WHERE operation='auth.password.changed'"
+        },
+        {
+          "type": "index",
+          "name": "auth_account_user",
+          "tbl_name": "auth_account",
+          "sql": "CREATE INDEX auth_account_user ON auth_account(userId)"
+        },
+        {
+          "type": "index",
+          "name": "auth_session_user",
+          "tbl_name": "auth_session",
+          "sql": "CREATE INDEX auth_session_user ON auth_session(userId)"
+        },
+        {
+          "type": "index",
+          "name": "auth_two_factor_secret",
+          "tbl_name": "auth_two_factor",
+          "sql": "CREATE INDEX auth_two_factor_secret ON auth_two_factor(secret)"
+        },
+        {
+          "type": "index",
+          "name": "auth_two_factor_user",
+          "tbl_name": "auth_two_factor",
+          "sql": "CREATE INDEX auth_two_factor_user ON auth_two_factor(userId)"
+        },
+        {
+          "type": "index",
+          "name": "auth_verification_identifier",
+          "tbl_name": "auth_verification",
+          "sql": "CREATE INDEX auth_verification_identifier ON auth_verification(identifier)"
+        },
+        {
+          "type": "index",
+          "name": "customer_addresses_customer",
+          "tbl_name": "customer_addresses",
+          "sql": "CREATE INDEX customer_addresses_customer ON customer_addresses(customer_id)"
+        },
+        {
+          "type": "index",
+          "name": "expenses_incurred_status",
+          "tbl_name": "expenses",
+          "sql": "CREATE INDEX expenses_incurred_status ON expenses(incurred_at,status)"
+        },
+        {
+          "type": "index",
+          "name": "history_order_created",
+          "tbl_name": "order_status_history",
+          "sql": "CREATE INDEX history_order_created ON order_status_history(order_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "movement_reservation_finish",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE UNIQUE INDEX movement_reservation_finish ON inventory_movements(reservation_id) WHERE kind IN ('release','sale_reserved')"
+        },
+        {
+          "type": "index",
+          "name": "movement_reservation_start",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE UNIQUE INDEX movement_reservation_start ON inventory_movements(reservation_id) WHERE kind = 'reserve'"
+        },
+        {
+          "type": "index",
+          "name": "movements_variant_created",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE INDEX movements_variant_created ON inventory_movements(variant_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "one_coupon_per_order",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE UNIQUE INDEX one_coupon_per_order ON coupon_redemptions(order_id)"
+        },
+        {
+          "type": "index",
+          "name": "order_items_variant",
+          "tbl_name": "order_items",
+          "sql": "CREATE INDEX order_items_variant ON order_items(variant_id)"
+        },
+        {
+          "type": "index",
+          "name": "orders_channel_status",
+          "tbl_name": "orders",
+          "sql": "CREATE INDEX orders_channel_status ON orders(channel,status,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "orders_customer_created",
+          "tbl_name": "orders",
+          "sql": "CREATE INDEX orders_customer_created ON orders(customer_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "payments_order_status",
+          "tbl_name": "payment_records",
+          "sql": "CREATE INDEX payments_order_status ON payment_records(order_id,status)"
+        },
+        {
+          "type": "index",
+          "name": "payments_original",
+          "tbl_name": "payment_records",
+          "sql": "CREATE INDEX payments_original ON payment_records(original_payment_id)"
+        },
+        {
+          "type": "index",
+          "name": "product_images_product_order",
+          "tbl_name": "product_images",
+          "sql": "CREATE INDEX product_images_product_order ON product_images(product_id,sort_order)"
+        },
+        {
+          "type": "index",
+          "name": "product_images_variant",
+          "tbl_name": "product_images",
+          "sql": "CREATE INDEX product_images_variant ON product_images(variant_id)"
+        },
+        {
+          "type": "index",
+          "name": "products_category_status",
+          "tbl_name": "products",
+          "sql": "CREATE INDEX products_category_status ON products(category_id,status)"
+        },
+        {
+          "type": "index",
+          "name": "redemptions_order",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE INDEX redemptions_order ON coupon_redemptions(order_id)"
+        },
+        {
+          "type": "index",
+          "name": "request_expiry",
+          "tbl_name": "order_requests",
+          "sql": "CREATE INDEX request_expiry ON order_requests(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "reservations_status_expiry",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE INDEX reservations_status_expiry ON stock_reservations(status,expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "reservations_variant",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE INDEX reservations_variant ON stock_reservations(variant_id)"
+        },
+        {
+          "type": "table",
+          "name": "admin_bootstrap_claims",
+          "tbl_name": "admin_bootstrap_claims",
+          "sql": "CREATE TABLE admin_bootstrap_claims (\n singleton INTEGER PRIMARY KEY NOT NULL CHECK(singleton=1),\n user_id TEXT NOT NULL UNIQUE REFERENCES auth_user(id),\n actor_ref TEXT NOT NULL CHECK(length(trim(actor_ref)) BETWEEN 1 AND 255),\n created_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "admin_memberships",
+          "tbl_name": "admin_memberships",
+          "sql": "CREATE TABLE admin_memberships (\n user_id TEXT PRIMARY KEY NOT NULL REFERENCES auth_user(id),\n created_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "admin_mfa_sessions",
+          "tbl_name": "admin_mfa_sessions",
+          "sql": "CREATE TABLE admin_mfa_sessions (\n session_id TEXT PRIMARY KEY NOT NULL REFERENCES auth_session(id) ON DELETE CASCADE,\n verified_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "admin_operator_commands",
+          "tbl_name": "admin_operator_commands",
+          "sql": "CREATE TABLE admin_operator_commands (\n id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 16 AND 128),\n action TEXT NOT NULL CHECK(action IN ('provision','recover-password')),\n user_id TEXT NOT NULL CHECK(length(user_id) BETWEEN 1 AND 128),\n account_id TEXT, name TEXT, email TEXT,\n password_hash TEXT NOT NULL CHECK(length(password_hash)=161 AND substr(password_hash,33,1)=':'),\n operator_ref TEXT NOT NULL CHECK(length(operator_ref) BETWEEN 1 AND 128),\n proof_sha256 TEXT NOT NULL CHECK(length(proof_sha256)=64 AND proof_sha256 NOT GLOB '*[^0-9a-f]*'),\n CHECK((action='provision' AND account_id IS NOT NULL AND name IS NOT NULL AND email IS NOT NULL)\n  OR (action='recover-password' AND account_id IS NULL AND name IS NULL AND email IS NULL))\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "admin_owner_attestations",
+          "tbl_name": "admin_owner_attestations",
+          "sql": "CREATE TABLE admin_owner_attestations (\n singleton INTEGER PRIMARY KEY NOT NULL CHECK(singleton=1),\n user_id TEXT NOT NULL UNIQUE REFERENCES auth_user(id),\n approval_id TEXT NOT NULL UNIQUE,\n operator_ref TEXT NOT NULL CHECK(length(operator_ref) BETWEEN 1 AND 128),\n evidence_sha256 TEXT NOT NULL CHECK(length(evidence_sha256)=64 AND evidence_sha256 NOT GLOB '*[^0-9a-f]*'),\n owner_approval_sha256 TEXT NOT NULL CHECK(length(owner_approval_sha256)=64 AND owner_approval_sha256 NOT GLOB '*[^0-9a-f]*'),\n method TEXT NOT NULL CHECK(method='independent-mailbox-and-cloudflare-control-v1'),\n created_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "audit_logs",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE TABLE audit_logs (\n  id TEXT PRIMARY KEY NOT NULL,\n  operation TEXT NOT NULL CHECK(length(operation) BETWEEN 1 AND 80),\n  entity TEXT NOT NULL CHECK(length(entity) BETWEEN 1 AND 80),\n  entity_id TEXT NOT NULL CHECK(length(entity_id) BETWEEN 1 AND 128),\n  actor_ref TEXT CHECK(length(actor_ref) BETWEEN 1 AND 255),\n  metadata_json TEXT NOT NULL DEFAULT '{}' CHECK(json_valid(metadata_json) AND json_type(metadata_json) = 'object' AND length(metadata_json) <= 2048),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_account",
+          "tbl_name": "auth_account",
+          "sql": "CREATE TABLE auth_account (\n id TEXT PRIMARY KEY NOT NULL, accountId TEXT NOT NULL, providerId TEXT NOT NULL,\n userId TEXT NOT NULL REFERENCES auth_user(id) ON DELETE CASCADE,\n accessToken TEXT, refreshToken TEXT, idToken TEXT, accessTokenExpiresAt TEXT, refreshTokenExpiresAt TEXT,\n scope TEXT, password TEXT, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL,\n UNIQUE(providerId,accountId)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_rate_limit",
+          "tbl_name": "auth_rate_limit",
+          "sql": "CREATE TABLE auth_rate_limit (id TEXT PRIMARY KEY NOT NULL, key TEXT NOT NULL UNIQUE, count INTEGER NOT NULL, lastRequest INTEGER NOT NULL) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_session",
+          "tbl_name": "auth_session",
+          "sql": "CREATE TABLE auth_session (\n id TEXT PRIMARY KEY NOT NULL, expiresAt TEXT NOT NULL, token TEXT NOT NULL UNIQUE,\n createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL, ipAddress TEXT, userAgent TEXT,\n userId TEXT NOT NULL REFERENCES auth_user(id) ON DELETE CASCADE\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_two_factor",
+          "tbl_name": "auth_two_factor",
+          "sql": "CREATE TABLE auth_two_factor (\n id TEXT PRIMARY KEY NOT NULL, secret TEXT NOT NULL, backupCodes TEXT NOT NULL,\n userId TEXT NOT NULL REFERENCES auth_user(id) ON DELETE CASCADE,\n verified INTEGER DEFAULT 1, failedVerificationCount INTEGER DEFAULT 0, lockedUntil TEXT\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_user",
+          "tbl_name": "auth_user",
+          "sql": "CREATE TABLE auth_user (\n id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,\n emailVerified INTEGER NOT NULL DEFAULT 0 CHECK(emailVerified IN (0,1)), image TEXT,\n createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL,\n twoFactorEnabled INTEGER DEFAULT 0 CHECK(twoFactorEnabled IN (0,1))\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "auth_verification",
+          "tbl_name": "auth_verification",
+          "sql": "CREATE TABLE auth_verification (\n id TEXT PRIMARY KEY NOT NULL, identifier TEXT NOT NULL, value TEXT NOT NULL,\n expiresAt TEXT NOT NULL, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "categories",
+          "tbl_name": "categories",
+          "sql": "CREATE TABLE categories (\n  id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 1 AND 128),\n  name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 120),\n  slug TEXT NOT NULL UNIQUE CHECK(length(trim(slug)) BETWEEN 1 AND 160),\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','archived')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(created_at >= 0),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at),\n  deleted_at INTEGER CHECK(deleted_at >= created_at)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "coupon_redemptions",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE TABLE coupon_redemptions (\n  id TEXT PRIMARY KEY NOT NULL,\n  coupon_id TEXT NOT NULL REFERENCES coupons(id) ON DELETE RESTRICT,\n  order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE RESTRICT,\n  discount_cents INTEGER NOT NULL CHECK(discount_cents BETWEEN 1 AND 2000000000),\n  status TEXT NOT NULL CHECK(status IN ('pending','consumed','released')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  UNIQUE(coupon_id,order_id)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "coupons",
+          "tbl_name": "coupons",
+          "sql": "CREATE TABLE coupons (\n  id TEXT PRIMARY KEY NOT NULL,\n  code TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(code) BETWEEN 1 AND 40 AND code = upper(trim(code)) AND code NOT GLOB '*[^A-Z0-9_-]*'),\n  discount_type TEXT NOT NULL CHECK(discount_type IN ('fixed','percentage')),\n  discount_value INTEGER NOT NULL CHECK(discount_value > 0 AND ((discount_type = 'percentage' AND discount_value <= 100) OR (discount_type = 'fixed' AND discount_value <= 2000000000))),\n  minimum_subtotal_cents INTEGER NOT NULL DEFAULT 0 CHECK(minimum_subtotal_cents BETWEEN 0 AND 2000000000),\n  starts_at INTEGER NOT NULL CHECK(starts_at >= 0),\n  expires_at INTEGER NOT NULL CHECK(expires_at > starts_at),\n  max_uses INTEGER CHECK(max_uses > 0),\n  max_uses_per_customer INTEGER CHECK(max_uses_per_customer > 0),\n  status TEXT NOT NULL CHECK(status IN ('active','disabled','archived')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch())\n, allow_stacking INTEGER NOT NULL DEFAULT 0 CHECK(allow_stacking IN (0,1)), online_only INTEGER NOT NULL DEFAULT 1 CHECK(online_only IN (0,1))) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "customer_addresses",
+          "tbl_name": "customer_addresses",
+          "sql": "CREATE TABLE customer_addresses (\n  id TEXT PRIMARY KEY NOT NULL,\n  customer_id TEXT NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,\n  recipient_name TEXT NOT NULL CHECK(length(trim(recipient_name)) BETWEEN 1 AND 200),\n  street TEXT NOT NULL CHECK(length(trim(street)) BETWEEN 1 AND 200),\n  number TEXT NOT NULL CHECK(length(trim(number)) BETWEEN 1 AND 30),\n  complement TEXT CHECK(length(complement) <= 120),\n  district TEXT NOT NULL CHECK(length(trim(district)) BETWEEN 1 AND 120),\n  city TEXT NOT NULL CHECK(length(trim(city)) BETWEEN 1 AND 120),\n  region TEXT NOT NULL CHECK(length(region) = 2),\n  postal_code TEXT NOT NULL CHECK(length(postal_code) = 8 AND postal_code NOT GLOB '*[^0-9]*'),\n  country TEXT NOT NULL DEFAULT 'BR' CHECK(country = 'BR'),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  deleted_at INTEGER\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "customer_favorites",
+          "tbl_name": "customer_favorites",
+          "sql": "CREATE TABLE customer_favorites (\n customer_id TEXT NOT NULL REFERENCES customers(id), product_id TEXT NOT NULL REFERENCES products(id),\n PRIMARY KEY(customer_id,product_id)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "customers",
+          "tbl_name": "customers",
+          "sql": "CREATE TABLE customers (\n  id TEXT PRIMARY KEY NOT NULL,\n  auth_subject TEXT UNIQUE CHECK(length(auth_subject) BETWEEN 1 AND 255),\n  name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 200),\n  email TEXT CHECK(length(email) BETWEEN 3 AND 254),\n  phone TEXT CHECK(length(phone) BETWEEN 8 AND 24),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at),\n  deleted_at INTEGER CHECK(deleted_at >= created_at)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "expenses",
+          "tbl_name": "expenses",
+          "sql": "CREATE TABLE expenses (\n  id TEXT PRIMARY KEY NOT NULL,\n  category TEXT NOT NULL CHECK(length(trim(category)) BETWEEN 1 AND 80),\n  description TEXT NOT NULL CHECK(length(trim(description)) BETWEEN 1 AND 300),\n  amount_cents INTEGER NOT NULL CHECK(amount_cents BETWEEN 1 AND 2000000000),\n  status TEXT NOT NULL CHECK(status IN ('pending','paid','voided')),\n  incurred_at INTEGER NOT NULL CHECK(incurred_at >= 0),\n  paid_at INTEGER CHECK(paid_at >= incurred_at),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  actor_ref TEXT,\n  CHECK(status <> 'paid' OR paid_at IS NOT NULL)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "inventory_balances",
+          "tbl_name": "inventory_balances",
+          "sql": "CREATE TABLE inventory_balances (\n  variant_id TEXT PRIMARY KEY NOT NULL REFERENCES product_variants(id) ON DELETE RESTRICT,\n  physical_quantity INTEGER NOT NULL DEFAULT 0 CHECK(physical_quantity BETWEEN 0 AND 1000000000),\n  reserved_quantity INTEGER NOT NULL DEFAULT 0 CHECK(reserved_quantity BETWEEN 0 AND physical_quantity),\n  available_quantity INTEGER GENERATED ALWAYS AS (physical_quantity - reserved_quantity) STORED,\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "inventory_movements",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE TABLE inventory_movements (\n  id TEXT PRIMARY KEY NOT NULL,\n  variant_id TEXT NOT NULL REFERENCES inventory_balances(variant_id) ON DELETE RESTRICT,\n  reservation_id TEXT REFERENCES stock_reservations(id) ON DELETE RESTRICT,\n  kind TEXT NOT NULL CHECK(kind IN ('receipt','adjustment','reserve','release','sale_reserved')),\n  physical_delta INTEGER NOT NULL CHECK(physical_delta BETWEEN -1000000000 AND 1000000000),\n  reserved_delta INTEGER NOT NULL DEFAULT 0 CHECK(reserved_delta BETWEEN -1000000000 AND 1000000000),\n  source TEXT NOT NULL CHECK(source IN ('inventory','online','physical')),\n  operation_ref TEXT NOT NULL CHECK(length(operation_ref) BETWEEN 1 AND 200),\n  idempotency_key TEXT NOT NULL UNIQUE CHECK(length(idempotency_key) BETWEEN 1 AND 200),\n  reason TEXT NOT NULL CHECK(length(trim(reason)) BETWEEN 1 AND 200),\n  actor_ref TEXT CHECK(length(actor_ref) BETWEEN 1 AND 255),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  CHECK((kind = 'receipt' AND physical_delta > 0 AND reserved_delta = 0 AND reservation_id IS NULL AND source = 'inventory')\n     OR (kind = 'adjustment' AND physical_delta <> 0 AND reserved_delta = 0 AND reservation_id IS NULL AND source = 'inventory')\n     OR (kind = 'reserve' AND physical_delta = 0 AND reserved_delta > 0 AND reservation_id IS NOT NULL)\n     OR (kind = 'release' AND physical_delta = 0 AND reserved_delta < 0 AND reservation_id IS NOT NULL)\n     OR (kind = 'sale_reserved' AND physical_delta < 0 AND reserved_delta = physical_delta AND reservation_id IS NOT NULL))\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "order_items",
+          "tbl_name": "order_items",
+          "sql": "CREATE TABLE order_items (\n  id TEXT PRIMARY KEY NOT NULL,\n  order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE RESTRICT,\n  variant_id TEXT NOT NULL REFERENCES product_variants(id) ON DELETE RESTRICT,\n  sku_snapshot TEXT NOT NULL CHECK(length(sku_snapshot) BETWEEN 1 AND 64),\n  name_snapshot TEXT NOT NULL CHECK(length(name_snapshot) BETWEEN 1 AND 200),\n  size_snapshot TEXT NOT NULL CHECK(length(size_snapshot) BETWEEN 1 AND 40),\n  color_snapshot TEXT NOT NULL CHECK(length(color_snapshot) BETWEEN 1 AND 80),\n  quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 1000000),\n  unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents BETWEEN 0 AND 2000000000),\n  discount_cents INTEGER NOT NULL DEFAULT 0 CHECK(discount_cents BETWEEN 0 AND quantity * unit_price_cents),\n  total_cents INTEGER GENERATED ALWAYS AS (quantity * unit_price_cents - discount_cents) STORED CHECK(total_cents BETWEEN 0 AND 2000000000),\n  UNIQUE(order_id,variant_id), UNIQUE(id,variant_id)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "order_requests",
+          "tbl_name": "order_requests",
+          "sql": "CREATE TABLE order_requests (\n  order_id TEXT PRIMARY KEY NOT NULL REFERENCES orders(id),\n  payload_hash TEXT NOT NULL CHECK(length(payload_hash)=64),\n  contact_name TEXT NOT NULL CHECK(length(contact_name) BETWEEN 1 AND 200),\n  contact_phone TEXT NOT NULL CHECK(length(contact_phone)=0 OR length(contact_phone) BETWEEN 8 AND 24),\n  payment_intent TEXT NOT NULL CHECK(payment_intent IN ('cash','pix','card_external','other')),\n  notes TEXT NOT NULL DEFAULT '' CHECK(length(notes)<=1000),\n  expires_at INTEGER NOT NULL DEFAULT (unixepoch()+86400),\n  sealed INTEGER NOT NULL DEFAULT 0 CHECK(sealed IN (0,1)),\n  CHECK(expires_at>0)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "order_status_history",
+          "tbl_name": "order_status_history",
+          "sql": "CREATE TABLE order_status_history (\n  id INTEGER PRIMARY KEY,\n  order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE RESTRICT,\n  from_status TEXT,\n  to_status TEXT NOT NULL CHECK(to_status IN ('draft','confirmed','fulfilled','cancelled','expired')),\n  actor_ref TEXT,\n  created_at INTEGER NOT NULL DEFAULT (unixepoch())\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "orders",
+          "tbl_name": "orders",
+          "sql": "CREATE TABLE orders (\n  id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 1 AND 128),\n  idempotency_key TEXT NOT NULL UNIQUE CHECK(length(idempotency_key) BETWEEN 1 AND 200),\n  customer_id TEXT REFERENCES customers(id) ON DELETE RESTRICT,\n  channel TEXT NOT NULL CHECK(channel IN ('online','physical')),\n  status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','confirmed','fulfilled','cancelled','expired')),\n  fulfillment_method TEXT NOT NULL CHECK(fulfillment_method IN ('pickup','delivery')),\n  delivery_address_json TEXT CHECK(json_valid(delivery_address_json) AND json_type(delivery_address_json) = 'object' AND length(delivery_address_json) <= 2000),\n  currency TEXT NOT NULL DEFAULT 'BRL' CHECK(currency = 'BRL'),\n  subtotal_cents INTEGER NOT NULL CHECK(subtotal_cents BETWEEN 0 AND 2000000000),\n  discount_cents INTEGER NOT NULL DEFAULT 0 CHECK(discount_cents BETWEEN 0 AND subtotal_cents),\n  shipping_cents INTEGER NOT NULL DEFAULT 0 CHECK(shipping_cents BETWEEN 0 AND 2000000000),\n  total_cents INTEGER NOT NULL CHECK(total_cents = subtotal_cents - discount_cents + shipping_cents AND total_cents BETWEEN 0 AND 2000000000),\n  reservation_expires_at INTEGER CHECK(reservation_expires_at >= created_at),\n  actor_ref TEXT CHECK(length(actor_ref) BETWEEN 1 AND 255),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "payment_records",
+          "tbl_name": "payment_records",
+          "sql": "CREATE TABLE payment_records (\n  id TEXT PRIMARY KEY NOT NULL,\n  order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE RESTRICT,\n  kind TEXT NOT NULL CHECK(kind IN ('payment','refund')),\n  original_payment_id TEXT,\n  amount_cents INTEGER NOT NULL CHECK(amount_cents BETWEEN 1 AND 2000000000),\n  method TEXT NOT NULL CHECK(method IN ('cash','pix','card_external','other')),\n  status TEXT NOT NULL CHECK(status IN ('pending','recorded','voided')),\n  idempotency_key TEXT NOT NULL UNIQUE,\n  external_reference TEXT UNIQUE CHECK(length(external_reference) <= 200),\n  recorded_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  UNIQUE(id,order_id),\n  FOREIGN KEY(original_payment_id,order_id) REFERENCES payment_records(id,order_id) ON DELETE RESTRICT,\n  CHECK((kind = 'payment' AND original_payment_id IS NULL) OR (kind = 'refund' AND original_payment_id IS NOT NULL))\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "product_images",
+          "tbl_name": "product_images",
+          "sql": "CREATE TABLE product_images (\n  id TEXT PRIMARY KEY NOT NULL,\n  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE RESTRICT,\n  variant_id TEXT,\n  object_key TEXT NOT NULL UNIQUE CHECK(length(object_key) BETWEEN 1 AND 512 AND instr(object_key,'://') = 0 AND substr(object_key,1,1) <> '/'),\n  mime_type TEXT NOT NULL CHECK(mime_type IN ('image/jpeg','image/png','image/webp','image/avif')),\n  byte_size INTEGER NOT NULL CHECK(byte_size BETWEEN 1 AND 20971520),\n  width INTEGER NOT NULL CHECK(width BETWEEN 1 AND 20000),\n  height INTEGER NOT NULL CHECK(height BETWEEN 1 AND 20000),\n  alt_text TEXT NOT NULL CHECK(length(trim(alt_text)) BETWEEN 1 AND 300),\n  sort_order INTEGER NOT NULL DEFAULT 0 CHECK(sort_order >= 0),\n  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','published','archived')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  FOREIGN KEY(variant_id,product_id) REFERENCES product_variants(id,product_id) ON DELETE RESTRICT\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "product_variants",
+          "tbl_name": "product_variants",
+          "sql": "CREATE TABLE product_variants (\n  id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 1 AND 128),\n  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE RESTRICT,\n  sku TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(sku) BETWEEN 1 AND 64 AND sku = upper(trim(sku)) AND sku NOT GLOB '*[^A-Z0-9_-]*'),\n  size TEXT NOT NULL COLLATE NOCASE CHECK(length(trim(size)) BETWEEN 1 AND 40),\n  color TEXT NOT NULL COLLATE NOCASE CHECK(length(trim(color)) BETWEEN 1 AND 80),\n  price_cents INTEGER CHECK(price_cents BETWEEN 0 AND 2000000000),\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','archived')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(created_at >= 0),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at),\n  deleted_at INTEGER CHECK(deleted_at >= created_at),\n  UNIQUE(product_id,size,color), UNIQUE(id,product_id)\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "products",
+          "tbl_name": "products",
+          "sql": "CREATE TABLE products (\n  id TEXT PRIMARY KEY NOT NULL CHECK(length(id) BETWEEN 1 AND 128),\n  category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,\n  name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 200),\n  slug TEXT NOT NULL UNIQUE CHECK(length(trim(slug)) BETWEEN 1 AND 200),\n  description TEXT NOT NULL DEFAULT '' CHECK(length(description) <= 10000),\n  price_cents INTEGER NOT NULL CHECK(price_cents BETWEEN 0 AND 2000000000),\n  promotional_price_cents INTEGER CHECK(promotional_price_cents BETWEEN 0 AND price_cents),\n  status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published','archived')),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(created_at >= 0),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at),\n  deleted_at INTEGER CHECK(deleted_at >= created_at)\n, cost_cents INTEGER CHECK(cost_cents BETWEEN 0 AND 2000000000)) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "stock_reservations",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TABLE stock_reservations (\n  id TEXT PRIMARY KEY NOT NULL,\n  order_item_id TEXT NOT NULL UNIQUE,\n  variant_id TEXT NOT NULL,\n  quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 1000000),\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','consumed','released','expired')),\n  expires_at INTEGER NOT NULL CHECK(expires_at > created_at),\n  created_at INTEGER NOT NULL DEFAULT (unixepoch()),\n  updated_at INTEGER NOT NULL DEFAULT (unixepoch()) CHECK(updated_at >= created_at),\n  FOREIGN KEY(order_item_id,variant_id) REFERENCES order_items(id,variant_id) ON DELETE RESTRICT\n) STRICT"
+        },
+        {
+          "type": "table",
+          "name": "storefront_rate_limits",
+          "tbl_name": "storefront_rate_limits",
+          "sql": "CREATE TABLE storefront_rate_limits (\n  key TEXT PRIMARY KEY NOT NULL,\n  window_start INTEGER NOT NULL,\n  attempts INTEGER NOT NULL CHECK(attempts>0)\n) STRICT"
+        },
+        {
+          "type": "trigger",
+          "name": "admin_requires_mfa",
+          "tbl_name": "admin_memberships",
+          "sql": "CREATE TRIGGER admin_requires_mfa BEFORE INSERT ON admin_memberships BEGIN\n SELECT RAISE(ABORT,'admin_requires_identity_and_mfa') WHERE NOT EXISTS(\n  SELECT 1 FROM auth_user u JOIN auth_two_factor f ON f.userId=u.id\n  WHERE u.id=NEW.user_id AND u.twoFactorEnabled=1 AND f.verified=1\n   AND (u.emailVerified=1 OR EXISTS(SELECT 1 FROM admin_owner_attestations a WHERE a.user_id=u.id)));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "admin_revoke_sessions",
+          "tbl_name": "admin_memberships",
+          "sql": "CREATE TRIGGER admin_revoke_sessions AFTER INSERT ON admin_memberships BEGIN\n DELETE FROM auth_session WHERE userId=NEW.user_id;\n INSERT INTO audit_logs(id,operation,entity,entity_id,actor_ref) VALUES(lower(hex(randomblob(16))),'admin.bootstrap','admin',NEW.user_id,'owner:local-bootstrap');\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "audit_metadata",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE TRIGGER audit_metadata BEFORE INSERT ON audit_logs BEGIN\n  SELECT RAISE(ABORT,'audit_metadata_key_not_allowed') WHERE EXISTS (\n    SELECT 1 FROM json_each(NEW.metadata_json) WHERE key NOT IN ('changed_fields','reason_code','operation_id','channel'));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "audit_no_delete",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_logs BEGIN SELECT RAISE(ABORT,'audit_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "audit_no_update",
+          "tbl_name": "audit_logs",
+          "sql": "CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit_logs BEGIN SELECT RAISE(ABORT,'audit_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "balance_no_delete",
+          "tbl_name": "inventory_balances",
+          "sql": "CREATE TRIGGER balance_no_delete BEFORE DELETE ON inventory_balances BEGIN SELECT RAISE(ABORT,'balance_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "balance_reconcile",
+          "tbl_name": "inventory_balances",
+          "sql": "CREATE TRIGGER balance_reconcile BEFORE UPDATE ON inventory_balances BEGIN\n  SELECT RAISE(ABORT,'balance_requires_ledger') WHERE NEW.variant_id <> OLD.variant_id\n    OR NEW.physical_quantity <> COALESCE((SELECT sum(physical_delta) FROM inventory_movements WHERE variant_id = NEW.variant_id),0)\n    OR NEW.reserved_quantity <> COALESCE((SELECT sum(reserved_delta) FROM inventory_movements WHERE variant_id = NEW.variant_id),0);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "balance_zero",
+          "tbl_name": "inventory_balances",
+          "sql": "CREATE TRIGGER balance_zero BEFORE INSERT ON inventory_balances\nWHEN NEW.physical_quantity <> 0 OR NEW.reserved_quantity <> 0 BEGIN\n  SELECT RAISE(ABORT,'balances_start_at_zero');\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "bootstrap_apply",
+          "tbl_name": "admin_bootstrap_claims",
+          "sql": "CREATE TRIGGER bootstrap_apply AFTER INSERT ON admin_bootstrap_claims BEGIN\n INSERT INTO admin_memberships(user_id) VALUES(NEW.user_id);\n INSERT INTO audit_logs(id,operation,entity,entity_id,actor_ref)\n  VALUES('admin:first-bootstrap','admin.bootstrap.claim','admin',NEW.user_id,NEW.actor_ref);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "bootstrap_guard",
+          "tbl_name": "admin_bootstrap_claims",
+          "sql": "CREATE TRIGGER bootstrap_guard BEFORE INSERT ON admin_bootstrap_claims BEGIN\n SELECT RAISE(ABORT,'bootstrap_unavailable') WHERE EXISTS(SELECT 1 FROM admin_memberships)\n  OR NOT EXISTS(SELECT 1 FROM auth_user u JOIN auth_two_factor f ON f.userId=u.id\n   WHERE u.id=NEW.user_id AND u.twoFactorEnabled=1 AND f.verified=1\n    AND (u.emailVerified=1 OR EXISTS(SELECT 1 FROM admin_owner_attestations a WHERE a.user_id=u.id)));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "bootstrap_no_delete",
+          "tbl_name": "admin_bootstrap_claims",
+          "sql": "CREATE TRIGGER bootstrap_no_delete BEFORE DELETE ON admin_bootstrap_claims BEGIN SELECT RAISE(ABORT,'bootstrap_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "bootstrap_no_update",
+          "tbl_name": "admin_bootstrap_claims",
+          "sql": "CREATE TRIGGER bootstrap_no_update BEFORE UPDATE ON admin_bootstrap_claims BEGIN SELECT RAISE(ABORT,'bootstrap_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "coupon_confirm",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER coupon_confirm BEFORE UPDATE OF status ON orders WHEN OLD.status='draft' AND NEW.status='confirmed' BEGIN\n  SELECT RAISE(ABORT,'coupon_invalid') WHERE EXISTS (\n    SELECT 1 FROM coupon_redemptions r JOIN coupons c ON c.id=r.coupon_id WHERE r.order_id=NEW.id AND (\n      r.status<>'pending' OR c.status<>'active' OR c.starts_at>unixepoch() OR c.expires_at<=unixepoch()\n      OR NEW.subtotal_cents<c.minimum_subtotal_cents OR (c.online_only=1 AND NEW.channel<>'online')\n      OR (c.max_uses IS NOT NULL AND (SELECT count(*) FROM coupon_redemptions used WHERE used.coupon_id=c.id AND used.status='consumed')>=c.max_uses)\n      OR (c.max_uses_per_customer IS NOT NULL AND (NEW.customer_id IS NULL OR (SELECT count(*) FROM coupon_redemptions used JOIN orders u ON u.id=used.order_id WHERE used.coupon_id=c.id AND used.status='consumed' AND u.customer_id=NEW.customer_id)>=c.max_uses_per_customer))));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "coupon_consume",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER coupon_consume AFTER UPDATE OF status ON orders WHEN OLD.status='draft' AND NEW.status='confirmed' BEGIN\n  UPDATE coupon_redemptions SET status='consumed' WHERE order_id=NEW.id AND status='pending';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "coupon_release",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER coupon_release AFTER UPDATE OF status ON orders WHEN NEW.status IN ('cancelled','expired') AND OLD.status<>NEW.status BEGIN\n  UPDATE coupon_redemptions SET status='released' WHERE order_id=NEW.id AND status IN ('pending','consumed');\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "credential_password_changed",
+          "tbl_name": "auth_account",
+          "sql": "CREATE TRIGGER credential_password_changed AFTER UPDATE OF password ON auth_account\nWHEN NEW.password IS NOT OLD.password BEGIN\n DELETE FROM auth_session WHERE userId=NEW.userId;\n DELETE FROM auth_verification WHERE identifier IN (SELECT '2fa-attempts-' || identifier FROM auth_verification WHERE value=NEW.userId);\n DELETE FROM auth_verification WHERE value=NEW.userId AND identifier LIKE '2fa-%';\n INSERT INTO audit_logs(id,operation,entity,entity_id,actor_ref)\n  VALUES(lower(hex(randomblob(16))),'auth.password.changed','auth_user',NEW.userId,NEW.userId);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "history_no_delete",
+          "tbl_name": "order_status_history",
+          "sql": "CREATE TRIGGER history_no_delete BEFORE DELETE ON order_status_history BEGIN SELECT RAISE(ABORT,'history_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "history_no_update",
+          "tbl_name": "order_status_history",
+          "sql": "CREATE TRIGGER history_no_update BEFORE UPDATE ON order_status_history BEGIN SELECT RAISE(ABORT,'history_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "item_delete_guard",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER item_delete_guard BEFORE DELETE ON order_items BEGIN\n  SELECT RAISE(ABORT,'order_items_frozen') WHERE (SELECT status FROM orders WHERE id = OLD.order_id) <> 'draft';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "item_insert_guard",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER item_insert_guard BEFORE INSERT ON order_items BEGIN\n  SELECT RAISE(ABORT,'order_items_frozen') WHERE (SELECT status FROM orders WHERE id = NEW.order_id) <> 'draft';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "item_update_guard",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER item_update_guard BEFORE UPDATE ON order_items BEGIN\n  SELECT RAISE(ABORT,'order_items_frozen') WHERE NEW.id IS NOT OLD.id OR NEW.order_id IS NOT OLD.order_id OR (SELECT status FROM orders WHERE id = OLD.order_id) <> 'draft';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "movement_apply",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE TRIGGER movement_apply AFTER INSERT ON inventory_movements BEGIN\n  UPDATE inventory_balances SET physical_quantity = physical_quantity + NEW.physical_delta,\n    reserved_quantity = reserved_quantity + NEW.reserved_delta, updated_at = unixepoch()\n    WHERE variant_id = NEW.variant_id AND physical_quantity + NEW.physical_delta BETWEEN 0 AND 1000000000\n      AND reserved_quantity + NEW.reserved_delta BETWEEN 0 AND physical_quantity + NEW.physical_delta;\n  -- UPDATE sem linhas NÃO é erro por si só; transformar em falha real da instrução/batch.\n  SELECT RAISE(ABORT,'insufficient_stock_or_missing_balance') WHERE changes() <> 1;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "movement_idempotency",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE TRIGGER movement_idempotency BEFORE INSERT ON inventory_movements BEGIN\n  SELECT RAISE(ABORT,'idempotency_payload_mismatch') WHERE EXISTS (\n    SELECT 1 FROM inventory_movements m WHERE m.idempotency_key = NEW.idempotency_key AND\n    (m.variant_id IS NOT NEW.variant_id OR m.kind IS NOT NEW.kind OR m.reservation_id IS NOT NEW.reservation_id\n      OR m.physical_delta IS NOT NEW.physical_delta OR m.reserved_delta IS NOT NEW.reserved_delta\n      OR m.source IS NOT NEW.source OR m.operation_ref IS NOT NEW.operation_ref OR m.reason IS NOT NEW.reason OR m.actor_ref IS NOT NEW.actor_ref));\n  SELECT RAISE(ABORT,'movement_reservation_mismatch') WHERE NEW.reservation_id IS NOT NULL AND NOT EXISTS (\n    SELECT 1 FROM stock_reservations r JOIN order_items i ON i.id = r.order_item_id JOIN orders o ON o.id = i.order_id\n    WHERE r.id = NEW.reservation_id AND r.variant_id = NEW.variant_id AND NEW.source = o.channel AND NEW.operation_ref = o.id\n    AND ((NEW.kind = 'reserve' AND r.status = 'active' AND NEW.reserved_delta = r.quantity)\n      OR (NEW.kind = 'release' AND r.status IN ('released','expired') AND NEW.reserved_delta = -r.quantity)\n      OR (NEW.kind = 'sale_reserved' AND r.status = 'consumed' AND NEW.physical_delta = -r.quantity)));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "movement_no_delete",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE TRIGGER movement_no_delete BEFORE DELETE ON inventory_movements BEGIN SELECT RAISE(ABORT,'movement_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "movement_no_update",
+          "tbl_name": "inventory_movements",
+          "sql": "CREATE TRIGGER movement_no_update BEFORE UPDATE ON inventory_movements BEGIN SELECT RAISE(ABORT,'movement_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "operator_command_apply",
+          "tbl_name": "admin_operator_commands",
+          "sql": "CREATE TRIGGER operator_command_apply AFTER INSERT ON admin_operator_commands BEGIN\n INSERT INTO auth_user(id,name,email,emailVerified,twoFactorEnabled,createdAt,updatedAt)\n  SELECT NEW.user_id,NEW.name,NEW.email,0,0,strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE NEW.action='provision';\n INSERT INTO auth_account(id,accountId,providerId,userId,password,createdAt,updatedAt)\n  SELECT NEW.account_id,NEW.user_id,'credential',NEW.user_id,NEW.password_hash,strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE NEW.action='provision';\n UPDATE auth_account SET password=NEW.password_hash,updatedAt=strftime('%Y-%m-%dT%H:%M:%fZ','now')\n  WHERE userId=NEW.user_id AND providerId='credential' AND NEW.action='recover-password';\n INSERT INTO audit_logs(id,operation,entity,entity_id,actor_ref,metadata_json) VALUES(\n  CASE WHEN NEW.action='provision' THEN 'admin:operator-provision' ELSE 'admin:recover:'||NEW.id END,\n  CASE WHEN NEW.action='provision' THEN 'admin.operator.provision' ELSE 'admin.operator.password_recovered' END,\n  'auth_user',NEW.user_id,NEW.operator_ref,json_object('operation_id',NEW.id,'reason_code',NEW.proof_sha256));\n DELETE FROM auth_verification WHERE value=NEW.user_id AND NEW.action='recover-password';\n DELETE FROM admin_operator_commands WHERE id=NEW.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "operator_command_guard",
+          "tbl_name": "admin_operator_commands",
+          "sql": "CREATE TRIGGER operator_command_guard BEFORE INSERT ON admin_operator_commands BEGIN\n SELECT RAISE(ABORT,'provision_unavailable') WHERE NEW.action='provision' AND\n  (EXISTS(SELECT 1 FROM admin_memberships) OR EXISTS(SELECT 1 FROM admin_bootstrap_claims)\n   OR EXISTS(SELECT 1 FROM audit_logs WHERE id='admin:operator-provision'));\n SELECT RAISE(ABORT,'recovery_unavailable') WHERE NEW.action='recover-password' AND NOT EXISTS(\n  SELECT 1 FROM admin_memberships m JOIN admin_bootstrap_claims b ON b.user_id=m.user_id\n   JOIN auth_user u ON u.id=m.user_id JOIN auth_two_factor f ON f.userId=u.id\n   JOIN auth_account a ON a.userId=u.id AND a.providerId='credential'\n  WHERE u.id=NEW.user_id AND u.twoFactorEnabled=1 AND f.verified=1\n   AND (f.lockedUntil IS NULL OR f.lockedUntil<=strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n   AND (u.emailVerified=1 OR EXISTS(SELECT 1 FROM admin_owner_attestations x WHERE x.user_id=u.id)));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_confirm",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_confirm AFTER UPDATE OF status ON orders WHEN OLD.status <> NEW.status AND NEW.status = 'confirmed' BEGIN\n  INSERT INTO stock_reservations(id,order_item_id,variant_id,quantity,expires_at)\n    SELECT id,id,variant_id,quantity,NEW.reservation_expires_at FROM order_items WHERE order_id = NEW.id ORDER BY variant_id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_extend",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_extend AFTER UPDATE OF reservation_expires_at ON orders\nWHEN OLD.status='confirmed' AND NEW.status='confirmed' AND NEW.reservation_expires_at>OLD.reservation_expires_at BEGIN\n UPDATE stock_reservations SET expires_at=NEW.reservation_expires_at,updated_at=unixepoch()\n WHERE status='active' AND order_item_id IN (SELECT id FROM order_items WHERE order_id=NEW.id);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_finish",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_finish AFTER UPDATE OF status ON orders WHEN OLD.status <> NEW.status AND NEW.status IN ('fulfilled','cancelled','expired') BEGIN\n  UPDATE stock_reservations SET status = CASE NEW.status WHEN 'fulfilled' THEN 'consumed' WHEN 'cancelled' THEN 'released' ELSE 'expired' END,\n    updated_at = unixepoch() WHERE order_item_id IN (SELECT id FROM order_items WHERE order_id = NEW.id) AND status = 'active';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_history",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_history AFTER UPDATE OF status ON orders WHEN OLD.status <> NEW.status BEGIN\n  INSERT INTO order_status_history(order_id,from_status,to_status,actor_ref) VALUES(NEW.id,OLD.status,NEW.status,NEW.actor_ref);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_history_initial",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_history_initial AFTER INSERT ON orders BEGIN\n  INSERT INTO order_status_history(order_id,to_status,actor_ref) VALUES(NEW.id,NEW.status,NEW.actor_ref);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "order_initial",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_initial BEFORE INSERT ON orders WHEN NEW.status <> 'draft' BEGIN SELECT RAISE(ABORT,'order_must_start_draft'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "order_no_delete",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_no_delete BEFORE DELETE ON orders BEGIN SELECT RAISE(ABORT,'order_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "order_transition",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER order_transition BEFORE UPDATE ON orders BEGIN\n  SELECT RAISE(ABORT,'order_identity_immutable') WHERE NEW.id IS NOT OLD.id OR NEW.idempotency_key IS NOT OLD.idempotency_key OR NEW.created_at IS NOT OLD.created_at;\n  SELECT RAISE(ABORT,'order_snapshot_immutable') WHERE OLD.status <> 'draft' AND\n    (NEW.customer_id IS NOT OLD.customer_id OR NEW.channel IS NOT OLD.channel OR NEW.subtotal_cents IS NOT OLD.subtotal_cents\n      OR NEW.discount_cents IS NOT OLD.discount_cents OR NEW.shipping_cents IS NOT OLD.shipping_cents OR NEW.total_cents IS NOT OLD.total_cents\n      OR NEW.currency IS NOT OLD.currency OR NEW.fulfillment_method IS NOT OLD.fulfillment_method\n      OR NEW.delivery_address_json IS NOT OLD.delivery_address_json\n      OR (NEW.reservation_expires_at IS NOT OLD.reservation_expires_at AND NOT (OLD.status='confirmed' AND NEW.status='confirmed' AND OLD.reservation_expires_at>unixepoch() AND NEW.reservation_expires_at>OLD.reservation_expires_at AND NEW.reservation_expires_at<=unixepoch()+604800)));\n  SELECT RAISE(ABORT,'invalid_order_transition') WHERE NEW.status <> OLD.status AND NOT (\n    (OLD.status = 'draft' AND NEW.status IN ('confirmed','cancelled')) OR (OLD.status = 'confirmed' AND NEW.status IN ('fulfilled','cancelled','expired')));\n  SELECT RAISE(ABORT,'invalid_order_confirmation') WHERE OLD.status <> NEW.status AND NEW.status = 'confirmed' AND\n    (NOT EXISTS(SELECT 1 FROM order_items WHERE order_id = NEW.id)\n      OR NEW.subtotal_cents <> (SELECT sum(total_cents) FROM order_items WHERE order_id = NEW.id)\n      OR NEW.reservation_expires_at IS NULL OR NEW.reservation_expires_at <= unixepoch()\n      OR (NEW.fulfillment_method = 'delivery' AND NEW.delivery_address_json IS NULL)\n      OR EXISTS(SELECT 1 FROM order_items i JOIN product_variants v ON v.id = i.variant_id JOIN products p ON p.id = v.product_id\n        WHERE i.order_id = NEW.id AND (v.status <> 'active' OR v.deleted_at IS NOT NULL OR p.status <> 'published' OR p.deleted_at IS NOT NULL OR NOT EXISTS(SELECT 1 FROM categories c WHERE c.id=p.category_id AND c.status='active' AND c.deleted_at IS NULL))));\n  SELECT RAISE(ABORT,'invalid_order_fulfillment') WHERE OLD.status <> NEW.status AND NEW.status = 'fulfilled' AND\n    (NOT EXISTS(SELECT 1 FROM order_items WHERE order_id = NEW.id) OR EXISTS(\n      SELECT 1 FROM order_items i LEFT JOIN stock_reservations r ON r.order_item_id = i.id WHERE i.order_id = NEW.id\n      AND (r.id IS NULL OR r.status <> 'active' OR r.expires_at <= unixepoch())));\n  SELECT RAISE(ABORT,'order_not_expired') WHERE OLD.status <> NEW.status AND NEW.status = 'expired' AND NEW.reservation_expires_at > unixepoch();\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "owner_attestation_audit",
+          "tbl_name": "admin_owner_attestations",
+          "sql": "CREATE TRIGGER owner_attestation_audit AFTER INSERT ON admin_owner_attestations BEGIN\n INSERT INTO audit_logs(id,operation,entity,entity_id,actor_ref,metadata_json)\n VALUES('admin:owner-attestation','admin.owner.attested','auth_user',NEW.user_id,NEW.operator_ref,\n  json_object('operation_id',NEW.approval_id,'reason_code',NEW.method));\n INSERT INTO admin_bootstrap_claims(singleton,user_id,actor_ref) VALUES(1,NEW.user_id,NEW.operator_ref);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "owner_attestation_guard",
+          "tbl_name": "admin_owner_attestations",
+          "sql": "CREATE TRIGGER owner_attestation_guard BEFORE INSERT ON admin_owner_attestations BEGIN\n SELECT RAISE(ABORT,'attestation_unavailable') WHERE EXISTS(SELECT 1 FROM admin_memberships)\n  OR EXISTS(SELECT 1 FROM admin_bootstrap_claims)\n  OR NOT EXISTS(SELECT 1 FROM auth_user u JOIN auth_two_factor f ON f.userId=u.id\n   WHERE u.id=NEW.user_id AND u.twoFactorEnabled=1 AND f.verified=1);\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "owner_attestation_no_delete",
+          "tbl_name": "admin_owner_attestations",
+          "sql": "CREATE TRIGGER owner_attestation_no_delete BEFORE DELETE ON admin_owner_attestations BEGIN SELECT RAISE(ABORT,'attestation_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "owner_attestation_no_update",
+          "tbl_name": "admin_owner_attestations",
+          "sql": "CREATE TRIGGER owner_attestation_no_update BEFORE UPDATE ON admin_owner_attestations BEGIN SELECT RAISE(ABORT,'attestation_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "payment_delete",
+          "tbl_name": "payment_records",
+          "sql": "CREATE TRIGGER payment_delete BEFORE DELETE ON payment_records BEGIN SELECT RAISE(ABORT,'payment_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "payment_guard",
+          "tbl_name": "payment_records",
+          "sql": "CREATE TRIGGER payment_guard BEFORE INSERT ON payment_records BEGIN\n SELECT RAISE(ABORT,'payment_idempotency_mismatch') WHERE EXISTS(SELECT 1 FROM payment_records p WHERE p.idempotency_key=NEW.idempotency_key AND\n   (p.order_id IS NOT NEW.order_id OR p.kind IS NOT NEW.kind OR p.amount_cents IS NOT NEW.amount_cents OR p.method IS NOT NEW.method OR p.status IS NOT NEW.status));\n SELECT RAISE(ABORT,'payment_invalid_state') WHERE NOT EXISTS(SELECT 1 FROM payment_records p WHERE p.idempotency_key=NEW.idempotency_key)\n   AND (NEW.kind='payment' OR EXISTS(SELECT 1 FROM payment_records original WHERE original.id=NEW.original_payment_id AND original.order_id=NEW.order_id))\n   AND NEW.status='recorded' AND ((SELECT status FROM orders WHERE id=NEW.order_id) NOT IN ('confirmed','fulfilled')\n   OR (NEW.kind='payment' AND NEW.amount_cents+coalesce((SELECT sum(amount_cents) FROM payment_records WHERE order_id=NEW.order_id AND kind='payment' AND status='recorded'),0)>(SELECT total_cents FROM orders WHERE id=NEW.order_id))\n   OR (NEW.kind='refund' AND NEW.amount_cents+coalesce((SELECT sum(amount_cents) FROM payment_records WHERE original_payment_id=NEW.original_payment_id AND status='recorded'),0)>coalesce((SELECT amount_cents FROM payment_records WHERE id=NEW.original_payment_id AND kind='payment' AND status='recorded'),0)));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "payment_update",
+          "tbl_name": "payment_records",
+          "sql": "CREATE TRIGGER payment_update BEFORE UPDATE ON payment_records BEGIN SELECT RAISE(ABORT,'payment_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "redemption_delete",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE TRIGGER redemption_delete BEFORE DELETE ON coupon_redemptions BEGIN SELECT RAISE(ABORT,'redemption_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "redemption_insert",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE TRIGGER redemption_insert BEFORE INSERT ON coupon_redemptions BEGIN\n  SELECT RAISE(ABORT,'invalid_redemption') WHERE NEW.status<>'pending' OR (SELECT status FROM orders WHERE id=NEW.order_id)<>'draft';\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "redemption_update",
+          "tbl_name": "coupon_redemptions",
+          "sql": "CREATE TRIGGER redemption_update BEFORE UPDATE ON coupon_redemptions BEGIN\n  SELECT RAISE(ABORT,'redemption_immutable') WHERE NEW.id IS NOT OLD.id OR NEW.coupon_id IS NOT OLD.coupon_id OR NEW.order_id IS NOT OLD.order_id OR NEW.discount_cents IS NOT OLD.discount_cents\n    OR NOT ((OLD.status='pending' AND NEW.status='consumed' AND (SELECT status FROM orders WHERE id=NEW.order_id)='confirmed')\n      OR (OLD.status IN ('pending','consumed') AND NEW.status='released' AND (SELECT status FROM orders WHERE id=NEW.order_id) IN ('cancelled','expired')));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "request_confirmation",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER request_confirmation BEFORE UPDATE OF status ON orders WHEN OLD.status='draft' AND NEW.status='confirmed' BEGIN\n  SELECT RAISE(ABORT,'request_expired') WHERE EXISTS(SELECT 1 FROM order_requests r WHERE r.order_id=OLD.id AND (r.sealed<>1 OR r.expires_at<=unixepoch()));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "request_frozen",
+          "tbl_name": "order_requests",
+          "sql": "CREATE TRIGGER request_frozen BEFORE UPDATE ON order_requests WHEN OLD.sealed=1 BEGIN SELECT RAISE(ABORT,'request_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "request_item_delete",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER request_item_delete BEFORE DELETE ON order_items WHEN EXISTS(SELECT 1 FROM order_requests WHERE order_id=OLD.order_id AND sealed=1) BEGIN SELECT RAISE(ABORT,'request_frozen'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "request_item_insert",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER request_item_insert BEFORE INSERT ON order_items WHEN EXISTS(SELECT 1 FROM order_requests WHERE order_id=NEW.order_id AND sealed=1) BEGIN SELECT RAISE(ABORT,'request_frozen'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "request_item_update",
+          "tbl_name": "order_items",
+          "sql": "CREATE TRIGGER request_item_update BEFORE UPDATE ON order_items WHEN EXISTS(SELECT 1 FROM order_requests WHERE order_id=OLD.order_id AND sealed=1) BEGIN SELECT RAISE(ABORT,'request_frozen'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "request_no_delete",
+          "tbl_name": "order_requests",
+          "sql": "CREATE TRIGGER request_no_delete BEFORE DELETE ON order_requests BEGIN SELECT RAISE(ABORT,'request_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "request_seal",
+          "tbl_name": "order_requests",
+          "sql": "CREATE TRIGGER request_seal BEFORE UPDATE OF sealed ON order_requests WHEN NEW.sealed=1 BEGIN\n  SELECT RAISE(ABORT,'invalid_request') WHERE NOT EXISTS(SELECT 1 FROM orders o WHERE o.id=NEW.order_id AND o.status='draft'\n    AND o.subtotal_cents=(SELECT sum(total_cents) FROM order_items WHERE order_id=o.id));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "request_totals_frozen",
+          "tbl_name": "orders",
+          "sql": "CREATE TRIGGER request_totals_frozen BEFORE UPDATE ON orders\nWHEN EXISTS(SELECT 1 FROM order_requests WHERE order_id=OLD.id AND sealed=1) BEGIN\n SELECT RAISE(ABORT,'request_totals_frozen') WHERE NEW.subtotal_cents<>OLD.subtotal_cents OR NEW.discount_cents<>OLD.discount_cents\n   OR NEW.channel<>OLD.channel OR NEW.customer_id IS NOT OLD.customer_id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "reservation_book",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TRIGGER reservation_book AFTER INSERT ON stock_reservations BEGIN\n  INSERT INTO inventory_movements(id,variant_id,reservation_id,kind,physical_delta,reserved_delta,source,operation_ref,idempotency_key,reason,actor_ref)\n    SELECT 'reserve:' || NEW.id, NEW.variant_id, NEW.id, 'reserve', 0, NEW.quantity, o.channel, o.id,\n      'reserve:' || NEW.id, 'order_confirmation', o.actor_ref FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = NEW.order_item_id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "reservation_finish",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TRIGGER reservation_finish AFTER UPDATE OF status ON stock_reservations WHEN NEW.status <> OLD.status BEGIN\n  INSERT INTO inventory_movements(id,variant_id,reservation_id,kind,physical_delta,reserved_delta,source,operation_ref,idempotency_key,reason,actor_ref)\n    SELECT 'finish:' || NEW.id, NEW.variant_id, NEW.id, CASE WHEN NEW.status = 'consumed' THEN 'sale_reserved' ELSE 'release' END,\n      CASE WHEN NEW.status = 'consumed' THEN -NEW.quantity ELSE 0 END, -NEW.quantity, o.channel, o.id,\n      'finish:' || NEW.id, NEW.status, o.actor_ref FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = NEW.order_item_id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "reservation_insert_guard",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TRIGGER reservation_insert_guard BEFORE INSERT ON stock_reservations BEGIN\n  SELECT RAISE(ABORT,'invalid_reservation') WHERE NEW.status <> 'active' OR NEW.id <> NEW.order_item_id OR NOT EXISTS (\n    SELECT 1 FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = NEW.order_item_id\n      AND i.variant_id = NEW.variant_id AND i.quantity = NEW.quantity AND o.status = 'confirmed'\n      AND NEW.expires_at = o.reservation_expires_at AND NEW.expires_at > unixepoch());\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "reservation_no_delete",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TRIGGER reservation_no_delete BEFORE DELETE ON stock_reservations BEGIN SELECT RAISE(ABORT,'reservation_immutable'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "reservation_transition",
+          "tbl_name": "stock_reservations",
+          "sql": "CREATE TRIGGER reservation_transition BEFORE UPDATE ON stock_reservations BEGIN\n  SELECT RAISE(ABORT,'reservation_identity_immutable') WHERE NEW.id IS NOT OLD.id OR NEW.order_item_id IS NOT OLD.order_item_id\n    OR NEW.variant_id IS NOT OLD.variant_id OR NEW.quantity IS NOT OLD.quantity OR NEW.created_at IS NOT OLD.created_at\n    OR (NEW.expires_at IS NOT OLD.expires_at AND NOT (OLD.status='active' AND NEW.status='active' AND OLD.expires_at>unixepoch() AND NEW.expires_at>OLD.expires_at AND EXISTS(SELECT 1 FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.id=OLD.order_item_id AND o.status='confirmed' AND o.reservation_expires_at=NEW.expires_at)));\n  SELECT RAISE(ABORT,'invalid_reservation_transition') WHERE NEW.status <> OLD.status AND\n    (OLD.status <> 'active' OR NOT EXISTS (SELECT 1 FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = OLD.order_item_id\n      AND ((NEW.status = 'consumed' AND o.status = 'fulfilled' AND OLD.expires_at > unixepoch())\n        OR (NEW.status = 'released' AND o.status = 'cancelled') OR (NEW.status = 'expired' AND o.status = 'expired'))));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "variant_balance",
+          "tbl_name": "product_variants",
+          "sql": "CREATE TRIGGER variant_balance AFTER INSERT ON product_variants BEGIN\n  INSERT INTO inventory_balances(variant_id) VALUES(NEW.id);\nEND"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.6181
+        },
+        "duration": 0.6181,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 288,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "schema": "main",
+          "name": "admin_operator_commands",
+          "type": "table",
+          "ncol": 9,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "admin_bootstrap_claims",
+          "type": "table",
+          "ncol": 4,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "sqlite_sequence",
+          "type": "table",
+          "ncol": 2,
+          "wr": 0,
+          "strict": 0
+        },
+        {
+          "schema": "main",
+          "name": "d1_migrations",
+          "type": "table",
+          "ncol": 3,
+          "wr": 0,
+          "strict": 0
+        },
+        {
+          "schema": "main",
+          "name": "_cf_KV",
+          "type": "table",
+          "ncol": 2,
+          "wr": 1,
+          "strict": 0
+        },
+        {
+          "schema": "main",
+          "name": "product_variants",
+          "type": "table",
+          "ncol": 10,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "stock_reservations",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "sqlite_schema",
+          "type": "table",
+          "ncol": 5,
+          "wr": 0,
+          "strict": 0
+        },
+        {
+          "schema": "main",
+          "name": "order_items",
+          "type": "table",
+          "ncol": 11,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "coupon_redemptions",
+          "type": "table",
+          "ncol": 6,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "categories",
+          "type": "table",
+          "ncol": 7,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "product_images",
+          "type": "table",
+          "ncol": 12,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "inventory_balances",
+          "type": "table",
+          "ncol": 5,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "products",
+          "type": "table",
+          "ncol": 12,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_verification",
+          "type": "table",
+          "ncol": 6,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "customer_favorites",
+          "type": "table",
+          "ncol": 2,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "admin_owner_attestations",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "customers",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_session",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "customer_addresses",
+          "type": "table",
+          "ncol": 13,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "orders",
+          "type": "table",
+          "ncol": 16,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "payment_records",
+          "type": "table",
+          "ncol": 10,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "expenses",
+          "type": "table",
+          "ncol": 9,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "audit_logs",
+          "type": "table",
+          "ncol": 7,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "inventory_movements",
+          "type": "table",
+          "ncol": 12,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_rate_limit",
+          "type": "table",
+          "ncol": 4,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "order_status_history",
+          "type": "table",
+          "ncol": 6,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_user",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "order_requests",
+          "type": "table",
+          "ncol": 8,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "coupons",
+          "type": "table",
+          "ncol": 13,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "admin_memberships",
+          "type": "table",
+          "ncol": 2,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "storefront_rate_limits",
+          "type": "table",
+          "ncol": 3,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "admin_mfa_sessions",
+          "type": "table",
+          "ncol": 2,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_account",
+          "type": "table",
+          "ncol": 13,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "main",
+          "name": "auth_two_factor",
+          "type": "table",
+          "ncol": 7,
+          "wr": 0,
+          "strict": 1
+        },
+        {
+          "schema": "temp",
+          "name": "sqlite_temp_schema",
+          "type": "table",
+          "ncol": 5,
+          "wr": 0,
+          "strict": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1684
+        },
+        "duration": 0.1684,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.0331
+        },
+        "duration": 0.0331,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 1.3098
+        },
+        "duration": 1.3098,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 213,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1195
+        },
+        "duration": 0.1195,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 21,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    {
+      "results": [
+        {
+          "users": 0,
+          "admins": 0,
+          "claims": 0,
+          "attestations": 0,
+          "commands": 0
+        }
+      ],
+      "success": true,
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "WEUR",
+        "served_by_colo": "LIS",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.0863
+        },
+        "duration": 0.0863,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 536576,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    }
+  ],
+  "foreignKeys": [
+    {
+      "table": "admin_bootstrap_claims",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "admin_memberships",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "admin_mfa_sessions",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_session",
+          "from": "session_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "admin_operator_commands",
+      "rows": []
+    },
+    {
+      "table": "admin_owner_attestations",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "audit_logs",
+      "rows": []
+    },
+    {
+      "table": "auth_account",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "userId",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "auth_rate_limit",
+      "rows": []
+    },
+    {
+      "table": "auth_session",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "userId",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "auth_two_factor",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "auth_user",
+          "from": "userId",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "auth_user",
+      "rows": []
+    },
+    {
+      "table": "auth_verification",
+      "rows": []
+    },
+    {
+      "table": "categories",
+      "rows": []
+    },
+    {
+      "table": "coupon_redemptions",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "orders",
+          "from": "order_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "coupons",
+          "from": "coupon_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "coupons",
+      "rows": []
+    },
+    {
+      "table": "customer_addresses",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "customer_favorites",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "products",
+          "from": "product_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "customers",
+      "rows": []
+    },
+    {
+      "table": "expenses",
+      "rows": []
+    },
+    {
+      "table": "inventory_balances",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "product_variants",
+          "from": "variant_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "inventory_movements",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "stock_reservations",
+          "from": "reservation_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "inventory_balances",
+          "from": "variant_id",
+          "to": "variant_id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "order_items",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "product_variants",
+          "from": "variant_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "orders",
+          "from": "order_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "order_requests",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "orders",
+          "from": "order_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "order_status_history",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "orders",
+          "from": "order_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "orders",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "customers",
+          "from": "customer_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "payment_records",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "payment_records",
+          "from": "original_payment_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "payment_records",
+          "from": "order_id",
+          "to": "order_id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "orders",
+          "from": "order_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "product_images",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "product_variants",
+          "from": "variant_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "product_variants",
+          "from": "product_id",
+          "to": "product_id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "products",
+          "from": "product_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "product_variants",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "products",
+          "from": "product_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "products",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "categories",
+          "from": "category_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "stock_reservations",
+      "rows": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "order_items",
+          "from": "order_item_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "order_items",
+          "from": "variant_id",
+          "to": "variant_id",
+          "on_update": "NO ACTION",
+          "on_delete": "RESTRICT",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "table": "storefront_rate_limits",
+      "rows": []
+    }
+  ],
+  "rowCounts": [
+    {
+      "table_name": "admin_bootstrap_claims",
+      "rows": 0
+    },
+    {
+      "table_name": "admin_memberships",
+      "rows": 0
+    },
+    {
+      "table_name": "admin_mfa_sessions",
+      "rows": 0
+    },
+    {
+      "table_name": "admin_operator_commands",
+      "rows": 0
+    },
+    {
+      "table_name": "admin_owner_attestations",
+      "rows": 0
+    },
+    {
+      "table_name": "audit_logs",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_account",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_rate_limit",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_session",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_two_factor",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_user",
+      "rows": 0
+    },
+    {
+      "table_name": "auth_verification",
+      "rows": 0
+    },
+    {
+      "table_name": "categories",
+      "rows": 0
+    },
+    {
+      "table_name": "coupon_redemptions",
+      "rows": 0
+    },
+    {
+      "table_name": "coupons",
+      "rows": 0
+    },
+    {
+      "table_name": "customer_addresses",
+      "rows": 0
+    },
+    {
+      "table_name": "customer_favorites",
+      "rows": 0
+    },
+    {
+      "table_name": "customers",
+      "rows": 0
+    },
+    {
+      "table_name": "expenses",
+      "rows": 0
+    },
+    {
+      "table_name": "inventory_balances",
+      "rows": 0
+    },
+    {
+      "table_name": "inventory_movements",
+      "rows": 0
+    },
+    {
+      "table_name": "order_items",
+      "rows": 0
+    },
+    {
+      "table_name": "order_requests",
+      "rows": 0
+    },
+    {
+      "table_name": "order_status_history",
+      "rows": 0
+    },
+    {
+      "table_name": "orders",
+      "rows": 0
+    },
+    {
+      "table_name": "payment_records",
+      "rows": 0
+    },
+    {
+      "table_name": "product_images",
+      "rows": 0
+    },
+    {
+      "table_name": "product_variants",
+      "rows": 0
+    },
+    {
+      "table_name": "products",
+      "rows": 0
+    },
+    {
+      "table_name": "stock_reservations",
+      "rows": 0
+    },
+    {
+      "table_name": "storefront_rate_limits",
+      "rows": 0
+    }
+  ]
+}

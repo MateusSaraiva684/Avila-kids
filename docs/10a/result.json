@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-23",
+  "timezone": "America/Fortaleza",
+  "classification": "CONCLUÍDO COM RESSALVAS",
+  "reason": "D1 migrated and blocked Worker deployed/verified; BETTER_AUTH_SECRET awaits private owner generation/persistent custody/staging",
+  "git": {
+    "head": "9dc38c460d6e29af311c6713166d1d7407febc29",
+    "initialWorkingTreeClean": true,
+    "commitOrPush": false
+  },
+  "worker": {
+    "name": "avila-kids-homologacao",
+    "beforeVersion": "ada61184-4b6a-42c4-8098-c49f2276fe97",
+    "afterVersion": "08e517cf-9495-430e-b4c5-c038444e9c33",
+    "trafficPercent": 100,
+    "deployed": true,
+    "reason": "active module SHA-256 differed from newly validated artifact",
+    "exactPrebuiltModuleDeployed": true,
+    "downloadedModuleHashMatchesArtifact": true,
+    "settingsPreserved": true,
+    "otherWorkersUnchanged": true,
+    "schedulesAndSubdomainPreserved": true,
+    "secretNamesPreserved": true
+  },
+  "database": {
+    "name": "avila-kids-db",
+    "uuid": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "accountId": "877afdf90675948785f376de59d90ad9",
+    "beforeMigrations": 6,
+    "afterMigrations": 7,
+    "onlyAppliedMigration": "0007_operator_identity.sql",
+    "domainStrictTables": 31,
+    "triggers": 59,
+    "explicitIndexes": 26,
+    "schemaMatchesLocal": true,
+    "foreignKeysEnabled": true,
+    "quickCheck": "ok",
+    "foreignKeyCheck": [],
+    "allDomainTablesEmpty": true,
+    "users": 0,
+    "administrators": 0,
+    "claims": 0,
+    "ownerAttestations": 0,
+    "operatorCommands": 0
+  },
+  "backup": {
+    "databaseName": "avila-kids-db",
+    "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "accountId": "877afdf90675948785f376de59d90ad9",
+    "path": ".cache/10a/backups/avila-kids-db-pre-0007-20261124T023118Z.sql",
+    "bytes": 39205,
+    "sha256": "610597bb0369a932e35db487ce0c44059e57553cdfb52777cba27db9027cf412",
+    "permissions": "0600",
+    "migrations": [
+      "0001_initial_schema.sql",
+      "0002_stock_invariants.sql",
+      "0003_commerce.sql",
+      "0004_auth.sql",
+      "0005_reservation_extension.sql",
+      "0006_admin_bootstrap.sql"
+    ],
+    "domainTables": 29,
+    "schemaMatchesFirstSix": true,
+    "allDomainTablesEmpty": true,
+    "quickCheck": "ok",
+    "foreignKeyCheck": [],
+    "localRestore": "disposable in-memory SQLite",
+    "remoteRestore": false,
+    "bookmark": "0000000d-00000000-0000512d-da1bf4b7fef479e526d0cd094770ed83"
+  },
+  "configuration": {
+    "BETTER_AUTH_SECRET": "absent before and after; private owner action pending",
+    "STORE_ORIGIN": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+    "AUTH_ENABLED": "false",
+    "ADMIN_ENABLED": "false",
+    "STORE_ENABLED": "false",
+    "AUTH_EMAIL_ENABLED": "false",
+    "secretGenerated": false,
+    "secretStaged": false,
+    "secretValueExposed": false
+  },
+  "tests": {
+    "npm run check": {
+      "exit": 0,
+      "unitTests": 81
+    },
+    "npm run test:d1": {
+      "exit": 0,
+      "groups": 54,
+      "previous": {
+        "inventory": {
+          "passed": 19,
+          "tests": [
+            "migrations_empty_database_reapplication_and_strict_tables",
+            "catalog_creation_variants_sku_uniqueness_and_normalization",
+            "foreign_keys_and_image_belongs_to_same_product",
+            "integer_money_discount_limits_and_explicit_states",
+            "stock_ledger_idempotency_and_conflicting_payload",
+            "invalid_stock_and_direct_balance_mutation_rejected",
+            "multiple_order_items_reservations_and_repeated_confirmation",
+            "historical_prices_survive_catalog_changes",
+            "reservation_above_available_and_reduction_below_reserved_rejected",
+            "cancellation_twice_releases_only_once",
+            "last_unit_concurrent_real_d1_calls_one_winner",
+            "mid_statement_failure_rolls_back_all_items_and_history",
+            "d1_batch_failure_after_confirmation_rolls_back_order_stock_and_ledger",
+            "physical_and_online_use_same_ledger_and_terminal_cannot_cancel",
+            "reservation_cannot_be_consumed_independently_of_order",
+            "expiry_uses_database_clock_and_cannot_release_twice",
+            "customer_addresses_payment_expense_and_coupon_relationships",
+            "minimal_audit_metadata_and_immutable_logs",
+            "final_foreign_keys_and_ledger_reservation_reconciliation"
+          ],
+          "runtime": "Wrangler/workerd D1 local",
+          "concurrency": "Overlapping real D1 calls via Promise.allSettled in one local Worker; no distributed guarantee"
+        },
+        "commerce": {
+          "passed": 11,
+          "tests": [
+            "public_projection_filters_prices_and_private_fields",
+            "request_is_atomic_draft_no_stock_debit_no_message_assumption",
+            "concurrent_request_retry_persists_once",
+            "confirmation_reserves_cancel_releases_once_and_audits",
+            "reservation_extension_atomic_idempotent_and_no_revival",
+            "expired_draft_never_confirmed_no_stock_release",
+            "coupons_pending_only_consume_at_confirmation_concurrent_limit",
+            "stacking_config_fixed_discount_and_customer_limit",
+            "physical_sale_atomic_receipt_retry_shared_stock_payment_and_reports",
+            "reports_exclude_new_drafts_and_cancelled_requests",
+            "customer_scope_addresses_orders_favorites"
+          ]
+        },
+        "administrativeAuth": {
+          "passed": 8,
+          "tests": [
+            "signup_unverified_email_and_payload_cannot_create_admin_or_mfa",
+            "totp_real_enrollment_still_cannot_bootstrap_unverified_email",
+            "email_verified_by_better_auth_and_bootstrap_once_atomic_revokes_sessions",
+            "promoted_owner_requires_new_password_and_mfa_customer_role_is_denied",
+            "password_recovery_invalid_expired_used_and_concurrent_tokens_sessions_revoked",
+            "reset_owner_does_not_remove_mfa_and_invalidates_pending_challenge",
+            "recovery_cross_origin_redirects_rate_limit_and_delivery_failure_do_not_enumerate",
+            "workers_background_delivery_does_not_change_recovery_response_timing"
+          ],
+          "email": "in-memory test transport only; no real messages sent",
+          "bootstrap": "local disposable D1 only"
+        },
+        "auth": {
+          "passed": 7,
+          "tests": [
+            "better_auth_real_signup_hash_session_secure_cookies_no_role_escalation",
+            "csrf_origin_and_invalid_password_rejected",
+            "totp_enrollment_real_code_encrypted_secret_and_backup_codes",
+            "bootstrap_revokes_existing_sessions_password_only_cannot_admin_then_real_mfa",
+            "session_revocation_logout_and_tampered_cookie_denied",
+            "backup_code_once_and_expired_session_denied",
+            "persistent_login_rate_limit_and_recovery_fail_closed"
+          ],
+          "library": "better-auth 1.7.27",
+          "runtime": "real D1/workerd, no mocked sessions or MFA"
+        }
+      },
+      "operator": {
+        "passed": 9,
+        "tests": [
+          "private_provision_requires_independent_approval_target_expiry_and_strong_password",
+          "private_provision_singleton_hash_compatible_with_real_better_auth_and_signup_closed",
+          "private_mfa_enrollment_uses_better_auth_actual_totp_and_no_flag_only_bootstrap",
+          "independent_attestation_bootstrap_once_audited_revokes_sessions_email_stays_unverified",
+          "fresh_password_totp_session_required_no_trusted_device_or_header_escalation",
+          "operator_recovery_without_approval_wrong_mfa_or_customer_is_denied",
+          "operator_password_recovery_preserves_totp_and_backups_revokes_sessions_and_approval_is_one_use",
+          "no_public_operator_endpoints_no_automatic_mfa_recovery_and_integrity_clean",
+          "operator_totp_failures_lock_without_disabling_mfa_or_resetting_backups"
+        ],
+        "runtime": "local disposable D1/workerd; actual Better Auth crypto/TOTP",
+        "remoteOperations": false
+      },
+      "cliSmoke": {
+        "passed": true,
+        "nonInteractiveRefused": true,
+        "credentialsRequested": false,
+        "networkUsed": false
+      }
+    },
+    "npm run check:cloudflare": {
+      "exit": 0,
+      "publicRoutes": 13,
+      "adminRequests": 30,
+      "assets": 19,
+      "demoImagesExcluded": 10
+    },
+    "npm run test:commerce:http": {
+      "exit": 0
+    },
+    "npm run test:admin:http": {
+      "exit": 0,
+      "passed": 8,
+      "tests": [
+        "anonymous admin page/API refused on server",
+        "customer cannot reach page, API or mutate role through signup",
+        "bootstrap revokes pre-promotion session; fresh password + actual TOTP required",
+        "public registration closed; no HTTP operator endpoints; invalid administrative origins refused",
+        "real Nuxt SSR dashboard and all existing sections accessible only to authorized owner",
+        "authorized mutation validates data/audits actor, CSRF refused, commerce and unconfigured mail stay closed",
+        "customer cannot mutate another account address; private reads remain scoped",
+        "role revocation and expired session refused immediately"
+      ],
+      "runtime": "built Nuxt in workerd with local disposable D1",
+      "browser": false,
+      "remoteMutations": false,
+      "realEmailsSent": false
+    }
+  },
+  "resources": {
+    "localOnly": true,
+    "samples": 19,
+    "cpuTickResolutionMs": 10,
+    "cpuMsRange": [
+      0,
+      30
+    ],
+    "peakProcessRssMiB": 95.98,
+    "cloudflareBilledCpuMeasured": false,
+    "isolateHeapMeasured": false,
+    "workersFreeApproved": false,
+    "hashParametersChanged": false
+  },
+  "http": {
+    "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "text/html;charset=utf-8",
+        "server": "cloudflare",
+        "cacheControl": null,
+        "ssrH1": true
+      },
+      {
+        "path": "/produtos",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "text/html;charset=utf-8",
+        "server": "cloudflare",
+        "cacheControl": null,
+        "ssrH1": true
+      },
+      {
+        "path": "/categorias",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "text/html;charset=utf-8",
+        "server": "cloudflare",
+        "cacheControl": null,
+        "ssrH1": true
+      },
+      {
+        "path": "/admin",
+        "status": 503,
+        "expectedStatus": 503,
+        "contentType": "text/html;charset=utf-8",
+        "server": "cloudflare",
+        "cacheControl": "no-store"
+      },
+      {
+        "path": "/api/admin",
+        "status": 503,
+        "expectedStatus": 503,
+        "contentType": "application/json",
+        "server": "cloudflare",
+        "cacheControl": "no-store"
+      },
+      {
+        "path": "/api/auth/get-session",
+        "status": 503,
+        "expectedStatus": 503,
+        "contentType": "application/json",
+        "server": "cloudflare",
+        "cacheControl": "no-store"
+      },
+      {
+        "path": "/api/store/config",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "application/json",
+        "server": "cloudflare",
+        "cacheControl": "no-store",
+        "closedConfiguration": true
+      },
+      {
+        "path": "/api/catalog",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "application/json",
+        "server": "cloudflare",
+        "cacheControl": null,
+        "catalogDisabledAndEmpty": true
+      },
+      {
+        "path": "/api/catalog/categories",
+        "status": 200,
+        "expectedStatus": 200,
+        "contentType": "application/json",
+        "server": "cloudflare",
+        "cacheControl": null
+      }
+    ],
+    "browserVisual": false,
+    "realLoginAttempted": false,
+    "remotePostRequests": false
+  },
+  "artifact": {
+    "config": "wrangler.admin-candidate.jsonc",
+    "gitHead": "9dc38c460d6e29af311c6713166d1d7407febc29",
+    "scriptSha256": "f443c5773493aa7c35a9225d42e00fd36bd66ad8b364fa7063e021378e7b484a",
+    "scriptBytes": 1992639,
+    "prebuiltDryRunIdentical": true,
+    "inputCount": 65,
+    "forbiddenInputs": [],
+    "privateOperatorCodeExcluded": true,
+    "fourFlagsFalse": true,
+    "localSecretEnvironmentPresent": false,
+    "privateConfigFilesPresent": false,
+    "deploymentPlanned": "single prebuilt module --no-bundle, preserving exact bytes"
+  },
+  "pending10B": [
+    "private persistent secret generation/custody and staging; authorized closed activation of secret version",
+    "independent owner proof and explicit exceptional recovery approval",
+    "private owner provisioning, verified TOTP, saved recovery codes and one-use bootstrap",
+    "authorized controlled remote auth/recovery/CPU tests and browser verification before public access"
+  ],
+  "noRemoteProvision": true,
+  "noRemotePasswordOrMfaReset": true,
+  "noDnsOrBillingChanges": true,
+  "noOtherDatabaseWrites": true,
+  "noR2ResendCheckout": true
+}

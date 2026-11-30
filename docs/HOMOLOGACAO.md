@@ -1,3 +1,25 @@
+## Fase 15 publicada
+
+Códigos comerciais, resumo WhatsApp persistido, Open Graph SSR e cartões/busca/cópia de pedidos publicados no Worker existente. Onze migrações; 106 testes unitários, 87 grupos D1, testes HTTP/Chromium locais e 57 verificações HTTP remotas. Backup e preservação de conta/MFA/estoque/pedidos conferidos. [Relatório atual, evidências e limites](15/REPORT.md). As seções abaixo são históricas.
+
+## Estado atual — Fase 14
+
+Worker existente publicado na versão `31f5be27-e8fa-4603-b82a-0c4bd2703b75`, com 100% do tráfego. AUTH/ADMIN/STORE=true e e-mail=false; dez migrações e integridade aprovada. Conta/MFA/Cloudinary/secrets/dados anteriores preservados, sem fixtures remotas. Configuração: `wrangler.owner-ready.jsonc`. [Relatório, evidências e limitações](14/REPORT.md). As seções abaixo são históricas.
+
+## Estado atual — Fase 13
+
+Loja comercial habilitada na URL workers.dev existente, versão `b5a335e4-fdf9-4afd-93e9-49433d55732b` a 100%. AUTH/ADMIN/STORE=true; AUTH_EMAIL_ENABLED=false. WhatsApp oficial confirmado e Cloudinary real validado, com upload assinado e exclusão. Nove migrações; DB `0ec0119b-55c5-4f60-87d4-75b07d5c1607`, conta/MFA/secrets preservados. Publicar usando `wrangler.owner-ready.jsonc`.
+
+O catálogo aguarda a primeira roupa real; nenhum produto, pedido ou pagamento fictício foi inserido remotamente. [Relatório da Fase 13](13/REPORT.md). As demais seções abaixo registram o histórico.
+
+## Estado — Fase 10B
+
+Versão e configurações da 10A preservadas, secret ausente, zero usuários/admins e admin/auth 503. Procedimento excepcional aceito pelo proprietário; execução depende de ação privada e prova independente. Access não habilitado, previews desativados, plano protegido apenas preparado. [Relatório](10b/REPORT.md), [participação privada](10b/PRIVATE_SESSION.md).
+
+## Estado atual — Fase 10A
+
+D1 remoto atualizado para sete migrações/31 tabelas vazias e homologação em 08e517cf-9495-430e-b4c5-c038444e9c33. Quatro flags false, origem HTTPS exata, admin/auth 503; sem secret/contas/admins. Artefato publicado conferido byte a byte. [Relatório](10a/REPORT.md), [ação privada pendente](10a/PRIVATE_SECRET.md). Os registros abaixo são históricos.
+
 ## Estado atual — Fase 09
 
 A homologação pública permanece intacta na versão da Fase 06, auth/admin 503 e comércio false, com seis migrações no D1. A estratégia sem domínio/Resend, migração 0007 e configuração candidata foram apenas preparadas/testadas localmente. Ativação requer participação privada do proprietário e aprovação expressa do procedimento excepcional. [Relatório atual](09/REPORT.md), [ativação proposta](09/ACTIVATION_WITHOUT_DOMAIN.md).

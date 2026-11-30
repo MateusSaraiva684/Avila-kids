@@ -20,7 +20,7 @@ describe('commerce inputs and persisted state', () => {
     expect(sku(' ab-1 ')).toBe('AB-1')
   })
   it('encodes a WhatsApp inquiry, without an accepted or sent status', () => {
-    const url = new URL(whatsappLink('5585999999999', { id: 'id', totalCents: 1999 }))
+    const url = new URL(whatsappLink('5585999999999', { code: 'AK-000001', status: 'draft', customerName: 'Ana', fulfillment: 'pickup', payment: 'pix', notes: '', subtotalCents: 1999, discountCents: 0, totalCents: 1999, shippingCents: 0, items: [] }, 'https://example.com'))
     expect(url.origin).toBe('https://wa.me')
     expect(url.searchParams.get('text')).toContain('Aguardo a confirmação')
     expect(url.searchParams.get('text')).toContain('19,99')

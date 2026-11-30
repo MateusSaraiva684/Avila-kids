@@ -1,3 +1,5 @@
+import { publicImageStatement, publicImageUrl, shopSettings } from './store-content'
+import { automaticSku, productSlug } from '../../shared/utils/product-form'
 import { movementStatement } from '../repositories/inventory'
 import { createOrderRequest, expireRequests, parseRequest } from './orders'
 import { choice, CommerceError, integer, object, sku, slug, text } from './validation'
@@ -10,7 +12,7 @@ export async function saveCategory(db: D1Database, actor: string, raw: unknown) 
   const id = data.id ? text(data.id, 128) : crypto.randomUUID()
   await db.batch<Record<string, unknown>>([
     db.prepare(`INSERT INTO categories(id,name,slug,status) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,slug=excluded.slug,status=excluded.status,updated_at=unixepoch()`)
-      .bind(id, text(data.name, 120), slug(data.slug), choice(data.status, ['active', 'archived'])),
+      .bind(id, text(data.name, 120), data.slug ? slug(data.slug) : productSlug(text(data.name, 120)) + '-' + id, choice(data.status, ['active', 'archived'])),
     audit(db, actor, 'category.save', 'category', id),
   ])
   return { id }
@@ -21,13 +23,18 @@ export async function saveProduct(db: D1Database, actor: string, raw: unknown) {
   const price = integer(data.priceCents)
   const promotion = data.promotionalPriceCents == null ? null : integer(data.promotionalPriceCents, price)
   const cost = data.costCents == null ? null : integer(data.costCents)
-  await db.batch<Record<string, unknown>>([
+  const statements = [
     db.prepare(`INSERT INTO products(id,category_id,name,slug,description,price_cents,promotional_price_cents,cost_cents,status) VALUES(?,?,?,?,?,?,?,?,?)
-      ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,slug=excluded.slug,description=excluded.description,
+      ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,description=excluded.description,
         price_cents=excluded.price_cents,promotional_price_cents=excluded.promotional_price_cents,cost_cents=excluded.cost_cents,status=excluded.status,updated_at=unixepoch()`)
-      .bind(id, text(data.categoryId, 128), text(data.name, 200), slug(data.slug), text(data.description ?? '', 10000, 0), price, promotion, cost, choice(data.status, ['draft', 'published', 'archived'])),
+      .bind(id, text(data.categoryId, 128), text(data.name, 200), data.slug ? slug(data.slug) : productSlug(text(data.name, 200)) + '-' + id, text(data.description ?? '', 10000, 0), price, promotion, cost, choice(data.status, ['draft', 'published', 'archived'])),
     audit(db, actor, 'product.save', 'product', id),
-  ])
+  ]
+  if (data.imageUrl !== undefined) {
+    const image = publicImageUrl(data.imageUrl)
+    statements.push(image ? publicImageStatement(db, id, image, text(data.imageAlt || data.name, 300), data.imageWidth, data.imageHeight) : db.prepare('DELETE FROM product_public_images WHERE product_id=?').bind(id))
+  }
+  await db.batch(statements)
   return { id }
 }
 export async function saveVariant(db: D1Database, actor: string, raw: unknown) {
@@ -41,7 +48,7 @@ export async function saveVariant(db: D1Database, actor: string, raw: unknown) {
     db.prepare(`INSERT INTO product_variants(id,product_id,sku,size,color,price_cents,status) VALUES(?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET sku=excluded.sku,size=excluded.size,color=excluded.color,price_cents=excluded.price_cents,status=excluded.status,updated_at=unixepoch()
       WHERE product_variants.product_id=excluded.product_id`)
-      .bind(id, text(data.productId, 128), sku(data.sku), text(data.size, 40), text(data.color, 80), data.priceCents == null ? null : integer(data.priceCents), choice(data.status, ['active', 'archived'])),
+      .bind(id, text(data.productId, 128), data.sku ? sku(data.sku) : (await db.prepare('SELECT sku FROM product_variants WHERE id=?').bind(id).first<{sku:string}>())?.sku ?? automaticSku(id), text(data.size, 40), text(data.color, 80), data.priceCents == null ? null : integer(data.priceCents), choice(data.status, ['active', 'archived'])),
     audit(db, actor, 'variant.save', 'variant', id),
   ])
   return { id }
@@ -68,9 +75,20 @@ export async function saveCoupon(db: D1Database, actor: string, raw: unknown) {
   const end = integer(data.expiresAt, 9_000_000_000, start + 1)
   await db.batch<Record<string, unknown>>([
     db.prepare(`INSERT INTO coupons(id,code,discount_type,discount_value,minimum_subtotal_cents,starts_at,expires_at,max_uses,max_uses_per_customer,status,allow_stacking,online_only)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,expires_at=excluded.expires_at,max_uses=excluded.max_uses,max_uses_per_customer=excluded.max_uses_per_customer,allow_stacking=excluded.allow_stacking,online_only=excluded.online_only`)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET code=excluded.code,discount_type=excluded.discount_type,discount_value=excluded.discount_value,minimum_subtotal_cents=excluded.minimum_subtotal_cents,starts_at=excluded.starts_at,status=excluded.status,expires_at=excluded.expires_at,max_uses=excluded.max_uses,max_uses_per_customer=excluded.max_uses_per_customer,allow_stacking=excluded.allow_stacking,online_only=excluded.online_only`)
       .bind(id, sku(data.code), type, value, integer(data.minimumSubtotalCents ?? 0), start, end, data.maxUses == null ? null : integer(data.maxUses, 1_000_000, 1), data.maxUsesPerCustomer == null ? null : integer(data.maxUsesPerCustomer, 1_000_000, 1), choice(data.status, ['active', 'disabled', 'archived']), data.allowStacking === true ? 1 : 0, data.onlineOnly === false ? 0 : 1),
     audit(db, actor, 'coupon.save', 'coupon', id),
+  ])
+  return { id }
+}
+export async function saveAdminCustomer(db: D1Database, actor: string, raw: unknown) {
+  const data = object(raw), id = data.id ? text(data.id, 128) : crypto.randomUUID()
+  const email = data.email ? text(data.email, 254).toLowerCase() : null
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new CommerceError(400, 'E-mail inválido')
+  const phone = data.phone ? text(data.phone, 24, 8) : null
+  await db.batch([
+    db.prepare('INSERT INTO customers(id,name,email,phone) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,email=excluded.email,phone=excluded.phone,updated_at=unixepoch()').bind(id, text(data.name, 200), email, phone),
+    audit(db, actor, 'customer.save', 'customer', id),
   ])
   return { id }
 }
@@ -108,7 +126,7 @@ export async function physicalSale(db: D1Database, actor: string, raw: unknown) 
       SELECT ?,id,'payment',total_cents,?,'recorded',? FROM orders WHERE id=? AND total_cents>0`).bind(crypto.randomUUID(), input.payment, `physical:${order.id}`, order.id),
     audit(db, actor, 'sale.physical', 'order', order.id),
   ])
-  return results[1]!.results[0]
+  return { ...results[1]!.results[0], code: order.code }
 }
 export async function recordPayment(db: D1Database, actor: string, raw: unknown) {
   const data = object(raw)
@@ -124,15 +142,17 @@ export async function recordPayment(db: D1Database, actor: string, raw: unknown)
 export async function adminOverview(db: D1Database) {
   await expireRequests(db)
   const [products, categories, stock, orders, customers, coupons, logs] = await db.batch<Record<string, unknown>>([
-    db.prepare('SELECT * FROM products ORDER BY created_at DESC LIMIT 100'),
+    db.prepare(`SELECT p.*,coalesce((SELECT secure_url FROM product_images pi WHERE pi.product_id=p.id AND pi.status='published' AND pi.cloudinary_public_id IS NOT NULL ORDER BY sort_order,created_at,id LIMIT 1),i.url) AS thumbnailUrl,i.url AS imageUrl,i.alt AS imageAlt FROM products p LEFT JOIN product_public_images i ON i.product_id=p.id ORDER BY p.created_at DESC LIMIT 100`),
     db.prepare('SELECT * FROM categories ORDER BY name LIMIT 100'),
-    db.prepare('SELECT v.id,v.sku,v.size,v.color,p.name,CASE WHEN p.promotional_price_cents IS NULL THEN coalesce(v.price_cents,p.price_cents) ELSE min(coalesce(v.price_cents,p.price_cents),p.promotional_price_cents) END AS priceCents,b.physical_quantity,b.reserved_quantity,b.available_quantity FROM product_variants v JOIN products p ON p.id=v.product_id JOIN inventory_balances b ON b.variant_id=v.id ORDER BY p.name LIMIT 200'),
-    db.prepare(`SELECT o.*,r.contact_name,r.contact_phone,r.payment_intent FROM orders o LEFT JOIN order_requests r ON r.order_id=o.id ORDER BY o.created_at DESC LIMIT 100`),
+    db.prepare(`SELECT v.id,v.product_id AS productId,v.status,v.price_cents AS variantPriceCents,v.sku,v.size,v.color,p.name,p.low_stock_threshold,coalesce((SELECT secure_url FROM product_images pi WHERE pi.product_id=p.id AND pi.status='published' ORDER BY sort_order,created_at,id LIMIT 1),(SELECT url FROM product_public_images WHERE product_id=p.id)) AS imageUrl,CASE WHEN p.promotional_price_cents IS NULL THEN coalesce(v.price_cents,p.price_cents) ELSE min(coalesce(v.price_cents,p.price_cents),p.promotional_price_cents) END AS priceCents,b.physical_quantity,b.reserved_quantity,b.available_quantity FROM product_variants v JOIN products p ON p.id=v.product_id JOIN inventory_balances b ON b.variant_id=v.id ORDER BY p.name LIMIT 200`),
+    db.prepare(`SELECT o.*,printf('AK-%06d',codes.number) AS code,r.contact_name,r.contact_phone,r.payment_intent FROM orders o JOIN order_commercial_codes codes ON codes.order_id=o.id LEFT JOIN order_requests r ON r.order_id=o.id ORDER BY o.created_at DESC LIMIT 100`),
     db.prepare('SELECT id,name,email,phone FROM customers WHERE deleted_at IS NULL ORDER BY name LIMIT 100'),
     db.prepare('SELECT * FROM coupons ORDER BY created_at DESC LIMIT 100'),
     db.prepare('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 100'),
   ])
-  return { products: products!.results, categories: categories!.results, stock: stock!.results, orders: orders!.results, customers: customers!.results, coupons: coupons!.results, logs: logs!.results }
+  const settings = await shopSettings(db)
+  const banners = (await db.prepare('SELECT id,title,description,image_url AS imageUrl,link_path AS linkPath,active,sort_order AS sortOrder FROM store_banners ORDER BY sort_order,id').all<Record<string, unknown>>()).results
+  return { products: products!.results, categories: categories!.results, stock: stock!.results, lowStock: stock!.results.filter(s => Number(s.available_quantity) <= Number(s.low_stock_threshold ?? settings.lowStockThreshold)), orders: orders!.results, customers: customers!.results, coupons: coupons!.results, logs: logs!.results, settings, banners }
 }
 export async function reports(db: D1Database, from: number, to: number) {
   integer(from, 9_000_000_000); integer(to, 9_000_000_000, from + 1)

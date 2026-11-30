@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 import { money } from '~/utils/money'
 useSeoMeta({ title: 'Carrinho', robots: 'noindex, nofollow' })
 const { cart, ready } = useShopping()
@@ -7,7 +8,7 @@ const total = computed(() => cart.value.reduce((sum, i) => sum + i.quantity * i.
 const form = reactive({ name: '', phone: '', fulfillment: 'pickup', payment: 'pix', notes: '', coupon: '' })
 const busy = ref(false)
 const message = ref('')
-const result = ref<{ id: string; totalCents: number; whatsappUrl: string; message: string } | null>(null)
+const result = ref<{ id: string; code: string; totalCents: number; whatsappUrl: string; message: string } | null>(null)
 let attempt: { payload: string; key: string } | undefined
 async function submit() {
   busy.value = true
@@ -16,7 +17,7 @@ async function submit() {
   const payload = JSON.stringify(body)
   if (attempt?.payload !== payload) attempt = { payload, key: crypto.randomUUID() }
   try {
-    result.value = await $fetch('/api/store/requests', { method: 'POST', body: { ...body, idempotencyKey: attempt.key } })
+    result.value = await clientFetch('/api/store/requests', { method: 'POST', body: { ...body, idempotencyKey: attempt.key } })
   }
   catch (error) {
     const e = error as { data?: { statusMessage?: string } }
@@ -30,7 +31,7 @@ async function submit() {
     <div class="page-intro"><p class="eyebrow">Suas descobertas</p><h1 class="section-title">Meu carrinho</h1><p class="mt-3">O frete será combinado no WhatsApp. A solicitação depende de confirmação da loja.</p></div>
     <p v-if="!ready" role="status">Carregando seu carrinho…</p>
     <template v-else-if="cart.length && !result">
-      <ul class="space-y-4"><li v-for="(item, index) in cart" :key="item.variantId" class="rounded-3xl bg-white p-5"><NuxtLink :to="`/produtos/${item.slug}`" class="font-extrabold">{{ item.name }}</NuxtLink><p>{{ item.size }} · {{ item.color }} · {{ money(item.priceCents) }} por peça</p><div class="mt-3 flex flex-wrap items-end gap-4"><label class="store-field">Quantidade<input v-model.number="item.quantity" type="number" min="1" max="99" required></label><button class="text-link" @click="cart.splice(index, 1)">Remover</button></div></li></ul>
+      <ul class="space-y-4"><li v-for="(item, index) in cart" :key="item.variantId" class="rounded-3xl bg-white p-5"><NuxtLink :to="`/produtos/${item.slug}`" class="font-extrabold">{{ item.name }}</NuxtLink><StoreImage v-if="item.imageUrl" :src="item.imageUrl" :alt="item.name" :width="320" :height="320" sizes="80px" class="mt-3 size-20 rounded-xl object-cover" /><p>{{ item.size }} · {{ item.color }} · {{ money(item.priceCents) }} por peça</p><div class="mt-3 flex flex-wrap items-end gap-4"><label class="store-field">Quantidade<input v-model.number="item.quantity" type="number" min="1" max="99" required></label><button class="text-link" @click="cart.splice(index, 1)">Remover</button></div></li></ul>
       <p class="text-xl font-extrabold">Subtotal estimado: {{ money(total) }}</p><p>Preços, cupom e disponibilidade são conferidos ao registrar a solicitação.</p>
       <form v-if="config?.ordering" class="grid gap-4 rounded-3xl bg-white p-6 sm:grid-cols-2" @submit.prevent="submit">
         <label class="store-field">Seu nome<input v-model="form.name" autocomplete="name" maxlength="200" required></label><label class="store-field">Telefone com DDD<input v-model="form.phone" type="tel" autocomplete="tel" maxlength="24" required></label>
@@ -41,7 +42,7 @@ async function submit() {
       </form>
       <UiStatus v-else message="Solicitações pelo WhatsApp ainda indisponíveis. Seu carrinho permanece salvo neste dispositivo." />
     </template>
-    <div v-else-if="result" class="space-y-4 rounded-3xl bg-white p-6" role="status"><h2 class="text-xl font-extrabold">Solicitação registrada</h2><p class="break-all">Identificador: {{ result.id }}</p><p>Total das peças: {{ money(result.totalCents) }}. Frete a combinar.</p><p>{{ result.message }}</p><a class="button-primary" :href="result.whatsappUrl" target="_blank" rel="noopener noreferrer">Abrir atendimento no WhatsApp</a><p>A mensagem ainda precisa ser enviada por você. A abertura do aplicativo não confirma o pedido.</p><button class="text-link" @click="result = null">Voltar ao carrinho</button></div>
+    <div v-else-if="result" class="space-y-4 rounded-3xl bg-white p-6" role="status"><h2 class="text-xl font-extrabold">Solicitação registrada</h2><p class="break-all">Pedido: {{ result.code }}</p><p>Total das peças: {{ money(result.totalCents) }}. Frete a combinar.</p><p>{{ result.message }}</p><a class="button-primary" :href="result.whatsappUrl" target="_blank" rel="noopener noreferrer">Abrir atendimento no WhatsApp</a><p>A mensagem ainda precisa ser enviada por você. A abertura do aplicativo não confirma o pedido.</p><button class="text-link" @click="result = null">Voltar ao carrinho</button></div>
     <EmptyState v-else title="Seu carrinho está vazio" description="Escolha uma peça, seu tamanho e sua cor para começar." />
     <NuxtLink to="/produtos" class="text-link">Conhecer a vitrine</NuxtLink>
   </section>

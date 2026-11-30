@@ -1,0 +1,38 @@
+[
+  {
+    "results": [
+      {
+        "migrations": 7
+      }
+    ],
+    "rowsWritten": 0,
+    "changedDatabase": false
+  },
+  {
+    "results": [
+      {
+        "users": 0,
+        "admins": 0,
+        "claims": 0,
+        "attestations": 0,
+        "commands": 0
+      }
+    ],
+    "rowsWritten": 0,
+    "changedDatabase": false
+  },
+  {
+    "results": [
+      {
+        "quick_check": "ok"
+      }
+    ],
+    "rowsWritten": 0,
+    "changedDatabase": false
+  },
+  {
+    "results": [],
+    "rowsWritten": 0,
+    "changedDatabase": false
+  }
+]

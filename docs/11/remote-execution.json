@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-27",
+  "authorization": "explicit consolidated user authorization in conversation",
+  "worker": "avila-kids-homologacao",
+  "database": "avila-kids-db",
+  "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+  "backup": {
+    "backupValidated": true,
+    "backupSha256": "8ecefa504c0723bb951cbc5472df82d99d4db9b201229eabfac7b59f89fd19cf",
+    "backupPermission": "0600",
+    "backupOutsideRepository": true,
+    "previousMigrations": 7
+  },
+  "migration": {
+    "applied": "0008_single_owner_store.sql",
+    "migrations": 8,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "previousTableCountsPreserved": true,
+    "checkedTables": 31
+  },
+  "activeVersion": "f52b79ea-2958-4676-9dab-a6d682a64265",
+  "trafficPercent": 100,
+  "bindingsPreserved": [
+    "DB",
+    "ASSETS",
+    "STORE_ORIGIN",
+    "BETTER_AUTH_SECRET"
+  ],
+  "secretValueRead": false,
+  "flags": {
+    "AUTH_ENABLED": true,
+    "ADMIN_ENABLED": true,
+    "STORE_ENABLED": false,
+    "AUTH_EMAIL_ENABLED": false
+  },
+  "publishedHttp": {
+    "checks": 14,
+    "assets": 17,
+    "anonymousAdminDenied": true,
+    "registrationClosed": true
+  },
+  "ownerCliRemotePreflight": "passed via existing OAuth",
+  "realOwnerCreated": true,
+  "mfaConfigured": false,
+  "dashboardOwnerAccessConfirmed": false,
+  "loginCpuValidation": "pending private login",
+  "paidServicesAdded": false,
+  "otherProjectsModified": false,
+  "commitOrPush": false,
+  "ownerState": {
+    "owners": 1,
+    "admins": 1,
+    "users": 1,
+    "verifiedFactors": 0,
+    "mfaSessions": 0,
+    "creationAuditRecords": 1
+  }
+}

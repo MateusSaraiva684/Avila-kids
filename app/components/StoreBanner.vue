@@ -1,9 +1,11 @@
 <script setup lang="ts">
 const { content } = await useDesignDemo()
+const { data: store } = await useFetch('/api/store/content')
 </script>
 
 <template>
-  <section class="store-banner" :class="{ 'store-banner-demo': content }" aria-labelledby="boas-vindas">
+  <div v-if="store?.banners.length" class="space-y-6"><section v-for="(banner, index) in store.banners" :key="banner.id" class="store-banner"><div class="hero-copy"><component :is="index === 0 ? 'h1' : 'h2'">{{ banner.title }}</component></div><p class="hero-description">{{ banner.description }}</p><div class="hero-media"><img v-if="banner.imageUrl" :src="banner.imageUrl" :alt="banner.title" width="960" height="640" class="h-full w-full object-cover" :loading="index ? 'lazy' : 'eager'"></div><div class="hero-action"><NuxtLink :to="banner.linkPath" class="button-primary">Conhecer a coleção</NuxtLink></div></section></div>
+  <section v-else class="store-banner" :class="{ 'store-banner-demo': content }" aria-labelledby="boas-vindas">
     <div class="hero-copy">
       <p class="eyebrow">Para vestir novas descobertas</p>
       <h1 id="boas-vindas">Pequenos estilos,<br><span>grandes aventuras!</span></h1>

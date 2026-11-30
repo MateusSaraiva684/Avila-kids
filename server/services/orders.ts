@@ -1,3 +1,5 @@
+import { formatOrderSummary } from '../../shared/utils/order-summary'
+import type { OrderSummary } from '../../shared/types/order-summary'
 import type { RequestInput } from '../../shared/types/commerce'
 import { choice, CommerceError, integer, object, text } from './validation'
 
@@ -21,11 +23,11 @@ interface Coupon { id: string; discount_type: string; discount_value: number; al
 /** Identidade do cliente nunca vem do corpo público. */
 export async function createOrderRequest(db: D1Database, input: RequestInput, customerId: string | null = null, channel: 'online' | 'physical' = 'online') {
   const fingerprint = await hash(JSON.stringify({ ...input, customerId, channel }))
-  const existing = () => db.prepare(`SELECT o.id,o.total_cents AS totalCents,o.status,r.payload_hash AS hash,r.expires_at AS expiresAt FROM orders o JOIN order_requests r ON r.order_id=o.id WHERE o.idempotency_key=?`).bind(input.idempotencyKey).first<{ id: string; totalCents: number; status: string; hash: string; expiresAt: number }>()
+  const existing = () => db.prepare(`SELECT o.id,printf('AK-%06d',c.number) AS code,o.total_cents AS totalCents,o.status,r.payload_hash AS hash,r.expires_at AS expiresAt FROM orders o JOIN order_requests r ON r.order_id=o.id JOIN order_commercial_codes c ON c.order_id=o.id WHERE o.idempotency_key=?`).bind(input.idempotencyKey).first<{ id: string; code: string; totalCents: number; status: string; hash: string; expiresAt: number }>()
   const reuse = (row: NonNullable<Awaited<ReturnType<typeof existing>>>) => {
     if (row.hash !== fingerprint) throw new CommerceError(409, 'Identificador já utilizado com outros dados')
     if ((row.expiresAt <= Math.floor(Date.now() / 1000) || row.status !== 'draft') && !(channel === 'physical' && row.status === 'fulfilled')) throw new CommerceError(409, 'Solicitação encerrada')
-    return { id: row.id, totalCents: row.totalCents, status: row.status, expiresAt: row.expiresAt }
+    return { id: row.id, code: row.code, totalCents: row.totalCents, status: row.status, expiresAt: row.expiresAt }
   }
   const prior = await existing()
   if (prior) return reuse(prior)
@@ -72,7 +74,9 @@ export async function createOrderRequest(db: D1Database, input: RequestInput, cu
     if (raced) return reuse(raced)
     throw error
   }
-  return { id, totalCents: subtotal - discount, status: 'draft' as const, expiresAt }
+  const code = await db.prepare("SELECT printf('AK-%06d',number) AS code FROM order_commercial_codes WHERE order_id=?").bind(id).first<{code:string}>()
+  if (!code) throw new CommerceError(409, 'Código do pedido indisponível')
+  return { id, code: code.code, totalCents: subtotal - discount, status: 'draft' as const, expiresAt }
 }
 /** Sem confirmação verificável de mensagem: drafts vencidos são cancelados. */
 export async function expireRequests(db: D1Database) {
@@ -81,8 +85,8 @@ export async function expireRequests(db: D1Database) {
     db.prepare(`UPDATE orders SET status='expired',updated_at=unixepoch() WHERE status='confirmed' AND reservation_expires_at<=unixepoch()`),
   ])
 }
-export function whatsappLink(phone: string, order: { id: string; totalCents: number }) {
-  if (!/^55\d{10,11}$/.test(phone)) throw new CommerceError(503, 'Atendimento ainda não configurado')
-  const total = (order.totalCents / 100).toFixed(2).replace('.', ',')
-  return `https://wa.me/${phone}?text=${encodeURIComponent(`Olá! Gostaria de consultar a solicitação ${order.id}. Total das peças: R$ ${total}. Frete a combinar. Aguardo a confirmação da loja.`)}`
+export function validateWhatsappPhone(phone: string) { if (!/^55\d{10,11}$/.test(phone)) throw new CommerceError(503, 'Atendimento ainda não configurado') }
+export function whatsappLink(phone: string, summary: OrderSummary, origin: string) {
+  validateWhatsappPhone(phone)
+  return `https://wa.me/${phone}?text=${encodeURIComponent(formatOrderSummary(summary, origin))}`
 }

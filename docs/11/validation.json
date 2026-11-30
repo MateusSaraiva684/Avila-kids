@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "localChecks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unitTests": 83,
+    "d1Groups": 61,
+    "adminHttpGroups": 9,
+    "commerceHttp": "passed",
+    "workersSmoke": "passed",
+    "deployDryRun": "passed"
+  },
+  "oldMigrationsUnchanged": true,
+  "remoteWrites": false,
+  "realOwnerCreated": false,
+  "visualBrowserChecked": false,
+  "workersFreeRuntimeApproved": false,
+  "artifacts": {
+    "server/database/migrations/0008_single_owner_store.sql": "ec55208a0a5ed9bccade6c3090b4c4ad42b3d66794eba477b5a4c26c71f9a4bc",
+    "wrangler.owner-ready.jsonc": "7ca9b2022214fcb6aac53a3f85ac29824f130b83a9fa34ba17779049f66267e9",
+    ".cache/11/deploy/entry.js": "07feee11a460f290ac968da39cdf1a23c1661299f29bd37ab7e69901c2b7579e"
+  }
+}

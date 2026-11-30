@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 useSeoMeta({ title: 'Recuperar acesso', robots: 'noindex, nofollow', referrer: 'no-referrer' })
 const { data: status } = await useFetch('/api/auth-status')
 const email = ref('')
@@ -7,7 +8,7 @@ const message = ref('')
 async function submit() {
   busy.value = true
   try {
-    await $fetch('/api/auth/request-password-reset', { method: 'POST', body: { email: email.value } })
+    await clientFetch('/api/auth/request-password-reset', { method: 'POST', body: { email: email.value } })
     message.value = 'Se houver uma conta elegível, você receberá as instruções. Confira também a caixa de spam.'
   }
   catch { message.value = 'Não foi possível solicitar agora. Aguarde antes de tentar novamente.' }

@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-24",
+  "timezone": "America/Fortaleza",
+  "classification": "CONCLUÍDO COM RESSALVAS",
+  "reason": "preparation and local tests complete; private owner key/candidate evidence/operational approvals and protected remote validation pending",
+  "git": {
+    "head": "9dc38c460d6e29af311c6713166d1d7407febc29",
+    "status": [
+      " M README.md",
+      " M docs/09/ACTIVATION_WITHOUT_DOMAIN.md",
+      " M docs/ARCHITECTURE.md",
+      " M docs/D1_SCHEMA.md",
+      " M docs/HOMOLOGACAO.md",
+      " M docs/VALIDATION.md",
+      "?? docs/10a/"
+    ]
+  },
+  "consent": {
+    "date": "2026-11-24",
+    "timezone": "America/Fortaleza",
+    "source": "explicit owner reply to session question",
+    "procedureAccepted": true,
+    "ownerStatement": "Aceito esse procedimento para preparar minha conta real",
+    "secretReadinessStatement": "Ainda preciso gerar e guardar a chave privadamente",
+    "scope": "preparation of the real first administrator under CONSENT.md; no public activation",
+    "independentIdentityEvidenceCompleted": false,
+    "operationalApprovalIssued": false,
+    "remoteProvisioningExecuted": false,
+    "mustNotRequestSameProcedureAcceptanceAgain": true
+  },
+  "secret": {
+    "activeBinding": "absent",
+    "ownerWillGeneratePrivately": true,
+    "generatedByAssistant": false,
+    "readByAssistant": false,
+    "stagedByAssistant": false,
+    "rotated": false,
+    "samePersistentKeyRequiredForWorkerAndCli": true
+  },
+  "cloudflare": {
+    "worker": "avila-kids-homologacao",
+    "accountId": "877afdf90675948785f376de59d90ad9",
+    "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "activeVersion": "08e517cf-9495-430e-b4c5-c038444e9c33",
+    "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+    "flags": {
+      "AUTH_ENABLED": "false",
+      "ADMIN_ENABLED": "false",
+      "STORE_ENABLED": "false",
+      "AUTH_EMAIL_ENABLED": "false"
+    },
+    "settingsUnchanged": true,
+    "deploymentUnchanged": true,
+    "allWorkersUnchanged": true,
+    "previewEnabled": false,
+    "deployed": false,
+    "newVersionUploaded": false
+  },
+  "database": {
+    "migrations": 7,
+    "domainStrictTables": 31,
+    "triggers": 59,
+    "explicitIndexes": 26,
+    "foreignKeysEnabled": true,
+    "quickCheck": "ok",
+    "foreignKeyViolations": 0,
+    "users": 0,
+    "administrators": 0,
+    "bootstrapClaims": 0,
+    "ownerAttestations": 0,
+    "operatorCommands": 0,
+    "remoteDomainWrites": false
+  },
+  "backup": {
+    "databaseName": "avila-kids-db",
+    "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+    "accountId": "877afdf90675948785f376de59d90ad9",
+    "path": ".cache/10b/backups/avila-kids-db-10b-20261124T230044Z.sql",
+    "bytes": 44262,
+    "sha256": "8ecefa504c0723bb951cbc5472df82d99d4db9b201229eabfac7b59f89fd19cf",
+    "permissions": "0600",
+    "migrations": [
+      "0001_initial_schema.sql",
+      "0002_stock_invariants.sql",
+      "0003_commerce.sql",
+      "0004_auth.sql",
+      "0005_reservation_extension.sql",
+      "0006_admin_bootstrap.sql",
+      "0007_operator_identity.sql"
+    ],
+    "domainTables": 31,
+    "schemaMatchesLocal": true,
+    "allDomainTablesEmpty": true,
+    "quickCheck": "ok",
+    "foreignKeyCheck": [],
+    "localRestore": "disposable in-memory SQLite",
+    "remoteRestore": false,
+    "bookmark": "00000010-00000000-0000512d-be2ad032d89682658790ebb48511994c",
+    "validityForOperator": "must be regenerated if more than 15 minutes old at execution"
+  },
+  "tests": {
+    "npm run check": {
+      "exit": 0,
+      "unitTests": 81,
+      "lint": true,
+      "typecheck": true,
+      "build": true
+    },
+    "npm run test:d1": {
+      "exit": 0,
+      "previousGroups": 45,
+      "operatorGroups": 9,
+      "totalGroups": 54,
+      "operatorDetails": {
+        "passed": 9,
+        "tests": [
+          "private_provision_requires_independent_approval_target_expiry_and_strong_password",
+          "private_provision_singleton_hash_compatible_with_real_better_auth_and_signup_closed",
+          "private_mfa_enrollment_uses_better_auth_actual_totp_and_no_flag_only_bootstrap",
+          "independent_attestation_bootstrap_once_audited_revokes_sessions_email_stays_unverified",
+          "fresh_password_totp_session_required_no_trusted_device_or_header_escalation",
+          "operator_recovery_without_approval_wrong_mfa_or_customer_is_denied",
+          "operator_password_recovery_preserves_totp_and_backups_revokes_sessions_and_approval_is_one_use",
+          "no_public_operator_endpoints_no_automatic_mfa_recovery_and_integrity_clean",
+          "operator_totp_failures_lock_without_disabling_mfa_or_resetting_backups"
+        ],
+        "runtime": "local disposable D1/workerd; actual Better Auth crypto/TOTP",
+        "remoteOperations": false
+      },
+      "cliSmoke": {
+        "passed": true,
+        "nonInteractiveRefused": true,
+        "credentialsRequested": false,
+        "networkUsed": false
+      }
+    },
+    "npm run check:cloudflare": {
+      "exit": 0,
+      "publicRoutes": 13,
+      "adminRequests": 30,
+      "assets": 19,
+      "demoImagesExcluded": 10
+    },
+    "npm run test:commerce:http": {
+      "exit": 0
+    },
+    "npm run test:admin:http": {
+      "exit": 0,
+      "passed": 8,
+      "tests": [
+        "anonymous admin page/API refused on server",
+        "customer cannot reach page, API or mutate role through signup",
+        "bootstrap revokes pre-promotion session; fresh password + actual TOTP required",
+        "public registration closed; no HTTP operator endpoints; invalid administrative origins refused",
+        "real Nuxt SSR dashboard and all existing sections accessible only to authorized owner",
+        "authorized mutation validates data/audits actor, CSRF refused, commerce and unconfigured mail stay closed",
+        "customer cannot mutate another account address; private reads remain scoped",
+        "role revocation and expired session refused immediately"
+      ],
+      "runtime": "built Nuxt in workerd with local disposable D1",
+      "browser": false,
+      "remoteMutations": false,
+      "realEmailsSent": false
+    }
+  },
+  "mfa": {
+    "localActualTotpTested": true,
+    "localBackupCodesUsageAndRevocationTested": true,
+    "realOwnerEnrolled": false,
+    "codesOrQrReceivedByAssistant": false
+  },
+  "recovery": {
+    "scenarioALocallyTested": true,
+    "realRecoveryExecuted": false,
+    "mfaPreserved": true,
+    "approvalReplayRefusedLocally": true,
+    "scenarioB": "no automatic MFA reset; separate reinforced identity review and approval required"
+  },
+  "remoteAuthentication": {
+    "executed": false,
+    "protectedPilot": {
+      "query": "read-only account Access apps inventory, filtered for target Worker",
+      "httpStatus": 403,
+      "code": 9999,
+      "reason": "access.api.error.not_enabled",
+      "accessEnabled": false,
+      "appsCreated": false,
+      "policiesCreated": false,
+      "serviceTokensCreated": false,
+      "previewEnabled": false,
+      "privateEnvironmentCreated": false,
+      "additionalAuthorizationAndIdentityPolicyRequired": true
+    },
+    "publicGatesOnlyVerified": true,
+    "operatorCliNodeIsNotWorkersRuntime": true,
+    "flagsExceptionAuthorized": false
+  },
+  "metrics": {
+    "localSamples": 19,
+    "localCpuMsRange": [
+      0,
+      20
+    ],
+    "localCpuTickResolutionMs": 10,
+    "localPeakProcessRssMiB": 95.65,
+    "cloudflareAuthCpuMeasured": false,
+    "remoteIsolateHeapMeasured": false,
+    "d1AuthLatencyMeasured": false,
+    "workersFreeApproved": false,
+    "currentBillingPlanIndependentlyConfirmed": false,
+    "clientHttpTimingIsNotCloudflareCpu": true
+  },
+  "http": {
+    "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+    "requests": [
+      {
+        "path": "/",
+        "status": 200,
+        "clientWallMs": 5380.34,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/produtos",
+        "status": 200,
+        "clientWallMs": 222.45,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/categorias",
+        "status": 200,
+        "clientWallMs": 630.9,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/admin",
+        "status": 503,
+        "clientWallMs": 437.97,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/api/admin",
+        "status": 503,
+        "clientWallMs": 515.99,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/api/auth/get-session",
+        "status": 503,
+        "clientWallMs": 440.65,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/api/store/config",
+        "status": 200,
+        "clientWallMs": 192.6,
+        "server": "cloudflare"
+      },
+      {
+        "path": "/api/catalog",
+        "status": 200,
+        "clientWallMs": 201.23,
+        "server": "cloudflare"
+      }
+    ],
+    "realLoginAttempted": false,
+    "remotePostRequests": false,
+    "cloudflareCpuMeasured": false,
+    "clientTimingNotCloudflareCpu": true
+  },
+  "artifact": {
+    "dryRunOnly": true,
+    "deployed": false,
+    "inputCount": 65,
+    "forbiddenInputs": [],
+    "privateOperatorCodeExcluded": true,
+    "realOwnerSecretsRead": false,
+    "moduleSha256": "92636ffc17a77a44bde19988d9401313a1414cfc0d60d8075384abaf752e071e",
+    "moduleBytes": 1992639,
+    "configuration": "wrangler.admin-candidate.jsonc",
+    "flagsAllFalse": true
+  },
+  "pending": [
+    "owner-only cryptographic generation and persistent private custody of BETTER_AUTH_SECRET",
+    "owner-only secret staging; review and approval of concrete closed version deployment",
+    "independent real candidate/mailbox/infrastructure evidence and short per-operation approval outside checkout",
+    "fresh validated private backup <=15 minutes old for each operation",
+    "owner/operator TTY password/TOTP enrollment and private saved backup codes; no assistant screen capture",
+    "approved scoped protection and explicit exception if a future private pilot needs auth/admin flags enabled",
+    "controlled remote auth/recovery/CPU and browser validation before any public release"
+  ],
+  "noCommitPush": true,
+  "noOtherDatabaseWrites": true,
+  "noDnsResendR2BillingCheckoutChanges": true
+}

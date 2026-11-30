@@ -1,0 +1,83 @@
+[
+  {
+    "id": "08e517cf-9495-430e-b4c5-c038444e9c33",
+    "createdOn": "2026-11-24T02:36:04.093462Z",
+    "secretNames": [],
+    "flags": [
+      {
+        "name": "ADMIN_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_EMAIL_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ORIGIN",
+        "value": "https://avila-kids-homologacao.mateussaraiva684.workers.dev"
+      }
+    ]
+  },
+  {
+    "id": "ada61184-4b6a-42c4-8098-c49f2276fe97",
+    "createdOn": "2026-11-24T02:24:20.933388Z",
+    "secretNames": [],
+    "flags": [
+      {
+        "name": "ADMIN_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_EMAIL_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ORIGIN",
+        "value": "https://avila-kids-homologacao.mateussaraiva684.workers.dev"
+      }
+    ]
+  },
+  {
+    "id": "f71df4bd-f3ce-416b-a53b-30f00b88d5d3",
+    "createdOn": "2026-11-24T02:22:00.542641Z",
+    "secretNames": [],
+    "flags": [
+      {
+        "name": "ADMIN_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_EMAIL_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "AUTH_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ENABLED",
+        "value": "false"
+      },
+      {
+        "name": "STORE_ORIGIN",
+        "value": "https://avila-kids-homologacao.mateussaraiva684.workers.dev"
+      }
+    ]
+  }
+]

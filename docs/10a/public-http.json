@@ -1,0 +1,85 @@
+{
+  "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "text/html;charset=utf-8",
+      "server": "cloudflare",
+      "cacheControl": null,
+      "ssrH1": true
+    },
+    {
+      "path": "/produtos",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "text/html;charset=utf-8",
+      "server": "cloudflare",
+      "cacheControl": null,
+      "ssrH1": true
+    },
+    {
+      "path": "/categorias",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "text/html;charset=utf-8",
+      "server": "cloudflare",
+      "cacheControl": null,
+      "ssrH1": true
+    },
+    {
+      "path": "/admin",
+      "status": 503,
+      "expectedStatus": 503,
+      "contentType": "text/html;charset=utf-8",
+      "server": "cloudflare",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/admin",
+      "status": 503,
+      "expectedStatus": 503,
+      "contentType": "application/json",
+      "server": "cloudflare",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 503,
+      "expectedStatus": 503,
+      "contentType": "application/json",
+      "server": "cloudflare",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/store/config",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "application/json",
+      "server": "cloudflare",
+      "cacheControl": "no-store",
+      "closedConfiguration": true
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "application/json",
+      "server": "cloudflare",
+      "cacheControl": null,
+      "catalogDisabledAndEmpty": true
+    },
+    {
+      "path": "/api/catalog/categories",
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "application/json",
+      "server": "cloudflare",
+      "cacheControl": null
+    }
+  ],
+  "browserVisual": false,
+  "realLoginAttempted": false,
+  "remotePostRequests": false
+}

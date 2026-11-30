@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 import type { AccountData } from '#shared/types/account'
 const signedIn = useState('account-signedin', () => false)
 const shopping = useShopping()
@@ -16,11 +17,16 @@ async function submit() {
   busy.value = true; error.value = ''
   try {
     const path = mfa.value ? `/api/auth/two-factor/${backup.value ? 'verify-backup-code' : 'verify-totp'}` : props.register ? '/api/auth/sign-up/email' : '/api/auth/sign-in/email'
-    const result = await $fetch<{ twoFactorRedirect?: boolean }>(path, { method: 'POST', body: mfa.value ? { code: code.value, trustDevice: false } : form })
+    const result = await clientFetch<{ twoFactorRedirect?: boolean }>(path, { method: 'POST', body: mfa.value ? { code: code.value, trustDevice: false } : form })
     form.password = ''
     if (result.twoFactorRedirect) { mfa.value = true; return }
     signedIn.value = true
-    try { const account = await $fetch<AccountData>('/api/account'); shopping.favorites.value = account.favorites.map(f => f.slug) } catch { /* A conta pode ser recarregada na próxima tela. */ }
+    try {
+      const state = await clientFetch('/api/account/admin-enrollment')
+      if (state.owner) { await router.push(state.enrolled ? '/admin' : '/admin/configurar-mfa'); return }
+    }
+    catch { /* Cliente comum segue para a própria conta; a autorização permanece no servidor. */ }
+    try { const account = await clientFetch<AccountData>('/api/account'); shopping.favorites.value = account.favorites.map(f => f.slug) } catch { /* A conta pode ser recarregada na próxima tela. */ }
     await router.push(route.query.destino === 'admin' ? '/admin' : '/minha-conta')
   }
   catch { error.value = 'Não foi possível entrar. Confira os dados ou aguarde antes de tentar novamente.' }

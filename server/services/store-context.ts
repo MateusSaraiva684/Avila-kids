@@ -3,11 +3,16 @@ import { createError, getHeader, getRequestWebStream, isError, setResponseHeader
 import { storeAuthOrigin, type AuthMailEnv } from './auth-mail'
 import { CommerceError } from './validation'
 
-export interface StoreEnv extends AuthMailEnv { ADMIN_ENABLED?: string; DB?: D1Database; STORE_ENABLED?: string; STORE_ORIGIN?: string; WHATSAPP_PHONE?: string; AUTH_ENABLED?: string; BETTER_AUTH_SECRET?: string }
+export interface StoreEnv extends AuthMailEnv { CLOUDINARY_CLOUD_NAME?: string; CLOUDINARY_API_KEY?: string; CLOUDINARY_API_SECRET?: string; ADMIN_ENABLED?: string; DB?: D1Database; STORE_ENABLED?: string; STORE_ORIGIN?: string; WHATSAPP_PHONE?: string; AUTH_ENABLED?: string; BETTER_AUTH_SECRET?: string }
 export function authRuntimeOrigin(env: StoreEnv) { return storeAuthOrigin(env.STORE_ORIGIN ?? '') }
 // O cadastro público só existe no ensaio de comércio em loopback, com opt-in explícito de STORE_ENABLED.
 export function closedRegistration(env: StoreEnv) {
   return !(env.STORE_ENABLED === 'true' && new URL(authRuntimeOrigin(env)).protocol === 'http:')
+}
+export async function registrationClosed(env: StoreEnv) {
+  if (env.STORE_ENABLED !== 'true' || !env.DB) return true
+  const row = await env.DB.prepare('SELECT content_json FROM store_settings WHERE singleton=1').first<{ content_json: string }>()
+  return row ? (JSON.parse(row.content_json) as { customerRegistration?: boolean }).customerRegistration !== true : closedRegistration(env)
 }
 export function storeEnv(event: H3Event): StoreEnv {
   return (event.context.cloudflare as { env?: StoreEnv } | undefined)?.env ?? {}
@@ -30,7 +35,7 @@ export function sameOrigin(event: H3Event) {
   if (!origin || getHeader(event, 'origin') !== origin || getHeader(event, 'sec-fetch-site') === 'cross-site') throw createError({ statusCode: 403, statusMessage: 'Origem inválida' })
   if (!getHeader(event, 'content-type')?.startsWith('application/json')) throw createError({ statusCode: 415, statusMessage: 'Use JSON' })
 }
-export async function boundedBody(event: H3Event) {
+export async function boundedBody(event: H3Event, limit = 16384) {
   const reader = getRequestWebStream(event)?.getReader()
   if (!reader) throw createError({ statusCode: 400, statusMessage: 'Corpo ausente' })
   let size = 0
@@ -39,7 +44,7 @@ export async function boundedBody(event: H3Event) {
     const { done, value } = await reader.read()
     if (done) break
     size += value.byteLength
-    if (size > 16384) {
+    if (size > limit) {
       await reader.cancel()
       throw createError({ statusCode: 413, statusMessage: 'Corpo muito grande' })
     }

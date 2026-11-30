@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/admin",
+    "status": 503
+  },
+  {
+    "path": "/api/admin",
+    "status": 503
+  },
+  {
+    "path": "/api/auth/get-session",
+    "status": 503
+  }
+]

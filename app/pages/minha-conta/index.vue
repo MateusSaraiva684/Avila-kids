@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 import type { AccountData } from '#shared/types/account'
 useSeoMeta({ title: 'Minha conta', robots: 'noindex, nofollow' })
 const signedIn = useState('account-signedin', () => false)
@@ -9,28 +10,28 @@ const form = reactive({ name: data.value?.profile?.name ?? '', phone: data.value
 const { data: authStatus } = await useFetch('/api/auth-status')
 const message = ref('')
 async function verifyEmail() {
-  try { await $fetch('/api/auth/send-verification-email', { method: 'POST', body: { email: data.value?.profile?.email } }); message.value = 'Se o endereço estiver elegível, as instruções serão enviadas por e-mail.' }
+  try { await clientFetch('/api/auth/send-verification-email', { method: 'POST', body: { email: data.value?.profile?.email } }); message.value = 'Se o endereço estiver elegível, as instruções serão enviadas por e-mail.' }
   catch { message.value = 'Não foi possível solicitar verificação agora.' }
 }
 const password = ref('')
 const code = ref('')
 const enrollment = ref<{ totpURI: string; backupCodes: string[] } | null>(null)
 async function save() {
-  try { await $fetch('/api/account', { method: 'PATCH', body: form }); await refresh(); message.value = 'Dados salvos.' }
+  try { await clientFetch('/api/account', { method: 'PATCH', body: form }); await refresh(); message.value = 'Dados salvos.' }
   catch { message.value = 'Não foi possível salvar. Confira os dados.' }
 }
 async function logout() {
-  await $fetch('/api/auth/sign-out', { method: 'POST', body: {} })
+  await clientFetch('/api/auth/sign-out', { method: 'POST', body: {} })
   signedIn.value = false
   shopping.favorites.value = []
   await router.push('/entrar')
 }
 async function enableMFA() {
-  try { enrollment.value = await $fetch('/api/auth/two-factor/enable', { method: 'POST', body: { password: password.value } }); password.value = ''; message.value = 'Adicione a chave no autenticador e confirme o código abaixo.' }
+  try { enrollment.value = await clientFetch('/api/auth/two-factor/enable', { method: 'POST', body: { password: password.value } }); password.value = ''; message.value = 'Adicione a chave no autenticador e confirme o código abaixo.' }
   catch { message.value = 'Não foi possível preparar o autenticador.' }
 }
 async function verifyMFA() {
-  try { await $fetch('/api/auth/two-factor/verify-totp', { method: 'POST', body: { code: code.value, trustDevice: false } }); code.value = ''; message.value = 'Autenticador verificado. Guarde os códigos de recuperação antes de sair.' }
+  try { await clientFetch('/api/auth/two-factor/verify-totp', { method: 'POST', body: { code: code.value, trustDevice: false } }); code.value = ''; message.value = 'Autenticador verificado. Guarde os códigos de recuperação antes de sair.' }
   catch { message.value = 'Código inválido ou expirado.' }
 }
 </script>

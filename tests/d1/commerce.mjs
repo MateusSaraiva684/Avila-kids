@@ -1,3 +1,4 @@
+import { persistedOrderSummary } from '../../server/services/order-summary.ts'
 import { catalog } from '../../server/repositories/catalog.ts'
 import { createOrderRequest, expireRequests, parseRequest, whatsappLink } from '../../server/services/orders.ts'
 import { adjustStock, changeOrder, extendReservation, physicalSale, recordPayment, reports, saveCategory, saveCoupon, saveProduct, saveVariant } from '../../server/services/admin.ts'
@@ -34,8 +35,8 @@ export async function runCommerceTests(db) {
     eq(request.status, 'draft')
     eq((await first('SELECT available_quantity AS n FROM inventory_balances WHERE variant_id=?', variant.id)).n, 20)
     eq((await first('SELECT count(*) AS n FROM stock_reservations WHERE order_item_id IN (SELECT id FROM order_items WHERE order_id=?)', request.id)).n, 0)
-    check(whatsappLink('5585999999999', request).includes('https://wa.me/'), 'WA URL')
-    await rejects(() => whatsappLink('wrong', request))
+    check(whatsappLink('5585999999999', await persistedOrderSummary(db, request.id), 'https://example.com').includes('https://wa.me/'), 'WA URL')
+    await rejects(async () => whatsappLink('wrong', await persistedOrderSummary(db, request.id), 'https://example.com'))
     eq((await createOrderRequest(db, body)).id, request.id)
     await rejects(() => createOrderRequest(db, { ...body, name: 'Different' }))
     await rejects(() => run('UPDATE order_items SET quantity=2 WHERE order_id=?', request.id))

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 useSeoMeta({ title: 'Verificar e-mail', robots: 'noindex, nofollow', referrer: 'no-referrer' })
 const { token, ready } = useAuthLinkToken()
 const busy = ref(false)
@@ -7,7 +8,7 @@ const message = ref('')
 async function verify() {
   busy.value = true
   try {
-    await $fetch('/api/auth/verify-email', { method: 'POST', body: { token: token.value } })
+    await clientFetch('/api/auth/verify-email', { method: 'POST', body: { token: token.value } })
     token.value = ''; done.value = true; message.value = 'E-mail verificado. Você pode voltar para sua conta.'
   }
   catch { message.value = 'Não foi possível verificar. O link pode estar inválido ou expirado.' }

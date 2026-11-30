@@ -1,0 +1,25 @@
+{
+  "databaseName": "avila-kids-db",
+  "databaseId": "0ec0119b-55c5-4f60-87d4-75b07d5c1607",
+  "accountId": "877afdf90675948785f376de59d90ad9",
+  "path": ".cache/10a/backups/avila-kids-db-pre-0007-20261124T023118Z.sql",
+  "bytes": 39205,
+  "sha256": "610597bb0369a932e35db487ce0c44059e57553cdfb52777cba27db9027cf412",
+  "permissions": "0600",
+  "migrations": [
+    "0001_initial_schema.sql",
+    "0002_stock_invariants.sql",
+    "0003_commerce.sql",
+    "0004_auth.sql",
+    "0005_reservation_extension.sql",
+    "0006_admin_bootstrap.sql"
+  ],
+  "domainTables": 29,
+  "schemaMatchesFirstSix": true,
+  "allDomainTablesEmpty": true,
+  "quickCheck": "ok",
+  "foreignKeyCheck": [],
+  "localRestore": "disposable in-memory SQLite",
+  "remoteRestore": false,
+  "bookmark": "0000000d-00000000-0000512d-da1bf4b7fef479e526d0cd094770ed83"
+}

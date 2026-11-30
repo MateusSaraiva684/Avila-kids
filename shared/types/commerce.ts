@@ -15,6 +15,10 @@ export interface CatalogProduct {
   categorySlug: string
   priceCents: number
   variants: CatalogVariant[]
+  images?: { id: string; url: string; alt: string; width?: number | null; height?: number | null }[]
+  imageUrl?: string | null
+  imageAlt?: string | null
+  promotional?: boolean
 }
 export interface CartLine { variantId: string; quantity: number }
 export interface RequestInput {

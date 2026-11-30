@@ -1,0 +1,57 @@
+{
+  "origin": "https://avila-kids-homologacao.mateussaraiva684.workers.dev",
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "clientWallMs": 5380.34,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/produtos",
+      "status": 200,
+      "clientWallMs": 222.45,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/categorias",
+      "status": 200,
+      "clientWallMs": 630.9,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/admin",
+      "status": 503,
+      "clientWallMs": 437.97,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/api/admin",
+      "status": 503,
+      "clientWallMs": 515.99,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 503,
+      "clientWallMs": 440.65,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/api/store/config",
+      "status": 200,
+      "clientWallMs": 192.6,
+      "server": "cloudflare"
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "clientWallMs": 201.23,
+      "server": "cloudflare"
+    }
+  ],
+  "realLoginAttempted": false,
+  "remotePostRequests": false,
+  "cloudflareCpuMeasured": false,
+  "clientTimingNotCloudflareCpu": true
+}

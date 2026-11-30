@@ -1,3 +1,70 @@
+# Ávila Kids — Fase 15 publicada
+
+Pedidos com códigos permanentes **AK-000001**, resumo detalhado para WhatsApp, prévia Open Graph no HTML SSR e [painel com cartões, busca e cópia](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin/pedidos). UUIDs internos e regras comerciais preservados. Versão **f6ab64b0-e0bb-42a2-b7ee-03563b93e278**, a 100% do tráfego.
+
+**106 testes unitários, 87 grupos D1**, HTTP e Chromium aprovados; inspeção mobile/desktop, concorrência, snapshots, busca e cópia. Onze migrações, backup antes/depois restaurado e 21 tabelas comparadas. Dois pedidos anteriores preservados; nenhum pedido ou pagamento de teste no remoto. **57 verificações HTTP** após publicação e fotografia JPEG pública acessível. AUTH/ADMIN/STORE=true; e-mail=false. [Relatório e limitações](docs/15/REPORT.md).
+
+A miniatura efetiva no aplicativo WhatsApp não foi verificada; nenhuma mensagem foi enviada. Para repetir a validação local: `npm run build:cloudflare` e `npm run test:visual:orders`. Se necessário, instalar o navegador com `PLAYWRIGHT_BROWSERS_PATH=/tmp/avila-playwright npx playwright install chromium`.
+
+As seções abaixo preservam o histórico das fases anteriores.
+
+---
+
+# Ávila Kids — Fase 14 publicada
+
+Cadastro rápido unificado no [painel de produtos](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin/produtos): informações, fotos, preços, variações e estoque inicial na mesma tela. Slug/SKU automáticos, categoria inline, margem bruta, duplicação com estoque zero, busca/filtros e edição rápida. Versão **31f5be27-e8fa-4603-b82a-0c4bd2703b75** a 100% do tráfego.
+
+96 testes unitários, 83 grupos D1, testes HTTP e dez grupos Playwright/Chromium locais aprovados; capturas em oito larguras de 320 a 1920 px. Dez migrações, backup restaurado, conta/MFA/Cloudinary/dados anteriores preservados. AUTH/ADMIN/STORE=true, e-mail=false. Nenhum produto fictício novo ou pagamento foi registrado no remoto. [Relatório e limitações](docs/14/REPORT.md).
+
+Teste visual local: gerar build Cloudflare, instalar Chromium com `PLAYWRIGHT_BROWSERS_PATH=/tmp/avila-playwright npx playwright install chromium` e executar `npm run test:visual`. As notas abaixo registram o histórico das fases anteriores.
+
+---
+
+# Ávila Kids — Fase 13 publicada
+
+Versão **b5a335e4-fdf9-4afd-93e9-49433d55732b** a 100% do tráfego. Upload Cloudinary assinado validado no Worker real; catálogo e pedidos WhatsApp ativados para **+55 (88) 99293-4643**. AUTH/ADMIN/STORE=true; e-mail=false. Nove migrações, backup restaurado e integridade conferida; conta, MFA, bindings e secrets preservados.
+
+[Abrir loja](https://avila-kids-homologacao.mateussaraiva684.workers.dev) · [Cadastrar produtos e fotos](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin/produtos) · [Relatório, testes, custos e pendências](docs/13/REPORT.md).
+
+Há um produto de referência da Hering em rascunho no painel, cadastrado posteriormente a pedido do proprietário, com fotografia por URL, custo vazio e estoque zero. O catálogo público ainda está vazio: dados/fotografias da primeira roupa e venda real dependem do proprietário. Nenhum pagamento ou receita fictícia foi criado remotamente. Navegador automatizado indisponível; upload pela interface/câmera e inspeção visual mobile/desktop permanecem pendentes. A configuração atual de publicação é `wrangler.owner-ready.jsonc`; as demais configurações e notas abaixo preservam o histórico de ambientes fechados.
+
+---
+
+# Ávila Kids — painel administrativo redesenhado
+
+Fase 12 publicada no Worker existente: **c82dff31-db05-48ac-8ea0-3274699bed11**, com 100% do tráfego. [Acessar o painel](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin) · [Relatório e validação](docs/12/REPORT.md).
+
+Layout administrativo independente, navegação mobile/desktop, indicadores e gráfico com dados D1, formulários/listas e perfil redesenhados. Conta, MFA, secret, banco e flags preservados; STORE_ENABLED continua false. A referência foi fornecida posteriormente e aplicada em uma revisão com cards pastel e quatro atalhos mobile; o navegador automatizado segue indisponível, portanto não há capturas ou aprovação visual das larguras solicitadas. As notas anteriores abaixo registram o histórico.
+
+---
+
+# Ávila Kids — Fase 11
+
+Fluxo administrativo simplificado publicado após autorização consolidada. **D1 com oito migrações; autenticação/painel habilitados e protegidos por MFA; loja ainda bloqueada até validar o acesso real do proprietário.** Conta e MFA dependem da execução privada de `npm run admin:create`; não são declarados concluídos pelos testes. [Relatório atual](docs/11/REPORT.md), [validação](docs/11/VALIDATION.md) e [operação remota autorizada](docs/11/DEPLOY_REQUEST.md).
+
+Para iniciar a loja e o painel completos no emulador local:
+
+```bash
+cd /home/mateus/Projetos/avila-kids
+npm run build:cloudflare
+npm run admin:create -- --local
+npm run dev:store
+```
+
+Abra `http://127.0.0.1:8790/entrar?destino=admin` e configure o autenticador no primeiro acesso. Criação e recuperação pedem credenciais apenas no terminal privado. Após a publicação autorizada, `npm run admin:create` usa a autenticação existente do Wrangler, confirma destino e backup automaticamente. `npm run admin:recover` preserva MFA e revoga sessões. A criação deve ser executada uma vez; contas existentes não são duplicadas.
+
+Para desenvolvimento somente da interface: `npm run dev` (normalmente `http://localhost:3000`). As notas das fases 09/10B abaixo são **históricas**: documentos, operador independente e JSON de aprovação não fazem parte do fluxo atual. A publicação atual é `f52b79ea-2958-4676-9dab-a6d682a64265`, com oito migrações, secret preservado e comércio bloqueado; detalhes no relatório atual.
+
+---
+
+## Preparação privada — Fase 10B
+
+Aceitação específica do procedimento recebida do proprietário; ainda faltam geração/guarda privada da chave, comprovação independente do candidato e execução no terminal privado. Cinco comandos de testes aprovados novamente. **Nenhum provisionamento, deploy ou ativação remota.** Worker segue em 08e517cf-9495-430e-b4c5-c038444e9c33, quatro flags false e zero contas. [Relatório 10B](docs/10b/REPORT.md), [próximo passo privado](docs/10b/PRIVATE_SESSION.md), [aceitação registrada](docs/10b/CONSENT.md).
+
+## Infraestrutura remota — Fase 10A
+
+Migração 0007 aplicada após novo backup oficial validado: D1 remoto com sete migrações, 31 tabelas de domínio vazias, 59 triggers e 26 índices explícitos. Versão bloqueada 08e517cf-9495-430e-b4c5-c038444e9c33 publicada e conferida por hash/API/HTTP; auth/admin/comércio/e-mail continuam false. BETTER_AUTH_SECRET depende de ação privada do proprietário; nenhum usuário/admin criado. [Relatório 10A](docs/10a/REPORT.md), [configuração privada para a 10B](docs/10a/PRIVATE_SECRET.md). Notas anteriores abaixo são históricas.
+
 ## Administração sem domínio/e-mail — Fase 09
 
 Cadastro administrativo fechado, CLI privado de provisionamento/bootstrap/recuperação com senha e TOTP, comprovação excepcional auditável sem falsificar emailVerified e configuração candidata fechada preparados/testados localmente. **Sem deploy ou ativação pública.** Remoto segue com seis migrações; a nova 0007 está somente local. Domínio e Resend foram adiados pelo proprietário. [Relatório 09](docs/09/REPORT.md) e [procedimento proposto, aprovações e comandos privados](docs/09/ACTIVATION_WITHOUT_DOMAIN.md). As notas abaixo são históricas.

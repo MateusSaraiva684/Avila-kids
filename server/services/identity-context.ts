@@ -26,3 +26,12 @@ export async function adminContext(event: H3Event) {
   const session = await requireAdminIdentity(ctx.db, ctx.auth, ctx.headers)
   return { ...ctx, actor: session.user.id }
 }
+/** Somente a tela de inscrição; não concede acesso às operações administrativas. */
+export async function adminEnrollmentContext(event: H3Event) {
+  if (storeEnv(event).ADMIN_ENABLED !== 'true') throw new CommerceError(503, 'Administração indisponível')
+  const ctx = authContext(event)
+  const identity = await requireIdentity(ctx.auth, ctx.headers)
+  const owner = await ctx.db.prepare('SELECT user_id FROM admin_owner WHERE user_id=?').bind(identity.user.id).first()
+  if (!owner || !await ctx.db.prepare('SELECT user_id FROM admin_memberships WHERE user_id=?').bind(identity.user.id).first()) throw new CommerceError(403, 'Configuração exclusiva do administrador')
+  return { ...ctx, identity }
+}

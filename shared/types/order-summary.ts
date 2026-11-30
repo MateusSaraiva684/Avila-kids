@@ -1,0 +1,2 @@
+export interface SummaryItem { name: string; size: string; color: string; quantity: number; unitPriceCents: number; totalCents: number; discountCents: number; productSlug?: string | null; imageUrl?: string | null }
+export interface OrderSummary { code: string; status: string; customerName: string; fulfillment: string; payment: string; notes: string; subtotalCents: number; discountCents: number; totalCents: number; shippingCents: number; coupon?: string | null; items: SummaryItem[] }

@@ -1,0 +1,11 @@
+{
+  "worker": "avila-kids-homologacao",
+  "modules": [
+    {
+      "name": "entry.js",
+      "filename": null,
+      "bytes": 1979016,
+      "sha256": "3fe76521e9716b672370eb4129d7b99f50295b25c88190d02e04630c5702a0b5"
+    }
+  ]
+}

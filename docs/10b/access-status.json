@@ -1,0 +1,13 @@
+{
+  "query": "read-only account Access apps inventory, filtered for target Worker",
+  "httpStatus": 403,
+  "code": 9999,
+  "reason": "access.api.error.not_enabled",
+  "accessEnabled": false,
+  "appsCreated": false,
+  "policiesCreated": false,
+  "serviceTokensCreated": false,
+  "previewEnabled": false,
+  "privateEnvironmentCreated": false,
+  "additionalAuthorizationAndIdentityPolicyRequired": true
+}

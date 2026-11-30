@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ofetch as clientFetch } from 'ofetch'
 import type { CatalogProduct } from '#shared/types/commerce'
 useSeoMeta({ title: 'Favoritos' })
 const { favorites, ready } = useShopping()
@@ -7,7 +8,7 @@ const loading = ref(false)
 watch([favorites, ready], async () => {
   loading.value = true
   const saved = [...favorites.value]
-  const rows = await Promise.all(saved.map(slug => $fetch('/api/catalog', { query: { slug } }).catch(() => null)))
+  const rows = await Promise.all(saved.map(slug => clientFetch('/api/catalog', { query: { slug } }).catch(() => null)))
   products.value = rows.flatMap(r => r?.products ?? [])
   loading.value = false
 }, { deep: true, immediate: true })

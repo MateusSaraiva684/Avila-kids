@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-24",
+  "timezone": "America/Fortaleza",
+  "source": "explicit owner reply to session question",
+  "procedureAccepted": true,
+  "ownerStatement": "Aceito esse procedimento para preparar minha conta real",
+  "secretReadinessStatement": "Ainda preciso gerar e guardar a chave privadamente",
+  "scope": "preparation of the real first administrator under CONSENT.md; no public activation",
+  "independentIdentityEvidenceCompleted": false,
+  "operationalApprovalIssued": false,
+  "remoteProvisioningExecuted": false,
+  "mustNotRequestSameProcedureAcceptanceAgain": true
+}

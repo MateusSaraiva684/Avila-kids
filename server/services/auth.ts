@@ -58,7 +58,7 @@ export async function requireAdminIdentity(db: D1Database, auth: StoreAuth, head
   const allowed = await db.prepare(`SELECT m.user_id FROM admin_memberships m JOIN auth_user u ON u.id=m.user_id
     JOIN auth_session s ON s.userId=u.id JOIN admin_mfa_sessions f ON f.session_id=s.id
     WHERE m.user_id=? AND s.id=? AND s.expiresAt>? AND u.twoFactorEnabled=1
-      AND (u.emailVerified=1 OR EXISTS(SELECT 1 FROM admin_owner_attestations a WHERE a.user_id=u.id))
+      AND (u.emailVerified=1 OR EXISTS(SELECT 1 FROM admin_owner_attestations a WHERE a.user_id=u.id) OR EXISTS(SELECT 1 FROM admin_owner o WHERE o.user_id=u.id))
       AND EXISTS(SELECT 1 FROM auth_two_factor t WHERE t.userId=u.id AND t.verified=1) AND f.verified_at>unixepoch()-3600`)
     .bind(identity.user.id, identity.session.id, new Date().toISOString()).first()
   if (!allowed) throw new CommerceError(403, 'Administração exige permissão e MFA nesta sessão')
@@ -122,9 +122,18 @@ export async function handleStoreAuth(auth: StoreAuth, db: D1Database, request: 
     return json({ status: true, message: 'Se houver uma conta elegível, você receberá um e-mail com as instruções.' }, 200)
   }
   if (response.ok && ['/two-factor/verify-totp', '/two-factor/verify-backup-code'].includes(path)) {
-    const result = await response.clone().json() as { token?: string }
-    if (result.token) await db.prepare(`INSERT INTO admin_mfa_sessions(session_id) SELECT s.id FROM auth_session s JOIN auth_user u ON u.id=s.userId WHERE s.token=? AND u.twoFactorEnabled=1 AND EXISTS(SELECT 1 FROM auth_two_factor t WHERE t.userId=u.id AND t.verified=1) ON CONFLICT(session_id) DO UPDATE SET verified_at=unixepoch()`)
-      .bind(result.token).run()
+    // A inscrição inicial rotaciona a sessão: o token do JSON pode referir-se à sessão antiga.
+    // Resolver o cookie efetivo com a própria biblioteca antes de registrar a prova MFA.
+    const cookies = new Map<string, string>()
+    for (const part of (request.headers.get('cookie') ?? '').split(';')) { const i = part.indexOf('='); if (i > 0) cookies.set(part.slice(0, i).trim(), part.slice(i + 1).trim()) }
+    for (const cookie of response.headers.getSetCookie()) {
+      const pair = cookie.split(';')[0]!, i = pair.indexOf('=')
+      if (i > 0) { if (/max-age=0/i.test(cookie)) cookies.delete(pair.slice(0, i)); else cookies.set(pair.slice(0, i), pair.slice(i + 1)) }
+    }
+    const headers = new Headers({ cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join('; ') })
+    const identity = await auth.api.getSession({ headers })
+    if (identity) await db.prepare(`INSERT INTO admin_mfa_sessions(session_id) SELECT s.id FROM auth_session s JOIN auth_user u ON u.id=s.userId WHERE s.id=? AND s.userId=? AND u.twoFactorEnabled=1 AND EXISTS(SELECT 1 FROM auth_two_factor t WHERE t.userId=u.id AND t.verified=1) ON CONFLICT(session_id) DO UPDATE SET verified_at=unixepoch()`)
+      .bind(identity.session.id, identity.user.id).run()
   }
   response.headers.set('cache-control', 'no-store')
   response.headers.set('referrer-policy', 'no-referrer')

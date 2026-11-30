@@ -1,0 +1,14 @@
+{
+  "config": "wrangler.admin-candidate.jsonc",
+  "gitHead": "9dc38c460d6e29af311c6713166d1d7407febc29",
+  "scriptSha256": "f443c5773493aa7c35a9225d42e00fd36bd66ad8b364fa7063e021378e7b484a",
+  "scriptBytes": 1992639,
+  "prebuiltDryRunIdentical": true,
+  "inputCount": 65,
+  "forbiddenInputs": [],
+  "privateOperatorCodeExcluded": true,
+  "fourFlagsFalse": true,
+  "localSecretEnvironmentPresent": false,
+  "privateConfigFilesPresent": false,
+  "deploymentPlanned": "single prebuilt module --no-bundle, preserving exact bytes"
+}
