@@ -1,3 +1,74 @@
+# Ávila Kids
+
+Aplicação web para uma loja de moda infantil e juvenil. Seu propósito é permitir que clientes consultem peças, escolham tamanhos e cores e organizem uma solicitação pelo WhatsApp. Para a loja, oferece um painel que centraliza produtos, fotografias, estoque, pedidos e vendas presenciais.
+
+**Site funcional:** [acessar Ávila Kids](https://avila-kids-homologacao.mateussaraiva684.workers.dev).
+
+**Área administrativa:** [acessar painel](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin) — requer conta autorizada e autenticação de dois fatores.
+
+**Apresentação:** [roteiro de demonstração e explicação das funcionalidades](docs/APRESENTACAO.md), com duração sugerida de 6 a 8 minutos.
+
+## Framework utilizado e justificativa
+
+O framework principal é o **Nuxt 4**, baseado em **Vue 3**, com **TypeScript**. As versões e dependências estão no [package.json](package.json).
+
+O Nuxt foi escolhido porque reúne a interface e as APIs da loja no mesmo projeto. A organização por arquivos facilita manter as páginas do catálogo, carrinho e painel; os componentes Vue permitem reutilizar cartões de produtos, formulários e galerias. O TypeScript ajuda a verificar os dados usados entre essas partes.
+
+A renderização no servidor entrega o conteúdo inicial das páginas e os metadados de compartilhamento dos produtos antes da execução do JavaScript. Isso atende ao catálogo e à preparação de prévias de links. O servidor Nitro também permite publicar a aplicação no Cloudflare Workers, destino utilizado neste projeto. Referências: [renderização no Nuxt](https://nuxt.com/docs/4.x/guide/concepts/rendering) e [APIs em server/](https://nuxt.com/docs/4.x/directory-structure/server).
+
+## Principais funcionalidades
+
+| Área | Funcionalidades |
+| --- | --- |
+| Catálogo | Consulta de peças, categorias, busca, fotos, tamanhos e cores. |
+| Carrinho e WhatsApp | Quantidades, cupom, recebimento, pagamento pretendido e resumo com código comercial do pedido. |
+| Produtos | Cadastro rápido com fotos, preços, variações, SKU e estoque; duplicação e edição rápida. |
+| Pedidos e estoque | Busca por código, detalhes, cópia do resumo e reserva por 24 horas após confirmação da loja. |
+| Gestão | Vendas presenciais, pagamentos manuais, promoções, cupons e relatórios. |
+| Acesso | Conta do cliente e painel administrativo protegido por autenticação e MFA. |
+
+O atendimento pelo WhatsApp depende da confirmação da loja. Abrir o aplicativo não comprova envio, pagamento ou reserva de estoque; os pagamentos são registrados manualmente.
+
+## Tecnologias de apoio
+
+- **Tailwind CSS:** estilos e adaptação da interface a celulares e computadores.
+- **Cloudflare Workers e D1:** execução da aplicação e armazenamento dos dados.
+- **Cloudinary:** envio e entrega das fotografias cadastradas pelo painel.
+- **Better Auth:** autenticação e segundo fator administrativo.
+- **Vitest e Playwright/Chromium:** testes de regras e dos fluxos na interface.
+
+## Demonstração do funcionamento
+
+O [roteiro da apresentação](docs/APRESENTACAO.md) indica o que mostrar na tela e o que explicar: propósito, escolha do framework, navegação pelo catálogo, carrinho, resumo do WhatsApp, cadastro de produtos e atendimento de pedidos no painel. Inclui uma alternativa com testes locais para demonstrar o fluxo completo com dados de exemplo.
+
+Verificação de disponibilidade em **30/11/2026**: página inicial, catálogo, carrinho e API pública responderam com HTTP 200; o catálogo estava habilitado. O painel recusou acesso anônimo com HTTP 401, conforme a proteção prevista. Essa consulta foi somente de leitura.
+
+## Execução e validação
+
+Requisitos: **Node.js 24** compatível com `package.json` e **npm 11**.
+
+```bash
+npm ci
+npm run dev
+```
+
+Esse comando inicia o desenvolvimento da interface. A operação completa com autenticação, painel e D1 usa o emulador Cloudflare; veja a preparação no [roteiro de apresentação](docs/APRESENTACAO.md#preparação-da-demonstração).
+
+Para conferir o código e gerar o build:
+
+```bash
+npm run check
+```
+
+Os resultados da entrega e suas limitações estão no [relatório da fase 15](docs/15/REPORT.md). A miniatura efetiva no aplicativo WhatsApp não foi verificada; os testes não enviam mensagens automaticamente.
+
+## Histórico de implementação
+
+Os registros abaixo descrevem estados anteriores do projeto. Para apresentar a aplicação atual, utilize as seções acima e o roteiro vinculado.
+
+<details>
+<summary>Consultar os registros das fases anteriores</summary>
+
 # Ávila Kids — Fase 15 publicada
 
 Pedidos com códigos permanentes **AK-000001**, resumo detalhado para WhatsApp, prévia Open Graph no HTML SSR e [painel com cartões, busca e cópia](https://avila-kids-homologacao.mateussaraiva684.workers.dev/admin/pedidos). UUIDs internos e regras comerciais preservados. Versão **f6ab64b0-e0bb-42a2-b7ee-03563b93e278**, a 100% do tráfego.
@@ -193,3 +264,5 @@ O schema possui cinco migrações e 28 tabelas de domínio. A configuração `wr
 ## Homologação pública
 
 A interface SSR está publicada para revisão em https://avila-kids-homologacao.mateussaraiva684.workers.dev, com D1 exclusivo vinculado e `AUTH_ENABLED=false`/`STORE_ENABLED=false`. Cadastro, catálogo comercial e checkout continuam indisponíveis; administração permanece HTTP 503. O ambiente aplica noindex, mas a URL é pública. Versão, testes e limites estão em [docs/06/REPORT.md](docs/06/REPORT.md); [HOMOLOGACAO.md](docs/HOMOLOGACAO.md) preserva o histórico. Nenhum comando de deploy foi adicionado aos scripts npm; novas publicações e liberações exigem autorização própria.
+
+</details>
